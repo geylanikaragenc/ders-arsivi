@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ders arşivi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fbdce7'/%3E%3Cellipse cx='10' cy='16' rx='5' ry='8' fill='none' stroke='%23b3205c' stroke-width='2'/%3E%3Cellipse cx='22' cy='16' rx='6' ry='9' fill='%2326272b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/stil.css">
+<script>try{const t=localStorage.getItem('arsiv:tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="ad" href="#" id="ad">Ders arşivi</a>
+  <div class="ara">
+    <label class="gizli" for="ara">Arşivde ara</label>
+    <input id="ara" type="search" placeholder="Ders, konu veya dosya ara" autocomplete="off" spellcheck="false">
+  </div>
+  <button class="dugme" id="dersEkle" type="button">Ders ekle</button>
+  <button class="dugme sade" id="tema" type="button">Koyu</button>
+</header>
+<main id="icerik" tabindex="-1"></main>
+
+<dialog id="okuyucu" aria-label="Dosya okuyucu">
+  <div class="okuUst">
+    <button class="dugme sade" id="okuKapat" type="button">Kapat</button>
+    <div class="okuAd"><strong id="okuBaslik"></strong><span id="okuDers"></span></div>
+    <button class="isaretle" id="okuIsaret" type="button"><span class="balon" aria-hidden="true"></span><span class="yazi">Çalıştım</span></button>
+    <button class="dugme sade" id="okuOnce" type="button">Önceki</button>
+    <button class="dugme sade" id="okuSonra" type="button">Sonraki</button>
+    <a class="dugme sade" id="okuYeni" target="_blank" rel="noopener">Yeni sekmede aç</a>
+  </div>
+  <div id="okuGovde"></div>
+</dialog>
+
+<dialog id="dersFormu" aria-labelledby="formBaslik">
+  <form method="dialog">
+    <h2 id="formBaslik">Ders ekle</h2>
+    <p>Bilgileri doldur. GitHub hazır doldurulmuş olarak açılır, orada kaydettiğinde ders birkaç dakika içinde arşive eklenir.</p>
+    <label for="fAd">Dersin adı</label><input id="fAd" required placeholder="Diferansiyel Denklemler">
+    <div class="iki">
+      <div><label for="fKod">Ders kodu</label><input id="fKod" placeholder="MAT 201"></div>
+      <div><label for="fDonem">Dönem</label><input id="fDonem" required placeholder="2026-2027 Güz"></div>
+    </div>
+    <label for="fHoca">Öğretim üyesi</label><input id="fHoca">
+    <div class="iki">
+      <div><label for="fVize">Vize tarihi</label><input id="fVize" type="date"></div>
+      <div><label for="fFinal">Final tarihi</label><input id="fFinal" type="date"></div>
+    </div>
+    <div class="formAlt">
+      <button class="dugme sade" id="fVazgec" type="button">Vazgeç</button>
+      <button class="dugme" type="submit">GitHub'da aç</button>
+    </div>
+  </form>
+</dialog>
+<noscript><p style="padding:24px">Arşivi görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script src="arsiv.js"></script>
+<script src="site/uygulama.js"></script>
+</body>
+</html>
