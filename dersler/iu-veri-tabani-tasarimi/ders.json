@@ -1,0 +1,28 @@
+{
+  "universite": "iu",
+  "ad": "Veri Tabanı Tasarımı",
+  "kod": "",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders kitabı",
+      "url": "https://drive.google.com/file/d/1lVn5PMSglZxlequC7OhQJ6Wz_FZalddN/view",
+      "aciklama": "AUZEF ders kitabı, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Üniteler",
+      "url": "https://drive.google.com/drive/folders/1DUwzpthGv3RYZ7LMljMxV2HpWUWNLWhQ",
+      "aciklama": "Bütün ünite PDF’lerinin klasörü"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders sunumları",
+      "url": "https://drive.google.com/drive/folders/1txw8QdS8nqsd9uRMYe28ptTHRzSq7LkU",
+      "aciklama": "Sunumların klasörü"
+    }
+  ]
+}

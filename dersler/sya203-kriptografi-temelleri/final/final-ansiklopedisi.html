@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="tr" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(h){h.classList.remove('nojs');var t=null;try{t=localStorage.getItem('sya203-tema')}catch(e){}var dt=h.getAttribute('data-theme');if(t==='d'||(t===null&&(dt==='dark'||(dt!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))))h.classList.add('dark')})(document.documentElement)</script>
+<title>SYA203 · Kriptografi Temelleri · Final Hazırlık Ansiklopedisi</title>
+<meta name="description" content="16 konu, RootSIM labları, 30 soruluk test ve 15 açık uçlu soru">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6fb;--card:#fff;--ink:#14213d;--sub:#56627a;--line:#dde3ee;
+  --nav:#0f1f3d;--navink:#dbe4f5;--acc:#e0a526;
+  --c1:#b45309;--c1b:#fff4e2;   /* klasik */
+  --c2:#0f766e;--c2b:#e3f6f3;   /* simetrik */
+  --c3:#1d4ed8;--c3b:#e7eeff;   /* asimetrik */
+  --c4:#15803d;--c4b:#e6f6ea;   /* bütünlük */
+  --c5:#be123c;--c5b:#fde8ee;   /* uygulama */
+  --c6:#7e22ce;--c6b:#f3e8ff;   /* yönetim */
+  --c7:#0e7490;--c7b:#e0f4f8;   /* lab */
+  --tip:#fff7df;--tipline:#e0a526;--warn:#fde8e8;--warnline:#c0392b;
+  --ok:#15803d;--okb:#e6f6ea;--bad:#c0392b;--badb:#fde8e8;
+  --code:#0d1526;--codeink:#e6edf7;--codecom:#7fd1a8;--codeprompt:#f2c35b;
+  color-scheme:light;
+}
+html.dark{
+  --bg:#0b1324;--card:#131e36;--ink:#e7edf8;--sub:#a3b0c8;--line:#27365a;
+  --nav:#070e1d;--navink:#c9d5ec;
+  --c1:#fbbf6b;--c1b:#3a2a12;--c2:#5eead4;--c2b:#0f3532;--c3:#93b4ff;--c3b:#1a2a55;
+  --c4:#86efac;--c4b:#123a22;--c5:#fda4b8;--c5b:#4a1a2a;--c6:#d8b4fe;--c6b:#35184f;--c7:#67e8f9;--c7b:#0c3440;
+  --tip:#3a2f12;--warn:#4a1c1c;--okb:#123a22;--badb:#4a1c1c;--ok:#86efac;--bad:#ff9b9b;
+  --code:#050a16;color-scheme:dark;
+}
+body{margin:0;font:16px/1.62 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--c3)}
+h1,h2,h3{line-height:1.25;margin:0 0 12px}
+p{margin:0 0 12px}
+button{font:inherit;cursor:pointer}
+/* yan menü */
+aside{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--nav);color:var(--navink);overflow:auto;padding:22px 14px;z-index:10}
+.brand{font-weight:700;font-size:18px;margin:0 8px 4px;color:#fff}
+.brand small{display:block;font-size:11px;letter-spacing:1.6px;color:var(--acc);font-weight:700;margin-bottom:4px}
+aside .grp{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#8ea1c4;margin:16px 10px 4px;font-weight:700}
+aside a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;color:var(--navink);text-decoration:none;font-size:13.5px}
+aside a b{font-variant-numeric:tabular-nums;font-size:12px;color:var(--acc);min-width:18px}
+aside a:hover,aside a.sel{background:#1e3360;color:#fff}
+aside .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.themebtn{margin:18px 8px 0;width:calc(100% - 16px);padding:9px;border-radius:9px;border:1px solid #2c4170;background:transparent;color:var(--navink)}
+.menubtn{display:none;position:fixed;top:12px;left:12px;z-index:20;background:var(--nav);color:#fff;border:0;border-radius:10px;padding:9px 13px}
+main{margin-left:280px;padding:34px 44px 80px;max-width:1120px}
+/* kapak */
+.hero{background:linear-gradient(135deg,#0f1f3d,#1d3a75);color:#fff;border-radius:18px;padding:34px 34px 30px;margin-bottom:26px}
+.hero .ey{color:var(--acc);font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:34px;margin:8px 0 10px}
+.hero p{color:#cfdaf0;max-width:760px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.legend span{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.12)}
+/* kartlar */
+section.topic{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:16px;padding:26px 28px;margin:0 0 22px;scroll-margin-top:16px}
+.thead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:12px;background:var(--tb);color:var(--tc);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.thead h2{margin:0;font-size:23px}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--tb);color:var(--tc);margin-bottom:4px}
+.k1{--tc:var(--c1);--tb:var(--c1b)}.k2{--tc:var(--c2);--tb:var(--c2b)}.k3{--tc:var(--c3);--tb:var(--c3b)}
+.k4{--tc:var(--c4);--tb:var(--c4b)}.k5{--tc:var(--c5);--tb:var(--c5b)}.k6{--tc:var(--c6);--tb:var(--c6b)}
+h3{font-size:17px;margin-top:20px;color:var(--tc)}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14.5px}
+th{background:var(--tb);color:var(--tc);text-align:left;padding:9px 12px;font-weight:700}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl{overflow-x:auto}
+.box{border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px}
+.box b.t{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.tip{background:var(--tip);border-left:5px solid var(--tipline)}
+.tip b.t{color:#a16207}
+html.dark .tip b.t{color:var(--acc)}
+.ex{background:var(--tb);border-left:5px solid var(--tc)}
+.ex b.t{color:var(--tc)}
+.warn{background:var(--warn);border-left:5px solid var(--warnline)}
+.warn b.t{color:var(--bad)}
+.def{border:1px dashed var(--tc);background:transparent}
+.def b.t{color:var(--tc)}
+pre.cmd{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.65 Consolas,"Cascadia Mono",Menlo,monospace;margin:12px 0;position:relative}
+pre.cmd .c{color:var(--codecom)}
+pre.cmd .p{color:var(--codeprompt);user-select:none}
+pre.cmd .copy{position:absolute;top:8px;right:8px;font-size:11px;background:#1f2b47;color:#cbd6ee;border:0;border-radius:6px;padding:4px 9px}
+code{font-family:Consolas,Menlo,monospace;background:var(--tb,#eef1f7);color:var(--tc,inherit);padding:1px 6px;border-radius:5px;font-size:.92em}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.flow span{background:var(--tb);color:var(--tc);font-weight:700;border-radius:10px;padding:8px 13px;font-size:14px}
+.flow i{color:var(--sub);font-style:normal}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:14px}
+.mini h4{margin:0 0 6px;font-size:15px}
+.lead{font-size:16.5px}
+/* test */
+.quizwrap,.openwrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin:0 0 26px;scroll-margin-top:16px}
+.qtop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1d4ed8,#e0a526);width:0;transition:width .3s}
+.qtopic{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase}
+.qtext{font-size:19px;font-weight:650;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.opt:hover:not(:disabled){border-color:var(--c3)}
+.opt .l{font-weight:800;color:var(--c3);min-width:20px}
+.opt.right{border-color:var(--ok);background:var(--okb)}
+.opt.wrong{border-color:var(--bad);background:var(--badb)}
+.opt:disabled{cursor:default}
+.expl{margin-top:14px;border-radius:12px;padding:14px 16px;display:none}
+.expl.show{display:block}
+.expl.ok{background:var(--okb);border-left:5px solid var(--ok)}
+.expl.no{background:var(--badb);border-left:5px solid var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--c3);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700}
+.dots button.cur{border-color:var(--c3);box-shadow:0 0 0 2px var(--c3) inset}
+.dots button.r{background:var(--okb);border-color:var(--ok)}
+.dots button.w{background:var(--badb);border-color:var(--bad)}
+.score{font-weight:800;font-size:15px}
+.summary{display:none;margin-top:18px;border-radius:14px;padding:18px;background:var(--c3b)}
+.summary.show{display:block}
+/* açık uçlu */
+.oq{border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.oq h4{margin:0 0 10px;font-size:16.5px}
+.oq h4 span{color:var(--c6);margin-right:6px}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:15px/1.5 inherit;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--c6)}
+.orow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.obtn{border:0;border-radius:9px;padding:8px 15px;font-weight:700;background:var(--c6);color:#fff}
+.obtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.res{display:none;margin-top:12px;border-radius:12px;padding:14px;background:var(--c6b)}
+.res.show{display:block}
+.kw{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0}
+.kw.y{background:var(--okb);color:var(--ok)}
+.kw.n{background:var(--badb);color:var(--bad)}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%}
+.model{display:none;margin-top:10px;border-left:4px solid var(--c6);padding:10px 14px;background:var(--bg);border-radius:8px}
+.model.show{display:block}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600}
+.toc a small{display:block;color:var(--tc);font-weight:800;font-size:11px;letter-spacing:1px}
+footer{color:var(--sub);font-size:13px;margin-top:30px}
+@media(max-width:980px){
+  aside{transform:translateX(-100%);transition:transform .25s}
+  aside.open{transform:none}
+  .menubtn{display:block}
+  main{margin-left:0;padding:62px 16px 60px}
+  .grid2{grid-template-columns:1fr}
+  .toc{grid-template-columns:1fr 1fr}
+  section.topic,.quizwrap,.openwrap{padding:20px 16px}
+  .hero{padding:24px 20px}.hero h1{font-size:27px}
+}
+/* JS yokken (iPhone önizlemesi) yalnız etkileşimli parçalar gizlenir, içerik görünür kalır */
+.nojs .jsonly{display:none!important}
+.k7{--tc:var(--c7);--tb:var(--c7b)}
+.labmeta{font-size:13.5px;color:var(--sub);margin:-4px 0 12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.step h4{margin:0 0 4px;font-size:15.5px}
+.step h4 b{color:var(--tc);margin-right:6px}
+.step p{margin:6px 0 0;font-size:15px}
+pre.cmd .out{color:#a9b8d3}
+.flag{font:700 15px Consolas,Menlo,monospace;color:var(--tc);word-break:break-all}
+.qitem{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.qitem .qtext{font-size:16.5px;margin:4px 0 10px}
+.qitem .opt{width:100%}
+.nojs .qitem .opt{cursor:default}
+details.ans{margin-top:10px;border-radius:10px;padding:10px 14px;background:var(--c3b)}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--c3)}
+details.ans[open] summary{margin-bottom:6px}
+details.ans.ok{background:var(--okb)}details.ans.no{background:var(--badb)}
+.oq details.ans{background:var(--c6b)}.oq details.ans summary{color:var(--c6)}
+.kws{margin-top:6px;font-size:13.5px;color:var(--sub)}
+@media print{aside,.menubtn,.copy{display:none}main{margin:0}}
+
+/* ---------- 3 test, tek tek soru ---------- */
+.nojsonly{}
+html:not(.nojs) .nojsonly{display:none}
+.ttabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.ttab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;min-width:120px;line-height:1.25}
+.ttab small{font-weight:600;color:var(--sub);font-size:12px;margin-top:2px}
+.ttab.on{border-color:var(--c3);background:var(--c3b);color:var(--c3)}
+.ttab.fin small{color:var(--ok)}
+.quizjs .tgrp{display:none}
+.quizjs .qitem{display:none;border:0;padding:0;margin:0}
+.quizjs .qitem.on{display:block;animation:qin .25s ease}
+@keyframes qin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.quizjs .qitem .qtext{font-size:19px;font-weight:650;margin:6px 0 16px}
+.quizjs .qitem:not(.done) details.ans{display:none}
+.quizjs details.ans summary{list-style:none;pointer-events:none}
+.quizjs details.ans summary::-webkit-details-marker{display:none}
+.quizjs details.ans.ok summary{color:var(--ok)}.quizjs details.ans.no summary{color:var(--bad)}
+.quizjs details.ans.ok{border-left:5px solid var(--ok)}.quizjs details.ans.no{border-left:5px solid var(--bad)}
+.opt.right{border-color:var(--ok);background:var(--okb);box-shadow:0 0 0 1px var(--ok) inset}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badb);box-shadow:0 0 0 1px var(--bad) inset}
+.opt.wrong .l{color:var(--bad)}
+.opt .mk{margin-left:auto;font-weight:800}
+.opt.right .mk{color:var(--ok)}.opt.wrong .mk{color:var(--bad)}
+.navr{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.summary h3{margin-top:0;color:var(--c3)}
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
+.sumgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.sumgrid b{display:block;font-size:24px}
+.sumgrid .g b{color:var(--ok)}.sumgrid .r b{color:var(--bad)}.sumgrid .e b{color:var(--sub)}.sumgrid .p b{color:var(--c3)}
+.summary table{background:var(--card);border-radius:10px;overflow:hidden}
+.summary td.st{font-weight:800;white-space:nowrap}
+.summary td.st.g{color:var(--ok)}.summary td.st.r{color:var(--bad)}.summary td.st.e{color:var(--sub)}
+.summary tr.jump{cursor:pointer}.summary tr.jump:hover td{background:var(--bg)}
+.sumbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.sumgrid{grid-template-columns:1fr 1fr}.ttab{min-width:0;flex:1}.navr{width:100%}.navr .btn{flex:1}#qprev{width:100%}}
+/* ---------- karanlık mod düğmesi ---------- */
+.themefab{position:fixed;top:12px;right:14px;z-index:30;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.themefab:hover{border-color:var(--c3)}
+body,section.topic,.quizwrap,.openwrap,.opt,.ttab,.mini,.oq,textarea{transition:background-color .25s,color .25s,border-color .25s}
+html.dark code{background:var(--tb,#1d2a47)}
+html.dark .themefab{box-shadow:0 4px 14px rgba(0,0,0,.5)}
+html.dark .summary{background:var(--c3b)}
+@media print{.themefab{display:none}}
+</style>
+</head>
+<body>
+<button class="themefab jsonly" id="themefab" type="button" onclick="toggleTheme()" aria-label="Karanlık / aydınlık mod"><span id="themeic">🌙</span><span id="themetx">Karanlık mod</span></button>
+<button class="menubtn jsonly" onclick="document.querySelector('aside').classList.toggle('open')">☰ Konular</button>
+<aside>
+  <div class="brand"><small>SYA203 · FİNAL</small>Kriptografi Ansiklopedisi</div>
+  <div class="grp">Klasik dünya</div>
+  <a href="#k1"><b>1</b>Kriptografi temelleri</a>
+  <a href="#k2"><b>2</b>Klasik şifreler</a>
+  <a href="#k3"><b>3</b>Frekans analizi, Sezar kırma</a>
+  <a href="#k4"><b>4</b>Tek kullanımlık şerit, Enigma</a>
+  <div class="grp">Simetrik</div>
+  <a href="#k5"><b>5</b>Simetrik şifreleme, AES</a>
+  <a href="#k6"><b>6</b>Blok modları ve IV</a>
+  <div class="grp">Asimetrik</div>
+  <a href="#k7"><b>7</b>Asimetrik şifreleme, RSA</a>
+  <a href="#k8"><b>8</b>Diffie-Hellman, ileri gizlilik</a>
+  <div class="grp">Bütünlük ve kimlik</div>
+  <a href="#k9"><b>9</b>Hash fonksiyonları</a>
+  <a href="#k10"><b>10</b>Parola saklama, sözlük saldırısı</a>
+  <a href="#k11"><b>11</b>HMAC ve dijital imza</a>
+  <div class="grp">Uygulama</div>
+  <a href="#k12"><b>12</b>PKI, sertifika, TLS</a>
+  <a href="#k13"><b>13</b>SSH anahtar yönetimi</a>
+  <a href="#k14"><b>14</b>Güvenli silme: shred</a>
+  <a href="#k15"><b>15</b>Steganografi, binwalk</a>
+  <div class="grp">Yönetim</div>
+  <a href="#k16"><b>16</b>Anahtar yönetimi, kuantum, komut özeti</a>
+  <div class="grp">RootSIM lablar</div>
+  <a href="#lab-k21"><b>L1</b>K21 · Sezar'ı kır: frekans analizi</a>
+  <a href="#lab-k27"><b>L2</b>K27 · Sızan SSH anahtarına müdahale</a>
+  <a href="#lab-k13"><b>L3</b>K13 · Resim içinde gizli veri</a>
+  <div class="grp">Final hazırlık</div>
+  <a href="#test"><b>✓</b>30 soruluk test</a>
+  <a href="#acik"><b>✎</b>15 açık uçlu soru</a>
+  <button class="themebtn jsonly" id="themebtn" onclick="toggleTheme()">🌙 Karanlık mod</button>
+</aside>
+
+<main>
+<header class="hero">
+  <div class="ey">Siber Güvenlik Programı · 2026 Güz</div>
+  <h1>Kriptografi Temelleri<br>Final Hazırlık Ansiklopedisi</h1>
+  <p>Final ders notundaki 16 konunun tamamı, notun dışına çıkmadan, örnekler ve yorumlu komutlarla. Ardından RootSIM K21, K27 ve K13 lablarının adım adım çözümü, en sonda 30 soruluk test ve 15 açık uçlu soru.</p>
+  <div class="legend">
+    <span style="color:#fbbf6b">● Klasik</span><span style="color:#5eead4">● Simetrik</span><span style="color:#93b4ff">● Asimetrik</span><span style="color:#86efac">● Bütünlük</span><span style="color:#fda4b8">● Uygulama</span><span style="color:#d8b4fe">● Yönetim</span><span style="color:#67e8f9">● Lab</span>
+  </div>
+</header>
+
+<div class="toc">
+  <a class="k1" href="#k1"><small>1</small>Temeller</a><a class="k1" href="#k2"><small>2</small>Klasik şifreler</a><a class="k1" href="#k3"><small>3</small>Frekans analizi</a><a class="k1" href="#k4"><small>4</small>OTP ve Enigma</a>
+  <a class="k2" href="#k5"><small>5</small>AES</a><a class="k2" href="#k6"><small>6</small>Blok modları</a><a class="k3" href="#k7"><small>7</small>RSA</a><a class="k3" href="#k8"><small>8</small>Diffie-Hellman</a>
+  <a class="k4" href="#k9"><small>9</small>Hash</a><a class="k4" href="#k10"><small>10</small>Parola saklama</a><a class="k4" href="#k11"><small>11</small>HMAC ve imza</a><a class="k5" href="#k12"><small>12</small>PKI ve TLS</a>
+  <a class="k5" href="#k13"><small>13</small>SSH anahtarları</a><a class="k5" href="#k14"><small>14</small>shred</a><a class="k5" href="#k15"><small>15</small>Steganografi</a><a class="k6" href="#k16"><small>16</small>Yönetim ve özet</a>
+  <a class="k7" href="#lab-k21"><small>K21</small>Frekans analizi labı</a><a class="k7" href="#lab-k27"><small>K27</small>SSH anahtarı labı</a><a class="k7" href="#lab-k13"><small>K13</small>Stego labı</a>
+</div>
+<br>
+
+<!-- 1 -->
+<section class="topic k1" id="k1">
+  <div class="thead"><div class="num">1</div><div><span class="chip">Klasik dünya</span><h2>Kriptografi temelleri</h2></div></div>
+  <p class="lead">Kriptografi, bilgiyi yetkisiz kişiden saklamak için <b>matematik</b> kullanır. Dört amacı vardır: <b>gizlilik, bütünlük, kimlik doğrulama</b> ve <b>inkâr edilemezlik</b>.</p>
+
+  <div class="box def"><b class="t">Kerckhoffs ilkesi</b>Güvenlik <b>anahtara</b> bağlıdır, algoritmanın gizliliğine değil. Algoritma <b>açık</b> olmalı, anahtar <b>gizli</b> kalmalıdır.</div>
+
+  <h3>Dört amaç ve onları sağlayan araçlar</h3>
+  <div class="tbl"><table>
+    <tr><th>Amaç</th><th>Sağlayan araç</th><th>Örnekle</th></tr>
+    <tr><td><b>Gizlilik</b></td><td>Şifreleme</td><td>Mesajı yalnız alıcı okuyabilir.</td></tr>
+    <tr><td><b>Bütünlük</b></td><td>Hash, HMAC</td><td>Mesaj yolda değiştiyse anlaşılır.</td></tr>
+    <tr><td><b>Kimlik</b></td><td>Sertifika, imza</td><td>Mesajı gerçekten kimin gönderdiği kanıtlanır.</td></tr>
+    <tr><td><b>İnkâr edilemezlik</b></td><td>Dijital imza</td><td>Gönderen "ben göndermedim" diyemez.</td></tr>
+  </table></div>
+
+  <h3>Kodlama, şifreleme ve hash farklı işlerdir</h3>
+  <div class="tbl"><table>
+    <tr><th>İşlem</th><th>Anahtar</th><th>Geri dönüş</th><th>Örnek</th></tr>
+    <tr><td><b>Kodlama</b></td><td>Yok</td><td>Var</td><td>Base64</td></tr>
+    <tr><td><b>Şifreleme</b></td><td>Var</td><td>Var</td><td>AES, RSA</td></tr>
+    <tr><td><b>Hash</b></td><td>Yok</td><td>Yok (tek yönlü)</td><td>SHA-256</td></tr>
+  </table></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># "merhaba" metnini Base64 ile KODLAR (anahtar yok, gizlilik yok)</span>
+<span class="c"># -n : echo'nun sona satır sonu (\n) eklemesini engeller, yoksa çıktı değişir</span>
+<span class="p">$ </span>echo -n "merhaba" | base64
+<span class="c"># Çıktı: bWVyaGFiYQ==</span>
+
+<span class="c"># Aynı veriyi geri ÇÖZER; -d (decode) Base64'ten normal metne döndürür</span>
+<span class="p">$ </span>echo "bWVyaGFiYQ==" | base64 -d
+<span class="c"># Çıktı: merhaba</span></pre>
+
+  <div class="box tip"><b class="t">Püf noktası</b>Base64 bir <b>şifreleme değildir</b>. Anahtar kullanmaz, herkes <code>base64 -d</code> ile geri çevirir. Sınavda "Base64 ile şifrelenmiş" ifadesi gelirse tuzaktır: doğrusu <b>kodlanmış</b>tır. Hash ise geri çevrilemez; "hash'i çöz" diye bir işlem yoktur.</div>
+</section>
+
+<!-- 2 -->
+<section class="topic k1" id="k2">
+  <div class="thead"><div class="num">2</div><div><span class="chip">Klasik dünya</span><h2>Klasik şifreler</h2></div></div>
+  <p class="lead"><b>Sezar şifresi</b> her harfi sabit sayıda kaydırır; 25 denemeyle kırılır. <b>Vigenère şifresi</b> her harfi farklı kaydırır, anahtar sözcüğü tekrar eder.</p>
+  <div class="tbl"><table>
+    <tr><th>Şifre</th><th>Yöntem</th><th>Zayıflık</th></tr>
+    <tr><td><b>Sezar</b></td><td>Sabit kaydırma</td><td>25 olasılık</td></tr>
+    <tr><td><b>Vigenère</b></td><td>Değişken kaydırma</td><td>Anahtar tekrarı</td></tr>
+    <tr><td><b>Yerine koyma</b></td><td>Harf eşleme</td><td>Frekans analizi</td></tr>
+  </table></div>
+
+  <div class="grid2">
+    <div class="box ex"><b class="t">Sezar örneği (kaydırma 3)</b>
+      <code>MERHABA</code> → her harf 3 ileri → <code>PHUKDED</code><br>
+      M→P, E→H, R→U, H→K, A→D, B→E, A→D.<br>
+      Dikkat: iki <b>A</b> harfi ikisi de <b>D</b> oldu. Sabit kaydırma aynı harfi hep aynı harfe çevirir.</div>
+    <div class="box ex"><b class="t">Vigenère örneği (anahtar "BC")</b>
+      B = 1, C = 2 kaydırma; anahtar BCBCBCB diye tekrar eder.<br>
+      <code>ANAHTAR</code> → <code>BPBJUCS</code><br>
+      İlk iki <b>A</b> → <b>B</b>, sondaki <b>A</b> → <b>C</b>. Aynı harf farklı çıktı verdi; ama anahtar tekrar ettiği için desen yine yakalanabilir.</div>
+  </div>
+
+
+  <div class="box tip"><b class="t">Ortak zayıflık</b>Klasik şifrelerin ortak zayıflığı <b>küçük anahtar uzayı</b> ve <b>dilin istatistik özelliklerini korumasıdır</b>.</div>
+</section>
+
+<!-- 3 -->
+<section class="topic k1" id="k3">
+  <div class="thead"><div class="num">3</div><div><span class="chip">Klasik dünya</span><h2>Frekans analizi ve Sezar kırma</h2></div></div>
+  <p class="lead">Şifreli metinde hangi harfin <b>en sık</b> geçtiğine bakılır. Türkçede en sık harfler <b>"a" ve "e"</b>dir. Sezar şifresinde en sık harf, düz metindeki en sık harfe eşlenir ve kaydırma bulunur.</p>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># 1) En sık 3 harfi bul (parçaların görevi aşağıdaki tabloda)</span>
+<span class="p">$ </span>grep -o '[A-Z]' /root/frequency/intercept-1.txt | sort | uniq -c | sort -rn | head -3
+
+<span class="c"># 2) En sık harf H çıktıysa kaydırma 7'dir (A→H). Geri kaydırıp çöz:</span>
+<span class="c">#   &lt; dosya : girdiyi dosyadan okur,  &gt; dosya : sonucu yeni dosyaya yazar</span>
+<span class="p">$ </span>tr 'H-ZA-G' 'A-Z' &lt; /root/frequency/intercept-1.txt &gt; /root/frequency/decrypted-1.txt</pre>
+
+  <div class="tbl"><table>
+    <tr><th>Parça</th><th>Görev</th></tr>
+    <tr><td><code>grep -o '[A-Z]'</code></td><td>Yalnız büyük harfleri satır satır yazar</td></tr>
+    <tr><td><code>sort | uniq -c</code></td><td>Aynı harfleri sayar</td></tr>
+    <tr><td><code>sort -rn | head -3</code></td><td>En sık üçünü büyükten küçüğe verir</td></tr>
+    <tr><td><code>tr 'H-ZA-G' 'A-Z'</code></td><td>H→A olacak şekilde harfleri kaydırır</td></tr>
+  </table></div>
+
+  <div class="box ex"><b class="t">Baştan sona çözülmüş örnek</b>
+    Ele geçen şifreli metin: <code>TLYOHIH</code><br>
+    1. Sayım: <b>H</b> iki kez geçiyor, en sık harf H.<br>
+    2. Türkçede en sık harf A olduğuna göre <b>A→H</b>: A'dan H'ye 7 adım, kaydırma = <b>7</b>.<br>
+    3. <code>echo TLYOHIH | tr 'H-ZA-G' 'A-Z'</code> → <code>MERHABA</code><br>
+    4. Metin anlamlı çıktı, demek ki <b>tahmin doğru</b>.</div>
+  <div class="box def"><b class="t">Not: tr iki küme alır</b><code>H-ZA-G</code> dizgisi H,I,…,Z ve A,…,G sırasını, <code>A-Z</code> ise hedef sırayı gösterir. Kaydırmayı bulmak için sor: "Düz metindeki A, şifrede hangi harf oldu?"</div>
+  <p class="labmeta">Uygulaması: <a href="#lab-k21">K21 · Sezar'ı kır labı</a></p>
+
+</section>
+
+<!-- 4 -->
+<section class="topic k1" id="k4">
+  <div class="thead"><div class="num">4</div><div><span class="chip">Klasik dünya</span><h2>Tek kullanımlık şerit ve Enigma</h2></div></div>
+  <p class="lead">Tek kullanımlık şerit (<b>one-time pad</b>) matematiksel olarak <b>kırılamaz</b>. Ama yalnız üç koşul birlikte sağlanırsa.</p>
+  <div class="flow"><span>1. Anahtar rastgele</span><i>+</i><span>2. Mesaj kadar uzun</span><i>+</i><span>3. Yalnız bir kez kullanılır</span></div>
+  <p>Anahtar <b>tekrar ederse</b> şifre çözülür.</p>
+  <h3>Enigma</h3>
+  <p>Enigma <b>rotorlarla</b> her harfi farklı şifreler. Onu çözen şey algoritmanın zayıflığı değil; <b>bilinen düz metin</b> ve <b>tekrar eden kalıplar</b> oldu.</p>
+  <div class="box ex"><b class="t">Örnek</b>Bir operatör her gün aynı kalıpla mesaja başlarsa, saldırgan o kalıbı "bilinen düz metin" olarak kullanır ve ayarları bulur.</div>
+  <div class="box tip"><b class="t">Dersin özü (sınavda sorulur)</b>Algoritma güçlü olsa da <b>kullanım hatası</b> sistemi çözer. <b>Anahtar yönetimi kriptografinin kaderidir.</b></div>
+</section>
+
+<!-- 5 -->
+<section class="topic k2" id="k5">
+  <div class="thead"><div class="num">5</div><div><span class="chip">Simetrik</span><h2>Simetrik şifreleme ve AES</h2></div></div>
+  <p class="lead">Simetrik şifrelemede <b>aynı anahtar</b> hem şifreler hem çözer. <b>Hızlıdır</b> ve büyük veride kullanılır. Sorun <b>anahtar paylaşımıdır</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Tür</th><th>Çalışma</th><th>Örnek</th></tr>
+    <tr><td><b>Blok</b></td><td>Veriyi bloklara böler</td><td>AES</td></tr>
+    <tr><td><b>Akış</b></td><td>Bit bit şifreler</td><td>ChaCha20</td></tr>
+  </table></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># belge.txt dosyasını AES-256-CBC ile ŞİFRELER, sonuç belge.enc olur</span>
+<span class="c">#   enc            : openssl'in simetrik şifreleme alt komutu</span>
+<span class="c">#   -aes-256-cbc   : algoritma AES, anahtar 256 bit, blok modu CBC</span>
+<span class="c">#   -pbkdf2        : girilen paroladan anahtarı güvenli biçimde türetir</span>
+<span class="c">#   -in / -out     : girdi dosyası / çıktı dosyası</span>
+<span class="p">$ </span>openssl enc -aes-256-cbc -pbkdf2 -in belge.txt -out belge.enc
+
+<span class="c"># Aynı parola ve aynı ayarlarla ÇÖZER; -d (decrypt) çözme demektir</span>
+<span class="p">$ </span>openssl enc -d -aes-256-cbc -pbkdf2 -in belge.enc -out belge.txt</pre>
+
+  <div class="box ex"><b class="t">Örnek</b>Ali ile Ayşe aynı parolayı biliyorsa Ali dosyayı şifreler, Ayşe aynı parola ile çözer. Peki parolayı Ayşe'ye nasıl güvenle ulaştıracak? İşte simetrik şifrelemenin <b>anahtar paylaşımı</b> sorunu. (Anahtarı ağdan göndermeden ortak anahtar kurmak: 8. konu, Diffie-Hellman.)</div>
+  <div class="box tip"><b class="t">Püf noktası</b>Çözerken de <b>aynı seçenekler</b> (<code>-aes-256-cbc -pbkdf2</code>) verilir; tek fark <code>-d</code>.</div>
+  <p>Eski algoritmalar (<b>DES, 3DES, RC4</b>) kullanılmaz. <b>AES</b> 128 ve 256 bit anahtarla güncel standarttır.</p>
+</section>
+
+<!-- 6 -->
+<section class="topic k2" id="k6">
+  <div class="thead"><div class="num">6</div><div><span class="chip">Simetrik</span><h2>Blok modları ve IV</h2></div></div>
+  <div class="tbl"><table>
+    <tr><th>Mod</th><th>Özellik</th><th>Durum</th></tr>
+    <tr><td><b>ECB</b></td><td>Aynı blok aynı çıktı</td><td style="color:var(--bad);font-weight:700">Kullanılmaz</td></tr>
+    <tr><td><b>CBC</b></td><td>Zincirleme, IV gerekir</td><td>Yaygın</td></tr>
+    <tr><td><b>CTR</b></td><td>Sayaç tabanlı</td><td>Hızlı</td></tr>
+    <tr><td><b>GCM</b></td><td>Şifreleme + bütünlük</td><td style="color:var(--ok);font-weight:700">Önerilen</td></tr>
+  </table></div>
+  <div class="box def"><b class="t">IV kuralı</b>IV her mesaj için <b>farklı</b> ve <b>tahmin edilemez</b> olmalıdır. Aynı anahtar ve IV tekrarı gizliliği bozar.</div>
+  <div class="grid2">
+    <div class="box ex"><b class="t">ECB örneği</b>Metin <code>EVET|EVET|HAYR</code> diye üç bloğa bölünsün. ECB'de ilk iki blok aynı olduğu için şifreli halleri de aynı çıkar: <code>X7|X7|Q2</code>. Saldırgan içeriği bilmese de "ilk iki blok aynı" desenini görür. Görüntüde de aynısı olur: ECB ile şifrelenen resmin <b>deseni korunur</b>.</div>
+    <div class="box ex"><b class="t">GCM örneği</b>GCM mesajı şifreler ve yanına bir <b>bütünlük etiketi</b> koyar. Yolda tek bir bit bile değişirse etiket tutmaz ve alıcı değişikliği anlar. Yani GCM hem gizlilik hem bütünlük sağlar.</div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="topic k3" id="k7">
+  <div class="thead"><div class="num">7</div><div><span class="chip">Asimetrik</span><h2>Asimetrik şifreleme ve RSA</h2></div></div>
+  <p class="lead">Asimetrik şifrelemede <b>açık ve özel anahtar çifti</b> vardır. Açık anahtar herkese verilir; özel anahtar gizli kalır.</p>
+  <div class="tbl"><table>
+    <tr><th>İşlem</th><th>Kullanılan anahtar</th></tr>
+    <tr><td><b>Şifreleme</b></td><td>Alıcının <b>açık</b> anahtarı</td></tr>
+    <tr><td><b>Çözme</b></td><td>Alıcının <b>özel</b> anahtarı</td></tr>
+    <tr><td><b>İmzalama</b></td><td>Gönderenin <b>özel</b> anahtarı</td></tr>
+    <tr><td><b>Doğrulama</b></td><td>Gönderenin <b>açık</b> anahtarı</td></tr>
+  </table></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># 2048 bitlik RSA ÖZEL anahtarı üretir ve ozel.pem dosyasına yazar (gizli tutulur)</span>
+<span class="p">$ </span>openssl genrsa -out ozel.pem 2048
+
+<span class="c"># Özel anahtardan AÇIK anahtarı çıkarır</span>
+<span class="c">#   -in ozel.pem : kaynak özel anahtar</span>
+<span class="c">#   -pubout      : çıktı olarak açık anahtarı ver</span>
+<span class="c">#   -out acik.pem: açık anahtar dosyası (herkesle paylaşılabilir)</span>
+<span class="p">$ </span>openssl rsa -in ozel.pem -pubout -out acik.pem</pre>
+
+  <div class="box ex"><b class="t">Ali → Ayşe örneği</b>
+    <b>Gizli mesaj:</b> Ali, <b>Ayşe'nin açık</b> anahtarıyla şifreler. Yalnız Ayşe, kendi <b>özel</b> anahtarıyla çözer.<br>
+    <b>İmzalı mesaj:</b> Ali, <b>kendi özel</b> anahtarıyla imzalar. Ayşe (ya da herkes) <b>Ali'nin açık</b> anahtarıyla doğrular.</div>
+  <div class="box tip"><b class="t">Hafıza kuralı</b>Gizlilik istiyorsan <b>alıcının</b> anahtarları; imza istiyorsan <b>gönderenin</b> anahtarları.</div>
+  <p>RSA <b>2048 bit ve üzeri</b> kullanılır. <b>ECC</b> daha kısa anahtarla eşdeğer güvenlik verir. Asimetrik işlemler <b>yavaştır</b>; büyük veri <b>simetrik anahtarla</b> şifrelenir.</p>
+</section>
+
+<!-- 8 -->
+<section class="topic k3" id="k8">
+  <div class="thead"><div class="num">8</div><div><span class="chip">Asimetrik</span><h2>Diffie-Hellman ve ileri gizlilik</h2></div></div>
+  <p class="lead">Diffie-Hellman iki tarafın <b>ortak anahtar üretmesini</b> sağlar; anahtar <b>ağ üzerinden gönderilmez</b>. Yalın hâli <b>kimlik doğrulaması yapmaz</b>.</p>
+  <div class="box ex"><b class="t">Araya girme örneği</b>
+    Ali ve Ayşe Diffie-Hellman ile anahtar kurmak istiyor. Araya giren saldırgan, Ali ile kendi arasında <b>bir</b>, kendi ile Ayşe arasında <b>başka bir</b> anahtar kurar. Ali ve Ayşe birbirleriyle konuştuklarını sanır; oysa her mesaj saldırgandan geçer.<br>
+    <b>Çözüm:</b> Diffie-Hellman <b>sertifika ile birlikte</b> kullanılır; böylece karşı tarafın kim olduğu doğrulanır.</div>
+  <div class="box def"><b class="t">İleri gizlilik (forward secrecy)</b>Her oturum için <b>ayrı anahtar</b> üretilir. Anahtar sızsa bile <b>eski kayıtlar çözülmez</b>.</div>
+  <div class="box ex"><b class="t">İleri gizlilik örneği</b>Saldırgan bir yıl boyunca şifreli trafiği kaydetsin, sonra bir anahtarı ele geçirsin. Her oturumun kendi anahtarı olduğu için kaydettiği eski oturumları açamaz.</div>
+</section>
+
+<!-- 9 -->
+<section class="topic k4" id="k9">
+  <div class="thead"><div class="num">9</div><div><span class="chip">Bütünlük ve kimlik</span><h2>Hash fonksiyonları</h2></div></div>
+  <p class="lead">Hash <b>sabit uzunlukta</b> özet üretir. <b>Tek bit</b> değişikliği özeti tamamen değiştirir; özetten girdi elde edilemez.</p>
+  <div class="tbl"><table>
+    <tr><th>Algoritma</th><th>Çıktı</th><th>Durum</th></tr>
+    <tr><td><b>MD5</b></td><td>128 bit</td><td style="color:var(--bad);font-weight:700">Kullanılmaz</td></tr>
+    <tr><td><b>SHA-1</b></td><td>160 bit</td><td style="color:var(--bad);font-weight:700">Kullanılmaz</td></tr>
+    <tr><td><b>SHA-256</b></td><td>256 bit</td><td style="color:var(--ok);font-weight:700">Önerilen</td></tr>
+    <tr><td><b>SHA-3</b></td><td>256/512 bit</td><td style="color:var(--ok);font-weight:700">Önerilen</td></tr>
+  </table></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># rapor.txt dosyasının SHA-256 özetini hesaplar (64 onaltılık karakter = 256 bit)</span>
+<span class="c"># Dosyada tek bir karakter değişse bu özet tamamen başka çıkar</span>
+<span class="p">$ </span>sha256sum rapor.txt</pre>
+
+  <div class="box ex"><b class="t">Tek harf, bambaşka özet</b>
+    <code>merhaba</code> → <code style="word-break:break-all">4c6bcdd55f3153e1939669ab1ec039e4059174dc25abdfcb2f58868849b4d61b</code><br>
+    <code>Merhaba</code> → <code style="word-break:break-all">7fdc9f4717c5fe66df286c700fab969b4d6209d03aa84624c5f8f58c17c9c058</code><br>
+    Yalnız ilk harf büyüdü, ama iki özet arasında hiçbir benzerlik yok. Uzunluk ise ikisinde de aynı: sabit 256 bit.</div>
+  <div class="box def"><b class="t">Çakışma (collision)</b>İki <b>farklı</b> girdinin <b>aynı</b> özeti vermesidir; iyi hash fonksiyonunda pratikte imkânsızdır.</div>
+</section>
+
+<!-- 10 -->
+<section class="topic k4" id="k10">
+  <div class="thead"><div class="num">10</div><div><span class="chip">Bütünlük ve kimlik</span><h2>Parola saklama ve sözlük saldırısı</h2></div></div>
+  <p class="lead">Parola <b>düz metin tutulmaz</b>. <b>Tuz</b> her kullanıcı için rastgele eklenir; böylece aynı parola farklı özet üretir.</p>
+  <div class="tbl"><table>
+    <tr><th>Yöntem</th><th>Değerlendirme</th></tr>
+    <tr><td><b>Düz metin</b></td><td style="color:var(--bad);font-weight:700">Kesinlikle yanlış</td></tr>
+    <tr><td><b>Tuzsuz MD5</b></td><td>Rainbow table ile kırılır</td></tr>
+    <tr><td><b>bcrypt / argon2</b></td><td style="color:var(--ok);font-weight:700">Yavaş, önerilen</td></tr>
+  </table></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># Verilen özetin hangi algoritmayla üretildiğini tahmin eder</span>
+<span class="p">$ </span>hashid '$2y$10$...'
+
+<span class="c"># John the Ripper ile sözlük saldırısı</span>
+<span class="c">#   --wordlist=sozluk.txt : denenecek parola listesi (sözlük)</span>
+<span class="c">#   hash.txt              : kırılmak istenen özetlerin olduğu dosya</span>
+<span class="c"># John sözlükteki her kelimenin özetini alır, hash.txt'tekiyle eşleşeni bulur</span>
+<span class="p">$ </span>john --wordlist=sozluk.txt hash.txt</pre>
+
+  <div class="box ex"><b class="t">Tuz örneği</b>
+    Ali ve Ayşe'nin parolası aynı: <code>123456</code>.<br>
+    Tuzsuz: ikisinin özeti de aynı çıkar. Biri kırılırsa ikisi birden kırılır; hazır tablo (rainbow table) da işe yarar.<br>
+    Tuzlu: Ali'ye rastgele bir tuz, Ayşe'ye başka bir tuz eklenir. Aynı parola artık <b>farklı özet</b> verir, hazır tablo işe yaramaz.</div>
+  <div class="box tip"><b class="t">Püf noktası</b><b>Yavaş hash</b> deneme hızını düşürür; <b>çevrimdışı saldırıya karşı en etkili önlemdir</b>. <b>Tuzsuz MD5</b> özetleri sızarsa parolalar büyük olasılıkla <b>çoktan kırılmıştır</b>.</div>
+</section>
+
+<!-- 11 -->
+<section class="topic k4" id="k11">
+  <div class="thead"><div class="num">11</div><div><span class="chip">Bütünlük ve kimlik</span><h2>HMAC ve dijital imza</h2></div></div>
+  <p class="lead"><b>HMAC anahtarlı hashtir</b>; mesajın değişmediğini ve doğru anahtarla üretildiğini kanıtlar. Yalın hash bütünlük verir ama <b>kimlik vermez</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Yapı</th><th>Sağladığı</th></tr>
+    <tr><td><b>Hash</b></td><td>Bütünlük (zayıf)</td></tr>
+    <tr><td><b>HMAC</b></td><td>Bütünlük + anahtar sahipliği</td></tr>
+    <tr><td><b>Dijital imza</b></td><td>Bütünlük + kimlik + inkâr edilemezlik</td></tr>
+  </table></div>
+  <p>Dijital imza, mesajın <b>özetini gönderenin özel anahtarıyla</b> şifreler; alıcı <b>açık anahtarla</b> doğrular. <b>İmza mesajı gizlemez.</b></p>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># mesaj.txt için "gizli" anahtarıyla HMAC-SHA256 üretir</span>
+<span class="c">#   dgst          : özet (digest) alt komutu</span>
+<span class="c">#   -sha256       : kullanılacak hash algoritması</span>
+<span class="c">#   -hmac "gizli" : özete paylaşılan gizli anahtarı katar</span>
+<span class="p">$ </span>openssl dgst -sha256 -hmac "gizli" mesaj.txt
+
+<span class="c"># belge.txt'yi İMZALAR: özetini ozel.pem (gönderenin özel anahtarı) ile imzalar</span>
+<span class="c">#   -sign ozel.pem : imzalamada kullanılan özel anahtar</span>
+<span class="c">#   -out imza.bin  : üretilen imza dosyası</span>
+<span class="p">$ </span>openssl dgst -sha256 -sign ozel.pem -out imza.bin belge.txt
+
+<span class="c"># İMZAYI DOĞRULAR: acik.pem (gönderenin açık anahtarı) ile kontrol eder</span>
+<span class="c">#   -verify acik.pem      : doğrulamada kullanılan açık anahtar</span>
+<span class="c">#   -signature imza.bin   : kontrol edilecek imza</span>
+<span class="p">$ </span>openssl dgst -sha256 -verify acik.pem -signature imza.bin belge.txt</pre>
+
+  <div class="box ex"><b class="t">Örnekle üç yapı</b>
+    <b>Hash:</b> İndirdiğin dosyanın özeti siteyle aynıysa dosya bozulmamıştır. Ama özeti kim yazdı, bilemezsin.<br>
+    <b>HMAC:</b> Sunucu ve uygulama "gizli" anahtarı paylaşır. HMAC tutuyorsa mesaj değişmemiştir ve anahtarı bilen biri üretmiştir.<br>
+    <b>İmza:</b> Ali belgeyi özel anahtarıyla imzalar. Herkes Ali'nin açık anahtarıyla doğrular, Ali de sonra "ben imzalamadım" diyemez.</div>
+  <div class="box tip"><b class="t">Püf noktası</b>"İnkâr edilemezlik" geçiyorsa cevap <b>dijital imza</b>; HMAC bunu sağlamaz. İmzala = <code>-sign</code> + özel, doğrula = <code>-verify</code> + açık.</div>
+</section>
+
+<!-- 12 -->
+<section class="topic k5" id="k12">
+  <div class="thead"><div class="num">12</div><div><span class="chip">Uygulama</span><h2>PKI, sertifika ve TLS</h2></div></div>
+  <p class="lead">PKI, <b>açık anahtarın kime ait olduğunu</b> kanıtlar. Sertifika <b>açık anahtar, kimlik ve imzayı</b> bir arada taşır. Tarayıcı <b>kök CA</b>'ya güvenir.</p>
+  <div class="tbl"><table>
+    <tr><th>Bileşen</th><th>Görev</th></tr>
+    <tr><td><b>CA</b></td><td>Sertifika imzalar</td></tr>
+    <tr><td><b>CRL</b></td><td>İptal listesi</td></tr>
+    <tr><td><b>OCSP</b></td><td>Anlık iptal sorgusu</td></tr>
+  </table></div>
+  <h3>TLS 1.3 ne değiştirdi?</h3>
+  <div class="flow"><span>Zayıf algoritmaları kaldırdı</span><span>El sıkışmayı kısalttı</span><span>İleri gizliliği zorunlu kıldı</span></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># ornek.com'un 443 (HTTPS) portuna TLS 1.3 ile bağlanır</span>
+<span class="c">#   s_client          : TLS istemcisi gibi davranan test aracı</span>
+<span class="c">#   -connect host:443 : bağlanılacak sunucu ve port</span>
+<span class="c">#   -tls1_3           : yalnız TLS 1.3 kullanmaya zorlar</span>
+<span class="p">$ </span>openssl s_client -connect ornek.com:443 -tls1_3
+
+<span class="c"># Sertifikanın geçerlilik tarihlerini gösterir</span>
+<span class="c">#   x509      : sertifika işlemleri</span>
+<span class="c">#   -noout    : sertifikanın kodlanmış halini basmaz</span>
+<span class="c">#   -dates    : başlangıç ve bitiş tarihlerini yazar</span>
+<span class="p">$ </span>openssl x509 -in sertifika.pem -noout -dates</pre>
+
+  <div class="box ex"><b class="t">Örnek</b>Bir sertifikanın özel anahtarı çalındı. CA o sertifikayı iptal eder. Tarayıcı bunu ya iptal listesinden (<b>CRL</b>) ya da anında sorarak (<b>OCSP</b>) öğrenir.</div>
+  <div class="box tip"><b class="t">Püf noktası</b><b>Kilit simgesi</b> sitenin <b>güvenilir</b> olduğunu değil, trafiğin <b>şifreli</b> olduğunu gösterir. Sahte bir site de kilit simgesi gösterebilir.</div>
+</section>
+
+<!-- 13 -->
+<section class="topic k5" id="k13">
+  <div class="thead"><div class="num">13</div><div><span class="chip">Uygulama</span><h2>SSH anahtar yönetimi</h2></div></div>
+  <p class="lead">SSH anahtar çifti, <b>parola yerine</b> kimlik doğrulama sağlar. <b>Açık anahtar</b> sunucudaki <code>authorized_keys</code> dosyasına yazılır; <b>özel anahtar</b> istemcide kalır ve paylaşılmaz.</p>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># Yeni bir ed25519 anahtar çifti üretir</span>
+<span class="c">#   -t ed25519                 : anahtar türü</span>
+<span class="c">#   -f /root/.ssh/deniz_new    : dosya adı (özel: deniz_new, açık: deniz_new.pub)</span>
+<span class="c">#   -C deniz@dev-2026          : yorum; anahtarın kime ait olduğunu belirtir</span>
+<span class="c">#   -N 'Uzun-Parola-2026'      : özel anahtarı koruyan anahtar parolası</span>
+<span class="p">$ </span>ssh-keygen -t ed25519 -f /root/.ssh/deniz_new -C deniz@dev-2026 -N 'Uzun-Parola-2026'
+
+<span class="c"># Açık anahtarın parmak izini (fingerprint) gösterir: -l parmak izi, -f dosya</span>
+<span class="p">$ </span>ssh-keygen -lf /root/.ssh/deniz_new.pub
+
+<span class="c"># Açık anahtarı yetkili anahtarlar dosyasının SONUNA ekler</span>
+<span class="c">#   &gt;&gt; : dosyanın üzerine yazmaz, sona ekler ( &gt; olsaydı eski anahtarlar silinirdi )</span>
+<span class="p">$ </span>cat /root/.ssh/deniz_new.pub &gt;&gt; /root/.ssh/authorized_keys</pre>
+
+  <div class="tbl"><table>
+    <tr><th>Seçenek</th><th>Görev</th></tr>
+    <tr><td><code>-t</code></td><td>Anahtar türü (ed25519, rsa)</td></tr>
+    <tr><td><code>-f</code></td><td>Dosya adı</td></tr>
+    <tr><td><code>-C</code></td><td>Yorum (kullanıcı bilgisi)</td></tr>
+    <tr><td><code>-N</code></td><td>Anahtar parolası</td></tr>
+    <tr><td><code>-lf</code></td><td>Anahtarın parmak izini gösterir</td></tr>
+  </table></div>
+
+  <h3>Senaryo: özel anahtar paylaşım klasörüne sızdı</h3>
+  <p>Sızan bir özel anahtar sunucuda yetki veriyorsa, <code>authorized_keys</code> içindeki satır bulunup silinir.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># 1) Paylaşım klasöründe özel anahtar içeren dosyaları bul</span>
+<span class="c">#   -r : alt klasörlerle birlikte ara,  -l : yalnız dosya adlarını yaz</span>
+<span class="c">#   'BEGIN OPENSSH PRIVATE KEY' : OpenSSH özel anahtar dosyasının ilk satırı</span>
+<span class="p">$ </span>grep -rl 'BEGIN OPENSSH PRIVATE KEY' /srv/paylasim
+
+<span class="c"># 2) Yetkili anahtarlar dosyasından o anahtarın satırını SİL</span>
+<span class="c">#   -i              : değişikliği dosyanın kendisine uygular (yerinde düzenleme)</span>
+<span class="c">#   '/deniz@dev/d'  : içinde "deniz@dev" geçen her satırı siler (d = delete)</span>
+<span class="p">$ </span>sed -i '/deniz@dev/d' /root/.ssh/authorized_keys
+
+<span class="c"># 3) Sızan anahtarın parmak izini al, yetkili kayıttakiyle karşılaştır</span>
+<span class="p">$ </span>ssh-keygen -lf /srv/paylasim/proje/.backup/id_ed25519.pub</pre>
+  <p class="labmeta">Uygulaması: <a href="#lab-k27">K27 · Sızan SSH anahtarına müdahale labı</a></p>
+
+  <div class="box def"><b class="t">Parmak izi neden önemli?</b>Parmak izi karşılaştırması, sızan anahtarın yetkili kayıtla <b>aynı olup olmadığını</b> gösterir. Aynıysa erişim <b>o anahtarla</b> sağlanıyor demektir.</div>
+  <div class="box warn"><b class="t">Dikkat: sıra ve sed deseni</b><code>sed -i '/desen/d'</code> desene uyan <b>bütün</b> satırları siler. Yeni anahtarın yorumu <code>deniz@dev-2026</code> olduğu için <code>/deniz@dev/d</code> onu da yakalar. Bu yüzden önce eski satır silinir, yeni anahtar sonra üretilip eklenir (K27 labındaki sıra).</div>
+</section>
+
+<!-- 14 -->
+<section class="topic k5" id="k14">
+  <div class="thead"><div class="num">14</div><div><span class="chip">Uygulama</span><h2>Güvenli silme: shred</h2></div></div>
+  <p class="lead">Dosyayı <code>rm</code> ile silmek yalnız <b>dizin kaydını</b> kaldırır; veri diskte kalır. <code>shred</code> dosyanın <b>üzerine rastgele veri</b> yazar.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># Sızan özel anahtarın üzerine rastgele veri yazar, sonra dosyayı kaldırır</span>
+<span class="c">#   -u : üzerine yazdıktan sonra dosyayı siler (unlink)</span>
+<span class="c">#   -v : yapılan işlemi adım adım ekrana yazar (verbose)</span>
+<span class="p">$ </span>shred -u -v /srv/paylasim/proje/.backup/id_ed25519
+
+<span class="c"># Klasörü listeleyip dosyanın gerçekten gittiğini kontrol eder</span>
+<span class="p">$ </span>ls -l /srv/paylasim/proje/.backup/</pre>
+  <div class="box ex"><b class="t">Örnek</b>Sızan anahtarı shred ile yok ettin. Ama aynı dosyanın bir <b>yedeği</b>, <b>SSD kalıntısı</b> ya da <b>anlık görüntüsü</b> başka yerde durabilir. Saldırgan anahtarı çoktan kopyalamış da olabilir. Bu yüzden anahtar <b>iptal edilip yenisi üretilmelidir</b>.</div>
+  <div class="box tip"><b class="t">Dersin özü (sınavda sorulur)</b><b>İmha tek başına güvenlik değildir.</b> Asıl çözüm <b>yetkinin kaldırılması</b> ve <b>yeni anahtar üretimidir</b>.</div>
+</section>
+
+<!-- 15 -->
+<section class="topic k5" id="k15">
+  <div class="thead"><div class="num">15</div><div><span class="chip">Uygulama</span><h2>Steganografi ve binwalk</h2></div></div>
+  <p class="lead">Steganografi bilgiyi <b>başka dosyanın içine</b> gömer; amaç içeriği gizlemek değil, <b>varlığını saklamaktır</b>. En yaygın yöntem <b>en az anlamlı bit (LSB)</b> değişimidir.</p>
+  <div class="tbl"><table>
+    <tr><th>Yöntem</th><th>Ortam</th><th>Not</th></tr>
+    <tr><td><b>LSB</b></td><td>Görsel, ses</td><td>Kolay, dayanıksız</td></tr>
+    <tr><td><b>Meta veri</b></td><td>JPEG, PDF</td><td>EXIF alanı</td></tr>
+    <tr><td><b>Filigran</b></td><td>Görsel, video</td><td>Sıkıştırmaya dayanıklı</td></tr>
+  </table></div>
+
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="c"># Resmin içindeki gömülü dosya imzalarını tarar; tür ve ofset (konum) raporlar</span>
+<span class="p">$ </span>binwalk /root/image/photo.jpg
+
+<span class="c"># Aynı taramanın sonucunu ekrana değil report.txt dosyasına yazar ( &gt; yönlendirme )</span>
+<span class="p">$ </span>binwalk /root/image/photo.jpg &gt; /root/image/report.txt
+
+<span class="c"># Dosyada flag{...} biçimindeki bayrağı arar</span>
+<span class="c">#   -o           : satırın tamamını değil, yalnız eşleşen parçayı yazar</span>
+<span class="c">#   flag{        : bayrağın başlangıcı</span>
+<span class="c">#   [^}]*        : "}" dışındaki her karakter, istediği kadar</span>
+<span class="c">#   }            : bayrağın bitişi</span>
+<span class="p">$ </span>grep -o 'flag{[^}]*}' /root/image/photo.jpg</pre>
+
+  <div class="box ex"><b class="t">Örnek</b>
+    <b>Şifreleme:</b> Mesajı herkes görür ama okuyamaz.<br>
+    <b>Steganografi:</b> Kimse bir mesaj olduğundan haberdar olmaz; elinde sıradan bir tatil fotoğrafı vardır.</div>
+  <div class="box def"><b class="t">binwalk ve grep -o</b>binwalk dosya içindeki gömülü imzaları arar; arşivin <b>türünü</b> ve <b>ofsetini</b> raporlar. Resmin 128. ofsetinde bir arşiv çıkması, verinin resmin sonuna eklendiğini gösterir. <code>grep -o</code> yalnız eşleşen parçayı yazar; <code>flag{[^}]*}</code> deseni <code>flag{...}</code> biçimini arar.</div>
+  <p class="labmeta">Uygulaması: <a href="#lab-k13">K13 · Resim içinde gizli veri labı</a></p>
+</section>
+
+<!-- 16 -->
+<section class="topic k6" id="k16">
+  <div class="thead"><div class="num">16</div><div><span class="chip">Yönetim</span><h2>Anahtar yönetimi, kuantum, komut özeti</h2></div></div>
+  <p class="lead">Anahtarın bir <b>yaşam döngüsü</b> vardır.</p>
+  <div class="flow"><span>Üretim</span><i>→</i><span>Saklama</span><i>→</i><span>Kullanım</span><i>→</i><span>Döndürme</span><i>→</i><span>İmha</span></div>
+  <div class="grid2">
+    <div class="mini"><h4>KMS</h4>Anahtarı <b>merkezî</b> yönetir.</div>
+    <div class="mini"><h4>HSM</h4>Anahtarı <b>donanımda</b> saklar ve <b>dışarı çıkarmaz</b>.</div>
+  </div>
+  <div class="box ex"><b class="t">Örnek</b>13. konudaki senaryo bu döngünün canlı hali: sızan anahtar <b>imha</b> edildi (shred), yetkisi kaldırıldı ve yerine yeni anahtar <b>üretildi</b>. Anahtarı düzenli aralıklarla yenilemek ise <b>döndürme</b>dir.</div>
+  <h3>Kuantum</h3>
+  <p>Kuantum bilgisayarlar <b>RSA ve ECC</b>'yi tehdit eder; <b>kafes tabanlı post-kuantum</b> algoritmalar standartlaşmaktadır.</p>
+
+
+  <h3>Komut özeti</h3>
+  <div class="tbl"><table>
+    <tr><th>Görev</th><th>Komut</th></tr>
+    <tr><td>Kod çözme</td><td><code>base64 -d dosya</code></td></tr>
+    <tr><td>Özet</td><td><code>sha256sum dosya</code></td></tr>
+    <tr><td>AES şifreleme</td><td><code>openssl enc -aes-256-cbc -pbkdf2 -in x -out y</code></td></tr>
+    <tr><td>Frekans sayımı</td><td><code>grep -o '[A-Z]' dosya | sort | uniq -c | sort -rn | head -3</code></td></tr>
+    <tr><td>Kaydırma çözme</td><td><code>tr 'H-ZA-G' 'A-Z' &lt; girdi &gt; cikti</code></td></tr>
+    <tr><td>Gömülü veri</td><td><code>binwalk resim.jpg</code></td></tr>
+    <tr><td>Bayrak arama</td><td><code>grep -o 'flag{[^}]*}' dosya</code></td></tr>
+    <tr><td>Anahtar üretme</td><td><code>ssh-keygen -t ed25519 -f /root/.ssh/anahtar</code></td></tr>
+    <tr><td>Satır silme</td><td><code>sed -i '/desen/d' dosya</code></td></tr>
+    <tr><td>Güvenli silme</td><td><code>shred -u -v dosya</code></td></tr>
+  </table></div>
+</section>
+
+<!-- LABLAR -->
+<div class="box tip" id="lablar" style="margin:0 0 18px"><b class="t">RootSIM lablar</b>Üç lab, konu anlatımındaki komutların gerçek görevlerde nasıl kullanıldığını gösterir. Komutlar ve bayraklar lab notlarında yazdığı gibidir; ANAHTAR, MESAJ1 ve MESAJ2 yer tutucudur, gerçek dosya adı 1. görevin çıktısından alınır.</div>
+<!-- K21 -->
+<section class="topic k7" id="lab-k21">
+  <div class="thead"><div class="num" style="width:56px;font-size:16px">K21</div><div><span class="chip">RootSIM lab · Kripto uygulama · Orta</span><h2>Sezar'ı kır: frekans analizi</h2></div></div>
+  <p class="labmeta">Hedef: arsiv.sirket.lab · 5 görev · 100/100 · Konu: <a href="#k3">3. Frekans analizi ve Sezar kırma</a></p>
+  <p class="lead">Arşivde anahtarı bilinmeyen iki Sezar mesajı var. Anahtarı denemeden bulmanın yolu harfleri saymaktır: şifreli metinde en sık geçen harf, büyük olasılıkla açık metnin en sık harfinin (A) kaydırılmış hâlidir.</p>
+  <div class="box def"><b class="t">Önce mantık</b>Sezar şifresi harfin kimliğini değiştirir ama <b>sıklığını değiştirmez</b>. Açık metinde en çok geçen harf, şifreli metinde de en çok geçen harftir; yalnız adı farklıdır. En sık şifreli harf ile A arasındaki fark kaydırma miktarıdır.</div>
+  <h3>Görevler</h3>
+  <div class="step"><h4><b>1</b>Şifreli mesajları bul</h4><p style="margin-top:0;color:var(--sub)">Klasördeki şifreli dosyaların adlarını gör.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>ls /root/frequency
+<span class="c"># iki şifreli mesaj dosyası listelenir</span></pre>
+  <p>Sonraki komutlarda MESAJ1 ve MESAJ2 yazan yere bu çıktıdaki dosya adlarını koy. Lab kayıtlarında dosya adları yok; bu yüzden MESAJ1 ve MESAJ2 yer tutucu olarak duruyor.</p></div>
+  <div class="step"><h4><b>2</b>Birinci mesajın frekans tablosunu çıkar</h4><p style="margin-top:0;color:var(--sub)">En sık geçen üç harfi say.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>grep -o '[A-Z]' /root/frequency/MESAJ1 | sort | uniq -c | sort -rn | head -3
+<span class="c"># en sık harf: H</span>
+<span class="c"># A→H = 7 kayma</span></pre>
+  <p>En üstteki harf H. Açık metnin en sık harfi A kabul edilince kayma 7 çıkar.</p></div>
+  <div class="step"><h4><b>3</b>Birinci mesajı çöz</h4><p style="margin-top:0;color:var(--sub)">Harfleri 7 geri kaydırıp sonucu dosyaya yaz.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>cat /root/frequency/MESAJ1 | tr 'H-ZA-G' 'A-Z' &gt; /root/frequency/decrypted-1.txt
+<span class="c"># çözüm decrypted-1.txt dosyasına yazıldı</span></pre>
+  <p><code>tr 'H-ZA-G' 'A-Z'</code> H'yi A'ya, I'yı B'ye çevirir; yani her harfi 7 geri alır.</p></div>
+  <div class="step"><h4><b>4</b>İkinci mesajın frekans tablosunu çıkar</h4><p style="margin-top:0;color:var(--sub)">En sık geçen üç harfi say.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>grep -o '[A-Z]' /root/frequency/MESAJ2 | sort | uniq -c | sort -rn | head -3
+<span class="c"># en sık harf: L</span>
+<span class="c"># A→L = 11 kayma</span></pre>
+  <p>Bu mesajda en sık harf L, yani kayma 11. Her mesajın anahtarı ayrıdır.</p></div>
+  <div class="step"><h4><b>5</b>İkinci mesajı çöz</h4><p style="margin-top:0;color:var(--sub)">Harfleri 11 geri kaydırıp sonucu dosyaya yaz.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>cat /root/frequency/MESAJ2 | tr 'L-ZA-K' 'A-Z' &gt; /root/frequency/decrypted-2.txt
+<span class="c"># çözüm decrypted-2.txt dosyasına yazıldı</span></pre>
+  <p>Aynı yöntem, farklı küme: <code>'L-ZA-K'</code>.</p></div>
+  <div class="box ex"><b class="t">Kapanış bayrağı</b><span class="flag">FLAG{frekans_ile_sezar_dustu}</span></div>
+  <div class="box warn"><b class="t">Dikkat</b><ul style="margin:4px 0 0;padding-left:20px"><li><code>uniq -c</code>'den önce mutlaka <code>sort</code> gelir; yoksa sayım yanlış çıkar.</li><li>Lab <code>cat dosya | tr ...</code>, ders notu <code>tr ... &lt; dosya</code> yazar; ikisi de dosyayı <code>tr</code>'ye verir, sonuç aynıdır.</li><li>Ders: sabit kaydırmalı şifre harf sıklığını gizleyemez; anahtar bilinmeden kırılır.</li></ul></div>
+</section>
+<!-- K27 -->
+<section class="topic k7" id="lab-k27">
+  <div class="thead"><div class="num" style="width:56px;font-size:16px">K27</div><div><span class="chip">RootSIM lab · Kripto uygulama · Orta</span><h2>Sızan SSH anahtarına müdahale</h2></div></div>
+  <p class="labmeta">Hedef: imha.sirket.lab · 6 görev · 100/100 · Konu: <a href="#k13">13. SSH anahtar yönetimi</a>, <a href="#k14">14. Güvenli silme</a></p>
+  <p class="lead">Ortak paylaşımda bir çalışanın SSH özel anahtarı unutulmuş. Özel anahtar parola gibidir: gören herkes o kişi olarak giriş yapabilir.</p>
+  <div class="box def"><b class="t">Önce mantık</b><div class="flow" style="margin:6px 0 10px"><span>Bul</span><i>→</i><span>Kimin olduğunu doğrula</span><i>→</i><span>Yetkiyi kaldır</span><i>→</i><span>Kopyayı imha et</span><i>→</i><span>Yeni anahtar üret</span></div>Sızan dosyayı silmek sorunu çözmez; kopyası alınmış olabilir. Asıl koruma, sunucudaki <code>authorized_keys</code> dosyasından o anahtarın satırını kaldırmaktır; o zaman kopya işe yaramaz. <code>ssh-keygen -lf</code> parmak izini ve yorumu (kime ait olduğunu) gösterir; yanlış anahtarı iptal etmemek için önce bu doğrulanır. Labın adı da buradan gelir: silme değil imha.</div>
+  <h3>Görevler</h3>
+  <div class="step"><h4><b>1</b>Sızan özel anahtarı bul</h4><p style="margin-top:0;color:var(--sub)">Paylaşım klasöründe özel anahtar başlığı taşıyan dosyayı ara.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>grep -rl 'BEGIN OPENSSH PRIVATE KEY' /srv/paylasim
+<span class="out">/srv/paylasim/.backup/...</span>
+<span class="c"># gizli .backup klasöründe bir özel anahtar çıktı</span></pre>
+  <p><code>-r</code> alt klasörleri de tarar, <code>-l</code> yalnızca eşleşen dosyanın yolunu basar. Sonraki komutlarda ANAHTAR yerine bu yolu yaz.</p></div>
+  <div class="step"><h4><b>2</b>Parmak izini doğrula</h4><p style="margin-top:0;color:var(--sub)">Anahtarın kime ait olduğunu parmak izinden gör.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>ssh-keygen -lf ANAHTAR
+<span class="out">256 SHA256:...  deniz@dev (ED25519)</span></pre>
+  <p><code>-l</code> parmak izini, <code>-f</code> dosyayı belirtir. Sahibi: deniz@dev. ANAHTAR, 1. görevin çıktısındaki tam dosya yoludur; lab kayıtlarında dosya adı yok.</p></div>
+  <div class="step"><h4><b>3</b>Anahtarın yetkisini kaldır</h4><p style="margin-top:0;color:var(--sub)">authorized_keys dosyasından ilgili satırı sil.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>sed -i '/deniz@dev/d' /root/.ssh/authorized_keys
+<span class="c"># deniz@dev satırı kaldırıldı</span></pre>
+  <p><code>sed -i</code> dosyayı yerinde düzenler; <code>/desen/d</code> o deseni içeren satırı siler. Artık sızan anahtarla giriş yapılamaz.</p></div>
+  <div class="step"><h4><b>4</b>Kopyayı imha et</h4><p style="margin-top:0;color:var(--sub)">Paylaşımdaki özel anahtarı üzerine yazarak sil.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>shred -u -v ANAHTAR
+<span class="c"># üzerine yazıldı ve kaldırıldı</span></pre>
+  <p><code>shred</code> içeriğin üzerine yazar, <code>-u</code> sonra dosyayı siler, <code>-v</code> ilerlemeyi gösterir.</p></div>
+  <div class="step"><h4><b>5</b>Yeni anahtar çifti üret</h4><p style="margin-top:0;color:var(--sub)">Çalışan için yeni bir ed25519 anahtarı oluştur.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>ssh-keygen -t | ed25519 -f /root/.ssh/deniz_new
+<span class="c"># hata: "-t | ed25519" yazım hatası (araya boru girmiş)</span>
+<span class="p">$ </span>ssh-keygen -t ed25519 -f /root/.ssh/deniz_new -C deniz@dev-2026
+<span class="c"># deniz_new ve deniz_new.pub üretildi</span></pre>
+  <p><code>-t</code> tür, <code>-f</code> dosya, <code>-C</code> yorum. Eski anahtar yenilenmeden iş bitmez.</p></div>
+  <div class="step"><h4><b>6</b>Kapanış bayrağını gönder</h4><p style="margin-top:0;color:var(--sub)">Tüm görevler bitince kapanış dosyasını oku.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>cat /root/wipe/close.txt
+<span class="out">FLAG{silme_degil_imha_gerek}</span></pre>
+  <p>Kapanış dosyasını okuyunca lab tamamlanır.</p></div>
+  <div class="box ex"><b class="t">Kapanış bayrağı</b><span class="flag">FLAG{silme_degil_imha_gerek}</span></div>
+  <div class="box warn"><b class="t">Dikkat</b><ul style="margin:4px 0 0;padding-left:20px"><li>Yazım hatası: ilk denemede <code>-t | ed25519</code> yazıldı. <code>-t ed25519</code> bitişik seçenek ve değer olmalı; araya boru (<code>|</code>) girerse komut ikiye bölünür.</li><li>Labda yeni anahtar <code>-N</code> olmadan üretildi; ders notundaki komut <code>-N 'Uzun-Parola-2026'</code> ile anahtar parolası da verir.</li></ul></div>
+</section>
+<!-- K13 -->
+<section class="topic k7" id="lab-k13">
+  <div class="thead"><div class="num" style="width:56px;font-size:16px">K13</div><div><span class="chip">RootSIM lab · Şifreleme ve PKI · Orta</span><h2>Resim içinde gizli veri (stego)</h2></div></div>
+  <p class="labmeta">Hedef: hedef-bt.local · 5 görev · 100/100 · Konu: <a href="#k15">15. Steganografi ve binwalk</a></p>
+  <p class="lead">Dosya sunucusuna yüklenen bir resim şüpheli bulundu (<code>/root/image/photo.jpg</code>). Önizlemede sıradan bir fotoğraf gibi görünüyor, ama boyutunun benzerlerine göre büyük olması gizli veri şüphesi doğurdu. Saldırgan ikinci bir dosyayı resmin içine gömmüş; gözle görülmez, dosya imzaları taranınca ortaya çıkar.</p>
+  <div class="box def"><b class="t">Önce mantık</b><b>Uzantı yalan söyler, imza söylemez.</b> Her dosya türü kendine özgü baytlarla başlar (dosya imzası, magic number). binwalk dosyayı baştan sona tarar ve rastladığı her imzayı ofsetiyle raporlar. JPEG imzası 0 ofsetinde beklenir; başka bir ofsette (burada 128) çıkan imza, oraya gömülmüş bir dosya demektir. Ders: dosyaları uzantıya ve önizlemeye göre değil, içerik imzasına göre denetle.</div>
+  <h3>Görevler</h3>
+  <div class="step"><h4><b>1</b>Resim dosyasını listele</h4><p style="margin-top:0;color:var(--sub)">Resim klasöründeki dosyaları listele ve boyutuna bak.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>ls -l /root/image
+<span class="out">-rw-r--r-- 1 root root 194 Sep 30 10:05 photo.jpg</span>
+<span class="c"># tek dosya: photo.jpg; uzantısı resim diyor ama içeriğe henüz bakmadın</span></pre>
+  <p><code>ls -l</code> dosyayı boyutuyla listeler. Şüphe tam burada başlar: uzantı "resim" diyor, içerik henüz bilinmiyor. Başlangıç notları <code>/root/task-note.txt</code> ve <code>/root/tools.txt</code>.</p></div>
+  <div class="step"><h4><b>2</b>Binwalk ile gizli imzayı ve türünü bul</h4><p style="margin-top:0;color:var(--sub)">Gizli imzaları ofsetleriyle tara, 128 ofsetinde çıkan arşivin türünü tespit et.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>binwalk /root/image/photo.jpg
+<span class="out">DECIMAL   HEXADECIMAL   DESCRIPTION</span>
+<span class="out">0         0x0           JPEG image data</span>
+<span class="out">128       0x80          Zip archive data</span></pre>
+  <p>0 ofsetinde JPEG (beklenen), 128 ofsetinde Zip arşivi: resmin içine bir zip gömülmüş. Asıl keşif bu olduğu için en yüksek puanlı görevdir (32 puan).</p></div>
+  <div class="step"><h4><b>3</b>Bayrağı desenle çıkar</h4><p style="margin-top:0;color:var(--sub)">Gömülü paketteki bayrak metnini grep -o ile bul.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>grep -o 'flag{[^}]*}' /root/image/photo.jpg
+<span class="out">flag{resimde_gizli_zip_14}</span></pre>
+  <p><code>-o</code> yalnız eşleşen parçayı basar. Desen daraltılmazsa ikili (binary) dosyanın tamamı dökülür.</p></div>
+  <div class="step"><h4><b>4</b>Tarama çıktısını rapora yönlendir</h4><p style="margin-top:0;color:var(--sub)">binwalk sonucunu bir rapor dosyasına yaz.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>binwalk /root/image/photo.jpg &gt; /root/image/report.txt
+<span class="c"># binwalk taraması rapor dosyasına yazıldı</span></pre>
+  <p><code>&gt;</code> tarama çıktısını rapor dosyasına yönlendirir. Adli incelemede bulgu her zaman ayrı bir rapora yazılır.</p></div>
+  <div class="step"><h4><b>5</b>Kapanış bayrağını gönder</h4><p style="margin-top:0;color:var(--sub)">Tüm görevler bitince bayrak dosyasını oku.</p>
+<pre class="cmd"><button class="copy jsonly">Kopyala</button><span class="p">$ </span>cat /root/lab-flag.txt
+<span class="out">BAYRAK:</span>
+<span class="out">FLAG{resimde_gizli_zip_14}</span></pre>
+  <p>Bayrak dosyasını okuyunca görev tamamlanır.</p></div>
+  <div class="box ex"><b class="t">Kapanış bayrağı</b><span class="flag">FLAG{resimde_gizli_zip_14}</span></div>
+  <div class="box warn"><b class="t">Dikkat</b><ul style="margin:4px 0 0;padding-left:20px"><li>Çıktıyı asla kaynağın üstüne yönlendirme: <code>&gt; /root/image/photo.jpg</code> yazarsan kabuk dosyayı önce sıfırlar, binwalk sonra okur; incelediğin resmi (kanıtı) silersin. Her zaman <code>&gt; /root/image/report.txt</code> gibi farklı bir dosyaya yaz.</li><li>Dosya 194 bayt ve Zip 128. bayttan başlıyor; yani zip resmin sonuna eklenmiş.</li></ul></div>
+</section>
+<!-- TEST -->
+<section class="quizwrap" id="test">
+  <div class="qtop">
+    <div><span class="chip" style="--tc:var(--c3);--tb:var(--c3b)">Final hazırlık · 1. bölüm</span><h2 style="margin:4px 0 0">30 soruluk test · 3 test × 10 soru</h2></div>
+    <div class="score jsonly" id="qscore">Doğru 0 · Yanlış 0 · Boş 10</div>
+  </div>
+  <p style="color:var(--sub)" class="nojsonly">Önce kendin cevapla, sonra her sorunun altındaki <b>Cevap ve açıklama</b> satırını aç.</p>
+  <p style="color:var(--sub)" class="jsonly">Bir test seç. Sorular tek tek gelir: şıkka dokunduğunda doğruysa <b style="color:var(--ok)">yeşil</b>, yanlışsa <b style="color:var(--bad)">kırmızı</b> yanar ve açıklama kendiliğinden açılır. <b>Sıradaki soru</b> ile devam et, en sonda <b>Testi bitir</b> ile değerlendirme tablosunu gör.</p>
+  <div class="ttabs jsonly" id="ttabs"></div>
+  <div class="bar jsonly"><i id="qbar"></i></div>
+  <h3 class="tgrp">Test 1 · Soru 1-10</h3>
+  <div class="qitem" data-a="2" data-t="Kriptografi temelleri">
+    <div class="qtopic">Soru 1 · Kriptografi temelleri</div>
+    <div class="qtext">Kerckhoffs ilkesine göre bir şifreleme sisteminin güvenliği neye dayanmalıdır?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Kullanılan donanıma</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Algoritmanın gizli tutulmasına</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Anahtarın gizli tutulmasına</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Kodlama yönteminin karmaşıklığına</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> Kerckhoffs ilkesi: güvenlik anahtara bağlıdır, algoritmanın gizliliğine değil. Algoritma açık olmalı, anahtar gizli kalmalıdır.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="Kriptografi temelleri">
+    <div class="qtopic">Soru 2 · Kriptografi temelleri</div>
+    <div class="qtext">Anahtar kullanmayan ve geri çevrilebilen işlem hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Base64 kodlama</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>HMAC</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>AES ile şifreleme</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>SHA-256 hash</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> Kodlama anahtar kullanmaz ve geri çevrilebilir (Base64). Şifreleme anahtar kullanır, hash ise tek yönlüdür.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Kriptografi temelleri">
+    <div class="qtopic">Soru 3 · Kriptografi temelleri</div>
+    <div class="qtext">Kriptografinin amaçlarından inkâr edilemezliği sağlayan araç hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Hash</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Simetrik şifreleme</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Base64</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Dijital imza</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Tablodaki eşleşme: gizlilik → şifreleme, bütünlük → hash/HMAC, kimlik → sertifika/imza, inkâr edilemezlik → dijital imza.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="Klasik şifreler">
+    <div class="qtopic">Soru 4 · Klasik şifreler</div>
+    <div class="qtext">Sezar şifresi en fazla kaç denemeyle kırılır?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>2</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>25</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>128</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Sonsuz</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> Sezar her harfi sabit sayıda kaydırır; 25 olasılık vardır, 25 denemeyle kırılır. Zayıflığı küçük anahtar uzayıdır.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="Klasik şifreler">
+    <div class="qtopic">Soru 5 · Klasik şifreler</div>
+    <div class="qtext">Vigenère şifresinin zayıflığı hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Yalnız 25 olasılık olması</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Anahtarın tekrar etmesi</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Rotor kullanması</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Hash üretmesi</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> Vigenère her harfi farklı kaydırır ama anahtar sözcüğü tekrar eder. Zayıflığı anahtar tekrarıdır. 25 olasılık Sezar&#x27;ın zayıflığıdır.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Frekans analizi">
+    <div class="qtopic">Soru 6 · Frekans analizi</div>
+    <div class="qtext">Türkçe bir metnin Sezar ile şifrelenmiş halinde en sık harf H çıktı. Kaydırma kaçtır?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>8</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>3</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>5</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>7</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Türkçede en sık harf A&#x27;dır. En sık şifreli harf H ise A→H eşlenir: A&#x27;dan H&#x27;ye 7 adım, kaydırma 7&#x27;dir.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="Frekans analizi">
+    <div class="qtopic">Soru 7 · Frekans analizi</div>
+    <div class="qtext">tr &#x27;H-ZA-G&#x27; &#x27;A-Z&#x27; komutu ne yapar?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>H→A olacak şekilde harfleri kaydırır</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Metinde en sık geçen harfi sayıp listeler</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Dosyanın içeriğini Base64 biçimine kodlar</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Tüm küçük harfleri büyük harfe çevirir</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> tr harf eşlemesini iki kümede verir: H,I,…,Z,A,…,G sırası A-Z sırasına eşlenir. Böylece H→A olur ve 7&#x27;lik kaydırma geri alınır.</details>
+  </div>
+  <div class="qitem" data-a="2" data-t="Tek kullanımlık şerit">
+    <div class="qtopic">Soru 8 · Tek kullanımlık şerit</div>
+    <div class="qtext">Aşağıdakilerden hangisi tek kullanımlık şeridin (one-time pad) kırılamaz olma koşullarından biri DEĞİLDİR?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Anahtarın en az mesajın kendisi kadar uzun olması</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Anahtarın yalnızca tek bir mesaj için kullanılması</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Anahtarın birden çok mesajda tekrar kullanılması</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Anahtarın tamamen rastgele üretilmiş olması</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> Koşullar: rastgele, mesaj kadar uzun, yalnız bir kez kullanım. Anahtar tekrar ederse şifre çözülür.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Simetrik şifreleme">
+    <div class="qtopic">Soru 9 · Simetrik şifreleme</div>
+    <div class="qtext">Simetrik şifrelemenin temel sorunu nedir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Büyük veride kullanılamaması</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Açık anahtar gerektirmesi</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Çok yavaş olması</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Anahtar paylaşımı</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Simetrikte aynı anahtar hem şifreler hem çözer; hızlıdır ve büyük veride kullanılır. Sorun anahtarın karşı tarafa güvenle ulaştırılmasıdır.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="Simetrik şifreleme">
+    <div class="qtopic">Soru 10 · Simetrik şifreleme</div>
+    <div class="qtext">Aşağıdakilerden hangisi güncel olarak kullanılması önerilen bir algoritmadır?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>AES</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>DES</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>3DES</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>RC4</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> DES, 3DES ve RC4 eski algoritmalardır ve kullanılmaz. AES (128, 192 veya 256 bit anahtarla) güncel standarttır.</details>
+  </div>
+  <h3 class="tgrp">Test 2 · Soru 11-20</h3>
+  <div class="qitem" data-a="1" data-t="Blok modları">
+    <div class="qtopic">Soru 11 · Blok modları</div>
+    <div class="qtext">Aynı düz metin bloğunu her zaman aynı şifreli bloğa çeviren ve deseni koruduğu için kullanılmayan mod hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>GCM</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>ECB</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>CBC</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>CTR</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> ECB&#x27;de aynı blok aynı çıktıyı verir; görüntüde desen korunur. Bu yüzden kullanılmaz.</details>
+  </div>
+  <div class="qitem" data-a="2" data-t="Blok modları">
+    <div class="qtopic">Soru 12 · Blok modları</div>
+    <div class="qtext">Hem şifreleme hem bütünlük etiketi üreten, önerilen mod hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>ECB</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>CBC</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>GCM</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>CTR</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> GCM hem şifreler hem bütünlük etiketi üretir; önerilen moddur. CBC zincirleme ve IV, CTR sayaç tabanlıdır.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="Blok modları">
+    <div class="qtopic">Soru 13 · Blok modları</div>
+    <div class="qtext">IV (başlangıç vektörü) için doğru ifade hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Her mesajda farklı ve tahmin edilemez olmalıdır</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Yalnız ECB modunda gerekir, diğer modlarda gerekmez</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Gizlilik için tüm mesajlarda aynı IV kullanılmalıdır</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>IV gizli anahtarın kendisidir, paylaşılmamalıdır</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> IV her mesaj için farklı ve tahmin edilemez olmalıdır. Aynı anahtarla aynı IV&#x27;nin tekrar kullanılması gizliliği bozar. IV gizli değildir, şifreli metinle birlikte gönderilir.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Asimetrik şifreleme">
+    <div class="qtopic">Soru 14 · Asimetrik şifreleme</div>
+    <div class="qtext">Ali, Ayşe&#x27;ye yalnız Ayşe&#x27;nin okuyabileceği bir mesaj gönderecek. Mesajı hangi anahtarla şifreler?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Ayşe&#x27;nin özel anahtarı</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Ali&#x27;nin özel anahtarı</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Ali&#x27;nin açık anahtarı</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Ayşe&#x27;nin açık anahtarı</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Şifreleme alıcının açık anahtarıyla yapılır; yalnız alıcı kendi özel anahtarıyla çözer.</details>
+  </div>
+  <div class="qitem" data-a="2" data-t="Asimetrik şifreleme">
+    <div class="qtopic">Soru 15 · Asimetrik şifreleme</div>
+    <div class="qtext">Dijital imza oluşturulurken hangi anahtar kullanılır?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Alıcının açık anahtarı</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Paylaşılan simetrik anahtar</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Gönderenin özel anahtarı</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Gönderenin açık anahtarı</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> İmzalama gönderenin özel anahtarıyla, doğrulama gönderenin açık anahtarıyla yapılır.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="Asimetrik şifreleme">
+    <div class="qtopic">Soru 16 · Asimetrik şifreleme</div>
+    <div class="qtext">Büyük veri neden asimetrik değil simetrik anahtarla şifrelenir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Asimetrik şifreleme yalnız metinle çalışır</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Asimetrik işlemler yavaştır</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Asimetrik şifreleme kırılabilir</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Simetrik şifreleme anahtar gerektirmez</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> Notta: asimetrik işlemler yavaştır; büyük veri simetrik anahtarla şifrelenir.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="Diffie-Hellman">
+    <div class="qtopic">Soru 17 · Diffie-Hellman</div>
+    <div class="qtext">Yalın Diffie-Hellman&#x27;ın eksikliği nedir ve nasıl giderilir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Anahtarı ağdan açıkça gönderir; ek şifreleme ile giderilir</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Kimliği doğrulamaz; sertifika ile birlikte kullanılır</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Büyük veride çok yavaştır; yerine AES kullanılarak giderilir</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Ortak anahtar üretemez; sonuç hash ile ortak hale getirilir</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> Yalın DH kimlik doğrulaması yapmaz; araya giren saldırgan iki ayrı anahtar kurabilir. Bu yüzden sertifika ile birlikte kullanılır.</details>
+  </div>
+  <div class="qitem" data-a="2" data-t="İleri gizlilik">
+    <div class="qtopic">Soru 18 · İleri gizlilik</div>
+    <div class="qtext">İleri gizlilik (forward secrecy) neyi sağlar?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Parolaların her kullanıcı için ayrı ve rastgele tuzla saklanmasını</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Anahtarın hiçbir koşulda sızmamasını garanti etmeyi</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Uzun süreli anahtar sızsa da eski oturumların çözülememesini</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Her mesajın gönderenin özel anahtarıyla imzalanmasını</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> İleri gizlilik her oturum için ayrı (geçici) anahtar üretir. Sunucunun uzun süreli anahtarı sonradan sızsa bile eski oturum kayıtları çözülmez.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Hash fonksiyonları">
+    <div class="qtopic">Soru 19 · Hash fonksiyonları</div>
+    <div class="qtext">Aşağıdaki hash algoritmalarından hangisinin kullanılması önerilir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Base64</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>MD5</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>SHA-1</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>SHA-256</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> MD5 (128 bit) ve SHA-1 (160 bit) kullanılmaz. SHA-256 ve SHA-3 önerilir. Base64 hash değil, kodlamadır.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="Hash fonksiyonları">
+    <div class="qtopic">Soru 20 · Hash fonksiyonları</div>
+    <div class="qtext">Hash fonksiyonlarında çakışma (collision) nedir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>İki farklı girdinin aynı özeti vermesi</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Girdi büyüdükçe özetin uzunluğunun değişmesi</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Aynı girdinin her seferinde farklı özet vermesi</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Özetten yola çıkılarak hash&#x27;in geri çözülmesi</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> Çakışma iki farklı girdinin aynı özeti vermesidir; iyi hash fonksiyonunda pratikte imkânsızdır.</details>
+  </div>
+  <h3 class="tgrp">Test 3 · Soru 21-30</h3>
+  <div class="qitem" data-a="2" data-t="Parola saklama">
+    <div class="qtopic">Soru 21 · Parola saklama</div>
+    <div class="qtext">Parolalara tuz (salt) eklenmesinin amacı nedir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Parolayı saklamadan önce Base64 biçimine çevirip gizlemek</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Saklanan parolayı gerektiğinde geri çözülebilir yapmak</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Aynı parolanın farklı kullanıcılarda farklı özet vermesi</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Hash hesaplamasını hızlandırıp girişi kolaylaştırmak</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> Tuz her kullanıcı için rastgele eklenir; böylece aynı parola farklı özet üretir ve hazır tablolar işe yaramaz.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="HMAC">
+    <div class="qtopic">Soru 22 · HMAC</div>
+    <div class="qtext">HMAC&#x27;in yalın hash&#x27;ten farkı nedir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Mesajın içeriğini gizleyerek ek gizlilik de sağlar</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Bütünlüğe ek olarak anahtar sahipliğini kanıtlar</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Dijital imza gibi inkâr edilemezlik sağlar</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Anahtarla geri çevrilerek mesaj elde edilebilir</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> HMAC anahtarlı hashtir: bütünlük + anahtar sahipliği. Yalın hash bütünlük verir ama kimlik vermez. İnkâr edilemezlik dijital imzadadır.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Dijital imza">
+    <div class="qtopic">Soru 23 · Dijital imza</div>
+    <div class="qtext">Dijital imza ile ilgili aşağıdakilerden hangisi YANLIŞTIR?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Bütünlük sağlar</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Kimlik sağlar</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>İnkâr edilemezlik sağlar</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Mesajın içeriğini gizler</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Dijital imza bütünlük + kimlik + inkâr edilemezlik sağlar. İmza mesajı gizlemez.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="PKI">
+    <div class="qtopic">Soru 24 · PKI</div>
+    <div class="qtext">Sertifika iptalini anlık olarak sorgulamaya yarayan bileşen hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>OCSP</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>HSM</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>CA</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>CRL</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> CA sertifika imzalar, CRL iptal listesidir, OCSP anlık iptal sorgusudur.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="TLS">
+    <div class="qtopic">Soru 25 · TLS</div>
+    <div class="qtext">Tarayıcıdaki kilit simgesi neyi gösterir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Sitenin devlet onaylı olduğunu</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Sitede virüs olmadığını</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Sitenin güvenilir olduğunu</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Trafiğin şifreli olduğunu</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Kilit simgesi sitenin güvenilir olduğunu değil, trafiğin şifreli olduğunu gösterir.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="SSH">
+    <div class="qtopic">Soru 26 · SSH</div>
+    <div class="qtext">SSH anahtar kimlik doğrulamasında açık anahtar nereye yazılır?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>İstemcideki özel anahtar dosyasına</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Sunucudaki authorized_keys dosyasına</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Paylaşım klasörü /srv/paylasim içine</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Sertifika otoritesinin iptal listesine</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> Açık anahtar sunucudaki authorized_keys dosyasına yazılır; özel anahtar istemcide kalır ve paylaşılmaz.</details>
+  </div>
+  <div class="qitem" data-a="0" data-t="SSH">
+    <div class="qtopic">Soru 27 · SSH</div>
+    <div class="qtext">ssh-keygen -lf anahtar.pub komutu ne yapar?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Anahtarın parmak izini gösterir</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Anahtar dosyasını kalıcı olarak siler</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>Anahtarın parolasını değiştirir</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Aynı türde yeni bir anahtar çifti üretir</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: A)</b> -lf anahtarın parmak izini (bit uzunluğu ve yorumla birlikte) gösterir. Parmak izi karşılaştırması, sızan anahtarın yetkili kayıtla aynı olup olmadığını gösterir.</details>
+  </div>
+  <div class="qitem" data-a="2" data-t="Güvenli silme">
+    <div class="qtopic">Soru 28 · Güvenli silme</div>
+    <div class="qtext">rm ile shred arasındaki fark hangisidir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>shred dosyayı silmeden önce başka yere yedekler</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>rm üzerine rastgele veri yazar; shred yalnızca kaydı siler</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>rm dizin kaydını siler; shred üzerine rastgele veri yazar</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>İkisi de veriyi diskten geri dönülmez şekilde siler</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: C)</b> rm yalnız dizin kaydını kaldırır, veri diskte kalır. shred üzerine rastgele veri yazar; -u sonra kaldırır, -v işlemi gösterir.</details>
+  </div>
+  <div class="qitem" data-a="3" data-t="Steganografi">
+    <div class="qtopic">Soru 29 · Steganografi</div>
+    <div class="qtext">Steganografinin amacı nedir?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>Özet üretmek</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>Anahtarı merkezî yönetmek</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>İçeriği şifreleyip okunmaz hale getirmek</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Bilginin varlığını saklamak</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: D)</b> Steganografi bilgiyi başka dosyanın içine gömer; amaç içeriği gizlemek değil, varlığını saklamaktır. En yaygın yöntem LSB değişimidir.</details>
+  </div>
+  <div class="qitem" data-a="1" data-t="Anahtar yönetimi ve kuantum">
+    <div class="qtopic">Soru 30 · Anahtar yönetimi ve kuantum</div>
+    <div class="qtext">Kuantum bilgisayarlar hangi algoritmaları tehdit eder?</div>
+    <div class="opts"><button type="button" class="opt" data-i="0"><span class="l">A)</span><span>CRL ve OCSP</span></button><button type="button" class="opt" data-i="1"><span class="l">B)</span><span>RSA ve ECC</span></button><button type="button" class="opt" data-i="2"><span class="l">C)</span><span>SHA-256 ve SHA-3</span></button><button type="button" class="opt" data-i="3"><span class="l">D)</span><span>Base64 ve hex</span></button></div>
+    <details class="ans"><summary>Cevap ve açıklama</summary><b>Doğru cevap: B)</b> Kuantum bilgisayarlar RSA ve ECC&#x27;yi tehdit eder; kafes tabanlı post-kuantum algoritmalar standartlaşmaktadır.</details>
+  </div>
+  <div class="nav jsonly" id="qnav"><button class="btn ghost" id="qprev" type="button">← Önceki soru</button><span class="navr"><button class="btn ghost" id="qfinish" type="button">Testi bitir</button><button class="btn" id="qnext" type="button">Sıradaki soru →</button></span></div>
+  <div class="summary" id="qsum"></div>
+</section>
+
+<!-- AÇIK UÇLU -->
+<section class="openwrap" id="acik">
+  <span class="chip" style="--tc:var(--c6);--tb:var(--c6b)">Final hazırlık · 2. bölüm</span>
+  <h2 style="margin:4px 0 8px">15 açık uçlu soru</h2>
+  <p style="color:var(--sub)">Cevabını önce kendin kur, sonra <b>Örnek cevap</b> satırını açıp karşılaştır.<span class="jsonly"> Yazıp <b>Kontrol et</b>'e basarsan cevabın anahtar kavramlara göre değerlendirilir; yazdıkların bu tarayıcıda saklanır.</span></p>
+  <div class="oq" data-i="0">
+    <h4><span>1.</span>Kodlama, şifreleme ve hash arasındaki farkı anahtar kullanımı ve geri dönüş açısından örnekle açıklayın.</h4>
+    <div class="jsonly"><textarea id="acik-1" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Kodlama anahtar kullanmaz ve geri çevrilebilir; örneği Base64&#x27;tür (echo -n &quot;merhaba&quot; | base64). Şifreleme anahtar kullanır ve anahtarla geri çevrilebilir (AES). Hash anahtar kullanmaz ve tek yönlüdür; özetten girdi elde edilemez (SHA-256).<div class="kws"><b>Anahtar kavramlar:</b> kodlama, şifreleme, hash, anahtar, geri çevrilebilir, tek yönlü, Base64</div></details>
+  </div>
+  <div class="oq" data-i="1">
+    <h4><span>2.</span>Kriptografinin dört amacını yazın ve her birini sağlayan aracı belirtin. Kerckhoffs ilkesini açıklayın.</h4>
+    <div class="jsonly"><textarea id="acik-2" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Gizlilik → şifreleme, bütünlük → hash ve HMAC, kimlik doğrulama → sertifika ve imza, inkâr edilemezlik → dijital imza. Kerckhoffs ilkesine göre güvenlik anahtara bağlıdır, algoritmanın gizliliğine değil: algoritma açık olmalı, anahtar gizli kalmalıdır.<div class="kws"><b>Anahtar kavramlar:</b> gizlilik, bütünlük, kimlik doğrulama, inkâr edilemezlik, şifreleme, hash / HMAC, sertifika / imza, anahtar gizli, algoritma açık</div></details>
+  </div>
+  <div class="oq" data-i="2">
+    <h4><span>3.</span>Sezar ile şifrelenmiş Türkçe bir metni frekans analiziyle nasıl çözersiniz? Kullanacağınız komutları ve her parçanın görevini yazın.</h4>
+    <div class="jsonly"><textarea id="acik-3" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>grep -o &#x27;[A-Z]&#x27; dosya | sort | uniq -c | sort -rn | head -3 ile en sık 3 harf bulunur: grep büyük harfleri satır satır yazar, sort | uniq -c sayar, sort -rn | head -3 en sık üçü verir. Türkçede en sık harf a ve e olduğu için en sık şifreli harf A&#x27;ya eşlenir; H ise kaydırma 7&#x27;dir. tr &#x27;H-ZA-G&#x27; &#x27;A-Z&#x27; &lt; girdi &gt; cikti ile kaydırma geri alınır. Çıkan metin anlamlıysa tahmin doğrudur.<div class="kws"><b>Anahtar kavramlar:</b> en sık harf, a / e harfleri, grep -o, sort, uniq -c, head, tr, kaydırma, anlamlı metin</div></details>
+  </div>
+  <div class="oq" data-i="3">
+    <h4><span>4.</span>Tek kullanımlık şeridin kırılamaz olması için gereken koşulları yazın. Enigma&#x27;nın çözülmesinden çıkarılan ders nedir?</h4>
+    <div class="jsonly"><textarea id="acik-4" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Anahtar rastgele olmalı, mesaj kadar uzun olmalı ve yalnız bir kez kullanılmalıdır; anahtar tekrar ederse şifre çözülür. Enigma rotorlarla her harfi farklı şifreliyordu ama bilinen düz metin ve tekrar eden kalıplar makineyi çözdü. Ders: algoritma güçlü olsa da kullanım hatası sistemi çözer; anahtar yönetimi kriptografinin kaderidir.<div class="kws"><b>Anahtar kavramlar:</b> rastgele, mesaj kadar uzun, bir kez, tekrar ederse çözülür, rotor, bilinen düz metin, tekrar eden kalıp, kullanım hatası, anahtar yönetimi</div></details>
+  </div>
+  <div class="oq" data-i="4">
+    <h4><span>5.</span>Anahtar yaşam döngüsünün aşamalarını sıralayın; KMS ile HSM&#x27;in farkını ve kuantum bilgisayarların tehdidini açıklayın.</h4>
+    <div class="jsonly"><textarea id="acik-5" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Yaşam döngüsü: üretim, saklama, kullanım, döndürme, imha. KMS anahtarı merkezî yönetir; HSM anahtarı donanımda saklar ve dışarı çıkarmaz. Kuantum bilgisayarlar RSA ve ECC&#x27;yi tehdit eder; kafes tabanlı post-kuantum algoritmalar standartlaşmaktadır.<div class="kws"><b>Anahtar kavramlar:</b> üretim, saklama, kullanım, döndürme, imha, KMS merkezî, HSM donanım, dışarı çıkarmaz, RSA ve ECC, kafes tabanlı / post-kuantum</div></details>
+  </div>
+  <div class="oq" data-i="5">
+    <h4><span>6.</span>ECB modu neden kullanılmaz, GCM neden önerilir? IV için kural nedir?</h4>
+    <div class="jsonly"><textarea id="acik-6" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>ECB&#x27;de aynı blok aynı çıktıyı verir; görüntü bloklarında desen korunur, bu yüzden kullanılmaz. GCM hem şifreler hem bütünlük etiketi üretir, önerilen moddur. IV her mesaj için farklı ve tahmin edilemez olmalıdır; aynı anahtar ve IV tekrarı gizliliği bozar. CBC zincirlemedir ve IV gerektirir.<div class="kws"><b>Anahtar kavramlar:</b> aynı blok aynı çıktı, desen korunur, GCM bütünlük, etiket, IV farklı, tahmin edilemez, tekrar gizliliği bozar, CBC zincirleme</div></details>
+  </div>
+  <div class="oq" data-i="6">
+    <h4><span>7.</span>Ali, Ayşe&#x27;ye hem gizli hem imzalı bir mesaj göndermek istiyor. Hangi işlemde hangi anahtar kullanılır? Büyük veri neden simetrik anahtarla şifrelenir?</h4>
+    <div class="jsonly"><textarea id="acik-7" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Gizlilik için Ali mesajı Ayşe&#x27;nin açık anahtarıyla şifreler, Ayşe kendi özel anahtarıyla çözer. İmza için Ali kendi özel anahtarıyla imzalar, Ayşe Ali&#x27;nin açık anahtarıyla doğrular. Asimetrik işlemler yavaş olduğu için büyük veri simetrik anahtarla şifrelenir.<div class="kws"><b>Anahtar kavramlar:</b> alıcının açık anahtarı ile şifreleme, alıcının özel anahtarı ile çözme, gönderenin özel anahtarı ile imza, gönderenin açık anahtarı ile doğrulama, imza, doğrulama, asimetrik yavaş, simetrik</div></details>
+  </div>
+  <div class="oq" data-i="7">
+    <h4><span>8.</span>Diffie-Hellman nasıl çalışır, yalın hâlinin zayıflığı nedir ve nasıl giderilir? İleri gizliliği açıklayın.</h4>
+    <div class="jsonly"><textarea id="acik-8" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Diffie-Hellman iki tarafın ortak anahtar üretmesini sağlar; anahtar ağ üzerinden gönderilmez. Yalın hâli kimlik doğrulaması yapmaz; araya giren saldırgan iki ayrı anahtar kurabilir. Bu yüzden sertifika ile birlikte kullanılır. İleri gizlilik her oturum için ayrı anahtar üretir; uzun süreli anahtar sonradan sızsa bile eski kayıtlar çözülmez.<div class="kws"><b>Anahtar kavramlar:</b> ortak anahtar, ağdan gönderilmez, kimlik doğrulama yok, araya giren saldırgan, iki ayrı anahtar, sertifika, her oturum ayrı anahtar, eski kayıtlar çözülmez</div></details>
+  </div>
+  <div class="oq" data-i="8">
+    <h4><span>9.</span>Hash fonksiyonunun özelliklerini yazın. Hangi algoritmalar kullanılmaz, hangileri önerilir? Çakışma nedir?</h4>
+    <div class="jsonly"><textarea id="acik-9" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Hash sabit uzunlukta özet üretir; tek bit değişikliği özeti tamamen değiştirir ve özetten girdi elde edilemez. MD5 (128 bit) ve SHA-1 (160 bit) kullanılmaz; SHA-256 ve SHA-3 önerilir. Çakışma iki farklı girdinin aynı özeti vermesidir; iyi hash fonksiyonunda pratikte imkânsızdır.<div class="kws"><b>Anahtar kavramlar:</b> sabit uzunluk, tek bit değişimi, girdi elde edilemez, MD5, SHA-1, SHA-256, SHA-3, çakışma, aynı özet</div></details>
+  </div>
+  <div class="oq" data-i="9">
+    <h4><span>10.</span>Parolalar nasıl saklanmalıdır? Tuz, tuzsuz MD5, bcrypt/argon2 ve sözlük saldırısını açıklayın.</h4>
+    <div class="jsonly"><textarea id="acik-10" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Parola düz metin tutulmaz. Tuz her kullanıcı için rastgele eklenir; aynı parola farklı özet üretir. Tuzsuz MD5 rainbow table ile kırılır. bcrypt ve argon2 yavaş olduğu için önerilir; yavaş hash deneme hızını düşürür ve çevrimdışı saldırıya karşı en etkili önlemdir. john --wordlist=sozluk.txt hash.txt sözlük saldırısı yapar, hashid ise özetin türünü tahmin eder.<div class="kws"><b>Anahtar kavramlar:</b> düz metin tutulmaz, tuz, rastgele, aynı parola farklı özet, rainbow table, bcrypt / argon2, yavaş hash, çevrimdışı saldırı, sözlük / john</div></details>
+  </div>
+  <div class="oq" data-i="10">
+    <h4><span>11.</span>Hash, HMAC ve dijital imzanın sağladıklarını karşılaştırın. İmza oluşturma ve doğrulama komutlarını yazın.</h4>
+    <div class="jsonly"><textarea id="acik-11" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Hash yalnız (zayıf) bütünlük verir. HMAC anahtarlı hashtir: bütünlük + anahtar sahipliği. Dijital imza bütünlük + kimlik + inkâr edilemezlik sağlar; mesajın özeti gönderenin özel anahtarıyla imzalanır, alıcı gönderenin açık anahtarıyla doğrular. İmza mesajı gizlemez. Komutlar: openssl dgst -sha256 -sign ozel.pem -out imza.bin belge.txt ve openssl dgst -sha256 -verify acik.pem -signature imza.bin belge.txt.<div class="kws"><b>Anahtar kavramlar:</b> bütünlük, HMAC anahtarlı hash, anahtar sahipliği, kimlik, inkâr edilemezlik, özel anahtarla imza, açık anahtarla doğrulama, imza gizlemez</div></details>
+  </div>
+  <div class="oq" data-i="11">
+    <h4><span>12.</span>PKI&#x27;nin görevini ve CA, CRL, OCSP bileşenlerini açıklayın. TLS 1.3 ne değiştirdi, kilit simgesi neyi gösterir?</h4>
+    <div class="jsonly"><textarea id="acik-12" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>PKI açık anahtarın kime ait olduğunu kanıtlar; sertifika açık anahtar, kimlik ve imzayı taşır, tarayıcı kök CA&#x27;ya güvenir. CA sertifika imzalar, CRL iptal listesidir, OCSP anlık iptal sorgusudur. TLS 1.3 zayıf algoritmaları kaldırdı, el sıkışmayı kısalttı ve ileri gizliliği zorunlu kıldı. Kilit simgesi sitenin güvenilir olduğunu değil, trafiğin şifreli olduğunu gösterir.<div class="kws"><b>Anahtar kavramlar:</b> açık anahtarın sahibi, sertifika, kök CA, CA imzalar, CRL iptal listesi, OCSP anlık sorgu, zayıf algoritmalar kaldırıldı, el sıkışma kısaldı, ileri gizlilik zorunlu, kilit = şifreli trafik</div></details>
+  </div>
+  <div class="oq" data-i="12">
+    <h4><span>13.</span>Bir SSH özel anahtarı paylaşım klasörüne sızdı. Anahtarı bulmaktan yeni anahtar üretmeye kadar adımları ve komutları yazın.</h4>
+    <div class="jsonly"><textarea id="acik-13" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>grep -rl &#x27;BEGIN OPENSSH PRIVATE KEY&#x27; /srv/paylasim ile sızan dosya bulunur. ssh-keygen -lf ile sızan anahtarın parmak izi alınır ve authorized_keys&#x27;teki kayıtla karşılaştırılır; aynıysa erişim o anahtarla sağlanıyor demektir. sed -i &#x27;/desen/d&#x27; /root/.ssh/authorized_keys ile o satır silinir (desen yeni anahtarı kapsamamalı). shred -u -v ile sızan dosya yok edilir. ssh-keygen -t ed25519 ile yeni anahtar üretilir ve açık anahtar authorized_keys&#x27;e eklenir; özel anahtar istemcide kalır.<div class="kws"><b>Anahtar kavramlar:</b> grep ile bulma, BEGIN OPENSSH PRIVATE KEY, parmak izi, ssh-keygen -lf, authorized_keys, sed ile satır silme, shred, yeni anahtar, özel anahtar paylaşılmaz</div></details>
+  </div>
+  <div class="oq" data-i="13">
+    <h4><span>14.</span>rm ile shred arasındaki farkı açıklayın. Neden imha tek başına güvenlik değildir?</h4>
+    <div class="jsonly"><textarea id="acik-14" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>rm yalnız dizin kaydını kaldırır, veri diskte kalır. shred üzerine rastgele veri yazar; -u ardından dosyayı kaldırır, -v işlemi gösterir. Ama yedekler, SSD kalıntıları ve anlık görüntüler kopya taşıyabilir. Bu yüzden anahtar iptal edilip yenisi üretilmelidir: asıl çözüm yetkinin kaldırılması ve yeni anahtar üretimidir.<div class="kws"><b>Anahtar kavramlar:</b> dizin kaydı, veri diskte kalır, üzerine rastgele veri, -u kaldırır, -v gösterir, yedek, SSD / anlık görüntü, yetki kaldırma, yeni anahtar / iptal</div></details>
+  </div>
+  <div class="oq" data-i="14">
+    <h4><span>15.</span>Steganografiyi şifrelemeden ayırın ve yöntemlerini yazın. binwalk ve grep ile bir resimde gizli veri nasıl aranır?</h4>
+    <div class="jsonly"><textarea id="acik-15" placeholder="Cevabını buraya yaz..."></textarea>
+    <div class="orow"><button class="obtn" type="button">Kontrol et</button><button class="obtn ghost c" type="button">Temizle</button></div>
+    <div class="res"></div></div>
+    <details class="ans"><summary>Örnek cevap</summary>Steganografi bilgiyi başka dosyanın içine gömer; amaç içeriği değil varlığını saklamaktır. Yöntemler: LSB (görsel, ses; kolay, dayanıksız), meta veri (JPEG, PDF; EXIF alanı), filigran (görsel, video; sıkıştırmaya dayanıklı). binwalk dosyadaki gömülü imzaları arar, arşivin türünü ve ofsetini raporlar; çıktı &gt; report.txt ile dosyaya yazılabilir. grep -a -o &#x27;flag{[^}]*}&#x27; photo.jpg yalnız eşleşen bayrak parçasını yazar (-a, ikili JPEG dosyasını metin gibi taramayı sağlar).<div class="kws"><b>Anahtar kavramlar:</b> varlığını saklamak, başka dosyanın içine gömme, LSB, meta veri / EXIF, filigran, binwalk, gömülü imza, ofset, grep -o flag</div></details>
+  </div>
+</section>
+
+<footer>Konu anlatımı SYA203 Kriptografi Temelleri Final ders notuna (2026 Güz) dayanır ve notun kapsamıyla sınırlıdır. Lab bölümleri RootSIM K21, K27 ve K13 ders notlarından alınmıştır.</footer>
+</main>
+
+<script>
+/* ---------- tema ---------- */
+function themeLabel(){var d=document.documentElement.classList.contains('dark');
+  var ic=document.getElementById('themeic'),tx=document.getElementById('themetx'),sb=document.getElementById('themebtn');
+  if(ic)ic.textContent=d?'☀️':'🌙';if(tx)tx.textContent=d?'Aydınlık mod':'Karanlık mod';if(sb)sb.textContent=d?'☀️ Aydınlık mod':'🌙 Karanlık mod';}
+function toggleTheme(){var h=document.documentElement;h.classList.toggle('dark');try{localStorage.setItem('sya203-tema',h.classList.contains('dark')?'d':'l')}catch(e){}themeLabel()}
+themeLabel();
+if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');var onmq=function(e){var t=null;try{t=localStorage.getItem('sya203-tema')}catch(_){}if(t===null){document.documentElement.classList.toggle('dark',e.matches);themeLabel()}};if(mq.addEventListener)mq.addEventListener('change',onmq);else if(mq.addListener)mq.addListener(onmq)}
+/* yazdırırken / PDF'e kaydederken tüm cevaplar görünsün */
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.dataset.wasOpen=d.open?'1':'';d.open=true})});
+window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d){if(d.dataset.wasOpen!==undefined)d.open=!!d.dataset.wasOpen})});
+
+/* ---------- kopyala (istem, çıktı satırları kopyalanmaz) ---------- */
+document.querySelectorAll('pre.cmd .copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var pre=b.parentNode.cloneNode(true);pre.querySelector('.copy').remove();
+    pre.querySelectorAll('.p,.out').forEach(function(p){p.remove()});
+    var t=pre.textContent.replace(/^\s+/,'').replace(/\n{3,}/g,'\n\n');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Kopyalandı'},function(){b.textContent='Kopyalanamadı'});
+    setTimeout(function(){b.textContent='Kopyala'},1500);
+  });
+});
+
+/* ---------- menü vurgusu ---------- */
+var links=[].slice.call(document.querySelectorAll('aside a'));
+links.forEach(function(a){a.addEventListener('click',function(){document.querySelector('aside').classList.remove('open')})});
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+120,cur=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('sel',i===cur)});
+},{passive:true});
+
+/* ---------- TEST: 3 test × 10 soru, sorular tek tek ---------- */
+(function(){
+var wrap=document.getElementById('test');if(!wrap)return;
+var items=[].slice.call(wrap.querySelectorAll('.qitem'));
+var PER=10,NT=Math.ceil(items.length/PER),LS='sya203-test-v3',L='ABCD';
+function cnt(t){return Math.min(PER,items.length-t*PER)}
+function blank(){var a=[];for(var t=0;t<NT;t++){var x=[];for(var k=0;k<cnt(t);k++)x.push(-1);a.push({ans:x,cur:0,fin:false})}return {t:0,tests:a}}
+var st=blank();
+try{var sv=JSON.parse(localStorage.getItem(LS)||'null');
+  if(sv&&sv.tests&&sv.tests.length===NT&&sv.tests.every(function(T,t){return T.ans&&T.ans.length===cnt(t)}))st=sv;}catch(e){}
+st.tests.forEach(function(T){T.rev=false});
+function save(){try{localStorage.setItem(LS,JSON.stringify({t:st.t,tests:st.tests.map(function(T){return {ans:T.ans,cur:T.cur,fin:T.fin}})}))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+var tabs=$('ttabs'),nav=$('qnav'),prev=$('qprev'),next=$('qnext'),fin=$('qfinish'),sum=$('qsum'),sc=$('qscore'),bar=$('qbar');
+wrap.classList.add('quizjs');
+
+/* soruları hazırla */
+items.forEach(function(it,gi){
+  var t=Math.floor(gi/PER),k=gi%PER;
+  it.querySelector('.qtopic').textContent='Test '+(t+1)+' · Soru '+(k+1)+' / '+cnt(t)+' · '+it.dataset.t;
+  it.querySelectorAll('.opt').forEach(function(b){
+    var mk=document.createElement('span');mk.className='mk';b.appendChild(mk);
+    b.addEventListener('click',function(){choose(gi,+b.dataset.i)});
+  });
+});
+/* sekmeler */
+var tb=[];
+for(var t=0;t<NT;t++){(function(t){
+  var b=document.createElement('button');b.type='button';b.className='ttab';
+  b.innerHTML='Test '+(t+1)+'<small></small>';
+  b.onclick=function(){st.t=t;st.tests[t].rev=false;save();render();top()};
+  tabs.appendChild(b);tb.push(b);
+})(t)}
+
+function stats(t){var T=st.tests[t],r=0,w=0;T.ans.forEach(function(x,k){if(x>-1){if(x===+items[t*PER+k].dataset.a)r++;else w++}});return {r:r,w:w,b:T.ans.length-r-w,n:T.ans.length}}
+function pct(s){return Math.round(s.r/s.n*100)}
+
+function choose(gi,j){
+  var t=Math.floor(gi/PER),k=gi%PER,T=st.tests[t];
+  if(T.fin||T.ans[k]>-1)return;
+  T.ans[k]=j;save();paint(gi);head();
+  var d=items[gi].querySelector('details');
+  setTimeout(function(){if(d.getBoundingClientRect().bottom>innerHeight)d.scrollIntoView({behavior:'smooth',block:'nearest'})},60);
+}
+function paint(gi){
+  var it=items[gi],t=Math.floor(gi/PER),k=gi%PER,T=st.tests[t],x=T.ans[k],a=+it.dataset.a,shown=x>-1||T.fin;
+  it.querySelectorAll('.opt').forEach(function(b,j){
+    var R=shown&&j===a,W=x>-1&&j===x&&x!==a;
+    b.disabled=shown;b.classList.toggle('right',R);b.classList.toggle('wrong',W);
+    b.querySelector('.mk').textContent=R?'✓':W?'✗':'';
+  });
+  it.classList.toggle('done',shown);
+  var d=it.querySelector('details');d.open=shown;
+  d.classList.toggle('ok',x>-1&&x===a);d.classList.toggle('no',shown&&x!==a);
+  d.querySelector('summary').textContent=x===-1?(T.fin?'Boş bıraktın · Doğru cevap '+L[a]+')':'Cevap ve açıklama'):x===a?'✓ Doğru cevap!':'✗ Yanlış · Doğru cevap '+L[a]+')';
+}
+function head(){
+  var s=stats(st.t);
+  sc.textContent='Test '+(st.t+1)+' · Doğru '+s.r+' · Yanlış '+s.w+' · Boş '+s.b;
+  bar.style.width=((s.r+s.w)/s.n*100)+'%';
+  tb.forEach(function(b,t){var q=stats(t),T=st.tests[t];
+    b.classList.toggle('on',t===st.t);b.classList.toggle('fin',T.fin);
+    b.querySelector('small').textContent=T.fin?'Bitti · '+q.r+' / '+q.n+' doğru':(q.r+q.w)?(q.r+q.w)+' / '+q.n+' cevaplandı':'Soru '+(t*PER+1)+'-'+(t*PER+q.n);
+  });
+}
+function render(){
+  var T=st.tests[st.t],n=cnt(st.t);
+  items.forEach(function(it){it.classList.remove('on')});
+  head();
+  if(T.fin&&!T.rev){nav.style.display='none';showSummary();return}
+  sum.className='summary';nav.style.display='';
+  var gi=st.t*PER+T.cur;items[gi].classList.add('on');paint(gi);
+  prev.disabled=T.cur===0;
+  var last=T.cur===n-1;
+  next.style.display=last?'none':'';
+  fin.className=last?'btn':'btn ghost';
+  fin.textContent=T.fin?'Değerlendirme tablosu':'Testi bitir';
+}
+function top(){var r=wrap.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.4)wrap.scrollIntoView({behavior:'smooth',block:'start'})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function showSummary(){
+  var t=st.t,T=st.tests[t],s=stats(t),p=pct(s);
+  var msg=p>=85?'Harika, bu testin konularına hazırsın.':p>=60?'İyi gidiyorsun; yanlış ve boş soruların konularını bir kez daha oku.':'Bu testin konularına konu anlatımından tekrar dön, sonra testi yeniden çöz.';
+  var h='<h3>Test '+(t+1)+' değerlendirmesi: '+s.r+' / '+s.n+' (%'+p+')</h3><p>'+msg+'</p>';
+  h+='<div class="sumgrid"><div class="g"><b>'+s.r+'</b>Doğru</div><div class="r"><b>'+s.w+'</b>Yanlış</div><div class="e"><b>'+s.b+'</b>Boş</div><div class="p"><b>%'+p+'</b>Başarı</div></div>';
+  h+='<div class="tbl"><table><tr><th>#</th><th>Konu</th><th>Senin cevabın</th><th>Doğru cevap</th><th>Durum</th></tr>';
+  var weak=[];
+  T.ans.forEach(function(x,k){var it=items[t*PER+k],a=+it.dataset.a,ok=x===a;
+    if(!ok&&weak.indexOf(it.dataset.t)<0)weak.push(it.dataset.t);
+    h+='<tr class="jump" data-k="'+k+'" title="Bu soruya git"><td>'+(k+1)+'</td><td>'+esc(it.dataset.t)+'</td><td>'+(x>-1?L[x]+')':'—')+'</td><td>'+L[a]+')</td><td class="st '+(x===-1?'e">Boş':ok?'g">✓ Doğru':'r">✗ Yanlış')+'</td></tr>';
+  });
+  h+='</table></div>';
+  if(weak.length)h+='<p><b>Tekrar etmen gereken konular:</b> '+weak.map(esc).join(', ')+'</p>';
+  /* genel tablo */
+  var R=0,W=0,B=0,N=0;
+  h+='<h3 style="margin-top:18px">Genel değerlendirme (3 test)</h3><div class="tbl"><table><tr><th>Test</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Puan</th><th>Durum</th></tr>';
+  for(var i=0;i<NT;i++){var q=stats(i),Ti=st.tests[i];R+=q.r;W+=q.w;B+=q.b;N+=q.n;
+    h+='<tr><td><b>Test '+(i+1)+'</b></td><td>'+q.r+'</td><td>'+q.w+'</td><td>'+q.b+'</td><td>%'+pct(q)+'</td><td>'+(Ti.fin?'Bitti':(q.r+q.w)?'Devam ediyor':'Başlanmadı')+'</td></tr>'}
+  h+='<tr><td><b>Toplam</b></td><td><b>'+R+'</b></td><td><b>'+W+'</b></td><td><b>'+B+'</b></td><td><b>%'+Math.round(R/N*100)+'</b></td><td>'+R+' / '+N+'</td></tr></table></div>';
+  h+='<div class="sumbtns"><button class="btn ghost" type="button" data-act="rev">Soruları gözden geçir</button><button class="btn ghost" type="button" data-act="again">Testi yeniden çöz</button>'+(t<NT-1?'<button class="btn" type="button" data-act="next">Test '+(t+2)+(t+2===3?'\'e':'\'ye')+' geç →</button>':'<button class="btn ghost" type="button" data-act="all">Tüm testleri sıfırla</button>')+'</div>';
+  sum.innerHTML=h;sum.className='summary show';
+}
+sum.addEventListener('click',function(e){
+  var T=st.tests[st.t],b=e.target.closest('button'),tr=e.target.closest('tr.jump');
+  if(tr){T.rev=true;T.cur=+tr.dataset.k;render();top();return}
+  if(!b)return;var a=b.dataset.act;
+  if(a==='rev'){T.rev=true;T.cur=0}
+  else if(a==='again'){st.tests[st.t]={ans:T.ans.map(function(){return -1}),cur:0,fin:false,rev:false}}
+  else if(a==='next'){st.t++;st.tests[st.t].rev=false}
+  else if(a==='all'){st=blank();st.tests.forEach(function(T){T.rev=false})}
+  save();render();top();
+});
+prev.onclick=function(){var T=st.tests[st.t];if(T.cur>0){T.cur--;save();render();top()}};
+next.onclick=function(){var T=st.tests[st.t];if(T.cur<cnt(st.t)-1){T.cur++;save();render();top()}};
+fin.onclick=function(){var T=st.tests[st.t];T.fin=true;T.rev=false;save();render();top()};
+/* klavye: A-D veya 1-4 şık seçer, Enter / → sıradaki soru */
+document.addEventListener('keydown',function(e){
+  if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  var r=wrap.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var T=st.tests[st.t];if(T.fin&&!T.rev)return;
+  var key=e.key.toUpperCase(),j='ABCD'.indexOf(key);if(j<0)j='1234'.indexOf(key);
+  if(j>-1&&key.length===1){choose(st.t*PER+T.cur,j);return}
+  if((e.key==='Enter'||e.key==='ArrowRight')&&next.style.display!=='none'&&document.activeElement.tagName!=='BUTTON'){next.click()}
+  else if(e.key==='ArrowLeft'){prev.click()}
+});
+render();
+})();
+
+/* ---------- AÇIK UÇLU: anahtar kavram kontrolü ---------- */
+/* Her grup: [görünen ad, eş anlamlılar...]; biri cevapta geçerse kavram bulunmuş sayılır. */
+var KW=[[["kodlama", "kodlama", "kodlan"], ["şifreleme", "şifrele"], ["hash", "hash", "özet"], ["anahtar", "anahtar"], ["geri çevrilebilir", "geri çevrilebil", "geri döndürülebil", "çözülebil", "geri alınabil"], ["tek yönlü", "tek yön", "geri çevrilemez", "geri döndürülemez", "geri dönülemez", "girdi elde edilemez"], ["Base64", "base64"]], [["gizlilik", "gizlili"], ["bütünlük", "bütünlü"], ["kimlik doğrulama", "kimlik"], ["inkâr edilemezlik", "inkar", "inkâr"], ["şifreleme", "şifrele"], ["hash / HMAC", "hash", "hmac"], ["sertifika / imza", "sertifika", "imza"], ["anahtar gizli", "anahtar gizli", "anahtarın gizli", "anahtara bağlı", "anahtarın gizliliğ"], ["algoritma açık", "algoritma açık", "algoritmanın açık", "algoritma gizli değil", "algoritma bilinse", "algoritmanın gizliliğine değil", "algoritma herkes"]], [["en sık harf", "en sık", "sıklık", "frekans"], ["a / e harfleri", " a ", "a ve e", "a harf", "e harf", "'a'", "\"a\""], ["grep -o", "grep"], ["sort", "sort"], ["uniq -c", "uniq"], ["head", "head"], ["tr", "tr '", "tr \"", "tr komut", " tr "], ["kaydırma", "kaydır"], ["anlamlı metin", "anlamlı", "okunabilir"]], [["rastgele", "rastgele"], ["mesaj kadar uzun", "mesaj kadar", "mesajla aynı uzunluk", "mesaj uzunluğunda"], ["bir kez", "bir kez", "tek kez", "bir defa", "tek sefer", "yalnız bir"], ["tekrar ederse çözülür", "tekrar ederse", "tekrar kullanılırsa", "tekrar edilirse"], ["rotor", "rotor"], ["bilinen düz metin", "bilinen düz metin", "bilinen metin"], ["tekrar eden kalıp", "kalıp", "kalıb"], ["kullanım hatası", "kullanım hata", "insan hata", "kullanıcı hata"], ["anahtar yönetimi", "anahtar yönetimi"]], [["üretim", "üretim", "üretil", "üretme"], ["saklama", "sakla"], ["kullanım", "kullanım"], ["döndürme", "döndür", "rotasyon"], ["imha", "imha"], ["KMS merkezî yönetim", "kms"], ["HSM donanım", "hsm"], ["dışarı çıkarmaz", "dışarı çık", "dışarı ver", "çıkarılmaz", "çıkmaz"], ["RSA ve ECC", "rsa", "ecc"], ["kafes tabanlı / post-kuantum", "kafes", "post-kuantum", "post kuantum", "kuantum sonrası"]], [["aynı blok aynı çıktı", "aynı blok", "aynı çıktı", "aynı şifreli"], ["desen korunur", "desen", "örüntü"], ["GCM bütünlük", "bütünlü"], ["etiket", "etiket", "tag"], ["IV farklı", "her mesaj için farklı", "her mesajda farklı", "farklı iv", "iv farklı", "iv her mesaj"], ["tahmin edilemez", "tahmin edilemez", "tahmin edilmez", "öngörülemez"], ["tekrar gizliliği bozar", "tekrar ederse", "tekrarı", "tekrar kullan", "tekrar edilmemeli", "tekrar etmemeli"], ["CBC zincirleme", "cbc", "zincir"]], [["alıcının açık anahtarı ile şifreleme", "ayşe'nin açık", "ayşenin açık", "alıcının açık", "açık anahtarıyla şifrele", "açık anahtarla şifrele", "açık anahtarı ile şifrele"], ["alıcının özel anahtarı ile çözme", "ayşe'nin özel", "ayşenin özel", "alıcının özel", "özel anahtarıyla çöz", "özel anahtarla çöz", "özel anahtarı ile çöz"], ["gönderenin özel anahtarı ile imza", "ali'nin özel", "alinin özel", "gönderenin özel", "özel anahtarıyla imza", "özel anahtarla imza", "özel anahtarı ile imza"], ["gönderenin açık anahtarı ile doğrulama", "ali'nin açık", "alinin açık", "gönderenin açık", "açık anahtarıyla doğrula", "açık anahtarla doğrula", "açık anahtarı ile doğrula"], ["imza", "imza"], ["doğrulama", "doğrula"], ["asimetrik yavaş", "yavaş"], ["simetrik", " simetrik"]], [["ortak anahtar", "ortak anahtar", "ortak gizli"], ["ağdan gönderilmez", "gönderilmez", "ağdan geçmez", "iletilmez"], ["kimlik doğrulama yok", "kimlik doğrulaması yapmaz", "kimlik doğrulama yok", "kimlik doğrulamaz", "kimliği doğrulamaz", "kimlik doğrulaması yok", "doğrulama yapmaz", "kimlik doğrulaması içermez"], ["araya giren saldırgan", "araya gir", "ortadaki adam", "mitm", "man in the middle"], ["iki ayrı anahtar", "iki ayrı", "iki farklı anahtar"], ["sertifika", "sertifika"], ["her oturum ayrı anahtar", "her oturum", "oturum başına", "oturuma özel", "geçici anahtar"], ["eski kayıtlar çözülmez", "eski kayıt", "eski oturum", "geçmiş kayıt", "geçmiş oturum", "eski trafik", "geçmiş trafik"]], [["sabit uzunluk", "sabit"], ["tek bit değişimi", "tek bit", "bir bit", "küçük değişiklik"], ["girdi elde edilemez", "elde edilemez", "tek yön", "geri çevrilemez", "geri döndürülemez"], ["MD5", "md5"], ["SHA-1", "sha-1", "sha1", "sha 1"], ["SHA-256", "sha-256", "sha256", "sha 256"], ["SHA-3", "sha-3 ", "sha3", "sha 3 ", "sha-3,", "sha-3.", "sha-3;"], ["çakışma", "çakışma", "collision"], ["aynı özet", "aynı özet", "aynı hash", "aynı çıktı"]], [["düz metin tutulmaz", "düz metin", "açık metin"], ["tuz", "tuz", "salt"], ["rastgele", "rastgele"], ["aynı parola farklı özet", "farklı özet", "farklı hash"], ["rainbow table", "rainbow", "gökkuşağı"], ["bcrypt / argon2", "bcrypt", "argon2"], ["yavaş hash", "yavaş"], ["çevrimdışı saldırı", "çevrimdışı", "çevrim dışı", "offline"], ["sözlük / john", "sözlük", "sözlüğ", "john", "wordlist"]], [["bütünlük", "bütünlü"], ["HMAC anahtarlı hash", "anahtarlı"], ["anahtar sahipliği", "sahipliğ", "anahtara sahip", "anahtarı bildiğ"], ["kimlik", "kimlik"], ["inkâr edilemezlik", "inkar", "inkâr"], ["özel anahtarla imza", "-sign", "özel anahtarla imza", "özel anahtarıyla imza", "özel anahtar ile imza", "özel anahtarı ile imza"], ["açık anahtarla doğrulama", "-verify", "açık anahtarla doğrula", "açık anahtarıyla doğrula", "açık anahtar ile doğrula", "açık anahtarı ile doğrula"], ["imza gizlemez", "gizlemez", "gizlilik sağlamaz", "şifrelemez"]], [["açık anahtarın sahibi", "kime ait", "sahibini", "sahibi"], ["sertifika", "sertifika"], ["kök CA", "kök"], ["CA imzalar", " ca ", "ca'", "sertifika otoritesi"], ["CRL iptal listesi", "crl"], ["OCSP anlık sorgu", "ocsp"], ["zayıf algoritmalar kaldırıldı", "zayıf"], ["el sıkışma kısaldı", "el sıkış"], ["ileri gizlilik zorunlu", "ileri gizlili"], ["kilit = şifreli trafik", "şifreli trafik", "trafiğin şifreli", "trafik şifreli", "bağlantının şifreli", "şifreli olduğunu"]], [["grep ile bulma", "grep"], ["BEGIN OPENSSH PRIVATE KEY", "begin openssh", "private key"], ["parmak izi", "parmak izi", "fingerprint"], ["ssh-keygen -lf", "-lf"], ["authorized_keys", "authorized_keys", "authorized keys"], ["sed ile satır silme", "sed "], ["shred", "shred"], ["yeni anahtar", "yeni anahtar", "yenisi", "ed25519"], ["özel anahtar paylaşılmaz", "paylaşılmaz", "istemcide kal"]], [["dizin kaydı", "dizin kayd", "kaydını kaldır", "kaydını sil"], ["veri diskte kalır", "diskte", "disk üzerinde kal"], ["üzerine rastgele veri", "üzerine rastgele", "üzerine yaz", "rastgele veri"], ["-u kaldırır", "-u"], ["-v gösterir", "-v"], ["yedek", "yedek"], ["SSD / anlık görüntü", "ssd", "anlık görüntü", "snapshot"], ["yetki kaldırma", "yetki"], ["yeni anahtar / iptal", "yeni anahtar", "iptal"]], [["varlığını saklamak", "varlığ"], ["başka dosyanın içine gömme", "göm", "içine sakla", "içine gizle"], ["LSB", "lsb", "en az anlamlı"], ["meta veri / EXIF", "meta", "exif"], ["filigran", "filigran"], ["binwalk", "binwalk"], ["gömülü imza", "gömülü imza", "imza"], ["ofset", "ofset", "offset"], ["grep -o flag", "flag", "grep -o", "grep -a"]]];
+var OL='sya203-acik',saved={};try{saved=JSON.parse(localStorage.getItem(OL)||'{}')}catch(e){}
+function norm(s){
+  return (' '+s+' ').toLocaleLowerCase('tr-TR')
+    .replace(/[âà]/g,'a').replace(/[îı]/g,'i').replace(/û/g,'u')
+    .replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c')
+    .replace(/[’`]/g,"'").replace(/\s+/g,' ');
+}
+document.querySelectorAll('.oq').forEach(function(d){
+  var i=+d.dataset.i,k=KW[i],ta=d.querySelector('textarea'),res=d.querySelector('.res');
+  ta.value=saved[i]||'';
+  ta.addEventListener('input',function(){saved[i]=ta.value;try{localStorage.setItem(OL,JSON.stringify(saved))}catch(e){}});
+  d.querySelector('.obtn').onclick=function(){
+    var txt=norm(ta.value);
+    if(ta.value.trim().length<5){res.className='res show';res.innerHTML='Önce bir cevap yaz.';return}
+    var found=[],miss=[];
+    k.forEach(function(g){
+      var hit=g.slice(1).some(function(w){var n=norm(w);if(!/^\s/.test(w))n=n.replace(/^\s+/,'');if(!/\s$/.test(w))n=n.replace(/\s+$/,'');return txt.indexOf(n)>-1});
+      (hit?found:miss).push(g[0]);
+    });
+    var p=Math.round(found.length/k.length*100);
+    var col=p>=75?'var(--ok)':p>=50?'var(--acc)':'var(--bad)';
+    var lab=p>=75?'Güçlü cevap':p>=50?'Orta: birkaç kavram eksik':'Eksik: temel kavramları ekle';
+    var h='<b>'+lab+'</b> · '+found.length+' / '+k.length+' kavram (%'+p+')<div class="meter"><i style="width:'+p+'%;background:'+col+'"></i></div>';
+    if(found.length)h+='<div><b>Bulunanlar:</b><br>'+found.map(function(x){return '<span class="kw y">✓ '+x+'</span>'}).join('')+'</div>';
+    if(miss.length)h+='<div style="margin-top:6px"><b>Eksik kalanlar:</b><br>'+miss.map(function(x){return '<span class="kw n">✗ '+x+'</span>'}).join('')+'</div>';
+    h+='<div style="margin-top:8px;font-size:13px;color:var(--sub)">Değerlendirme anahtar kelimelere bakar; anlamı örnek cevapla karşılaştırarak kontrol et.</div>';
+    res.className='res show';res.innerHTML=h;
+  };
+  d.querySelector('.c').onclick=function(){ta.value='';saved[i]='';try{localStorage.setItem(OL,JSON.stringify(saved))}catch(e){}res.className='res'};
+});
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

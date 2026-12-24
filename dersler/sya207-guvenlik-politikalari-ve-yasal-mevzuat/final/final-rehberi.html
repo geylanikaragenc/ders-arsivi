@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYA207 final rehberi</title>
+<meta name="description" content="13 sunumun özeti, tuzaklar, klasik sorular ve konu konu testler">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#4a5560,#a3adb7);--slate:light-dark(#3b4a5a,#9fb2c6);--line:light-dark(#dde2e7,#2a333c);--soft:light-dark(#f3f5f7,#182028);--y:#ffd84a;--yink:#101418;--tip:light-dark(#fff6cc,#2b2810);--trap:light-dark(#fde8e6,#2e1714);--trapink:light-dark(#a2241a,#ff9b8f);--ok:light-dark(#0f7a43,#57d18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;margin-top:1.4em}
+p{margin:.4em 0 .8em;max-width:72ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.lead{font-size:18px;color:var(--mute)}
+.slab{background:var(--y);color:var(--yink);border-radius:14px;padding:clamp(18px,2.5vw,30px)}
+.slab h2{font-size:21px;margin-bottom:12px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.nums div{border-top:1.5px solid rgba(16,20,24,.25);padding-top:8px}
+.nums b{display:block;font-size:clamp(26px,3.2vw,34px);line-height:1.05;font-weight:800}
+.nums span{font-size:14px;line-height:1.35;display:block}
+.map{display:grid;gap:14px;margin-top:22px}
+.map h3{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid var(--line)}
+.chips a:hover,.chips a:focus-visible{border-color:var(--ink)}
+.chips a.done{background:var(--ink);color:var(--bg)}
+.prog{margin-top:16px;font-weight:700}
+.lead a,.focus a{color:inherit;font-weight:700}
+.focus{background:var(--y);color:var(--yink);border-radius:12px;padding:12px 16px;font-size:17px}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>Güvenlik Politikaları ve Yasal Mevzuat: final rehberi</h1>
+<p class="lead">13 sunumun hepsi, üç blokta. Sınav <b>klasik</b> ve sorular <b>sadece bu sunumlardan</b> gelecek. Her konuda önce özü oku, tüyo ve tuzak kutularına bak, sonra <a href="#klasik">yazılı soru bölümünde</a> cevabı kendin yazıp örnek cevapla karşılaştır. Çoktan seçmeli sorular ayrı <a href="#testler">Testler</a> bölümünde: konu konu ya da karışık.</p>
+<p class="focus"><b>Hocanın vurgusu:</b> aydınlatma metni ve açık rıza metni. İkisi için ayrı çalışma bölümü ve örnek metinler: <a href="#aydinlatma">Aydınlatma ve açık rıza</a>.</p>
+<div class="map">
+<div><h3>Politika ve yönetim</h3><div class="chips" id="c1"></div></div>
+<div><h3>Saldırı ve olay müdahalesi</h3><div class="chips" id="c2"></div></div>
+<div><h3>Hukuk ve mevzuat</h3><div class="chips" id="c3"></div></div>
+</div>
+<div class="prog">Bitirilen konu: <span id="pc">0</span> / 13<div class="bar"><i id="pb"></i></div></div>
+</div>
+<aside class="slab">
+<h2>Kesin ezberlenecek sayılar</h2>
+<div class="nums">
+<div><b>72 saat</b><span>KVKK: veri ihlali Kurul'a en geç (Kurul kararı 2019/10)</span></div>
+<div><b>24 + 24 saat</b><span>CMK 134: savcı kararı 24 saatte hâkime, hâkim 24 saatte karar verir</span></div>
+<div><b>2 yıl</b><span>5651: erişim sağlayıcı ve toplu kullanım (kafe, kurum) trafik logu</span></div>
+<div><b>4 saat</b><span>5651: ESB'den gelen engelleme kararını uygulama süresi</span></div>
+<div><b>93 kontrol</b><span>ISO 27001:2022 Ek A: 37 organizasyonel, 8 insan, 14 fiziksel, 34 teknolojik</span></div>
+<div><b>1 yıla kadar</b><span>TCK 243/1: izinsiz girme (hapis veya adli para cezası)</span></div>
+<div><b>3,25 milyon TL</b><span>Kurul kararı 2024/1385: e-ticaret, tek kalem, m.12</span></div>
+<div><b>5–10 dk</b><span>Otomatik ekran kilidi; elle kilit Win + L</span></div>
+</div>
+</aside>
+</div></header>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto;white-space:nowrap}
+nav.top a{flex:none;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--soft)}
+@media(max-width:900px){nav.top{position:static}}
+</style>
+<nav class="top" aria-label="Bölümler"><div class="scroll" id="nav"></div></nav>
+
+<style>
+section.t{border-bottom:1px solid var(--line)}
+section.t:nth-of-type(even){background:var(--soft)}
+section.t:nth-of-type(even) .tip,section.t:nth-of-type(even) .trap{border-color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:6px}
+.done-l{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);cursor:pointer}
+.done-l input{width:20px;height:20px;accent-color:var(--ink)}
+.core{font-size:18px;font-weight:600;max-width:70ch;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 32px}
+ul,ol{padding-left:1.2em;margin:.3em 0 .9em}li{margin:.25em 0}
+.tip,.trap,.mem{border-radius:12px;padding:12px 16px;margin:12px 0;max-width:78ch}
+.tip{background:var(--tip)}.trap{background:var(--trap)}.trap b:first-child{color:var(--trapink)}
+.mem{background:var(--y);color:var(--yink)}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:800;background:var(--bg)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0 14px;padding:0;list-style:none}
+.steps li{flex:1 1 150px;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.4}
+.steps li b{display:block;font-size:15.5px}
+.lvl{display:grid;gap:6px;margin:10px 0 14px}
+.lvl div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.lvl span{display:block;height:14px;border-radius:7px;background:var(--ink)}
+.k{font-weight:800}
+.doc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15.5px}
+.doc p{margin:.2em 0 .7em}
+.tag{display:inline-block;font-size:13px;font-weight:800;background:var(--y);color:var(--yink);border-radius:6px;padding:0 6px;margin-right:4px}
+.sample{font-size:13px;color:var(--mute);margin:0 0 6px}
+.law{display:inline-block;font-weight:800;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 6px;font-size:.92em}
+</style>
+
+<main>
+
+<!-- 1 POLİTİKA -->
+<section class="t band" id="politika"><div class="wrap">
+<div class="meta">Politika ve yönetim · Sunum: İyi bir güvenlik politikası nasıl yazılır? (KTÜN vakası)<label class="done-l"><input type="checkbox" data-done="politika"> Bitirdim</label></div>
+<h2>Politika "neden", standart "ne", prosedür "nasıl", kılavuz "öneri"</h2>
+<p class="core">Güvenlik politikası kurumun bilgi güvenliği anayasasıdır: üst yönetim onaylar, teknolojiden bağımsızdır, nadiren değişir. Altındaki belgeler giderek somutlaşır ve en alttaki kılavuz dışında hepsi zorunludur.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Katman</th><th>Sorduğu soru</th><th>Zorunlu mu?</th><th>Örnek cümle</th></tr></thead>
+<tbody>
+<tr><td>Politika</td><td>Ne yapılmalı ve neden?</td><td>Evet, herkes için</td><td>"Kurumumuz verilerin gizliliğini korumayı ve yetkisiz erişimi engellemeyi taahhüt eder."</td></tr>
+<tr><td>Standart</td><td>Kural ve ölçüt nedir?</td><td>Evet, ölçülebilir</td><td>"Tüm şifreler en az 12 karakter olmalı." / "Tüm laptoplarda BitLocker zorunludur."</td></tr>
+<tr><td>Prosedür</td><td>Adım adım nasıl?</td><td>Evet, sıra atlanmaz</td><td>"Adım 1: MFA ile giriş, Adım 2: eski şifre kontrolü, Adım 3: karmaşıklık testi."</td></tr>
+<tr><td>Kılavuz</td><td>Tavsiye edilen yöntem?</td><td>Hayır, isteğe bağlı</td><td>"Güvenli evden çalışma ve Wi-Fi kullanım rehberi."</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Tüyo:</b> Cümlede <b>sayı, eşik, algoritma adı</b> varsa standarttır. <b>"Adım 1, 2, 3"</b> varsa prosedürdür. <b>"Taahhüt eder, korur"</b> gibi genel niyet varsa politikadır. <b>"Önerilir, tercih edilmeli"</b> varsa kılavuzdur.</div>
+<div class="cols">
+<div>
+<h3>Etkili politikanın 4 ilkesi</h3>
+<ul><li><b>Yalın dil:</b> aşırı teknik terim yok.</li><li><b>Ölçülebilirlik:</b> denetlenebilir somut kurallar.</li><li><b>Gerçekçilik:</b> iş süreçlerini aksatmaz.</li><li><b>Güncellik:</b> yılda en az bir kez revizyon.</li></ul>
+<h3>Varlık sebepleri</h3>
+<ul><li>Veri kaybını ve sızıntıyı önlemek</li><li>Yasal yükümlülük: KVKK, GDPR, ISO 27001 uyumu</li><li>Sorumluluk çerçevesi: kimin rolü ne?</li></ul>
+<h3>Politika hazırlama adımları</h3>
+<ol class="steps"><li><b>Varlık analizi</b>Korunacak kritik varlıklar</li><li><b>Risk değerlendirme</b>Tehdit ve zafiyet</li><li><b>Taslak metin</b>Yalın, net kurallar</li><li><b>Yönetim onayı</b>Resmî imza ve destek</li></ol>
+<h3>Prosedür yazım adımları</h3>
+<ol class="steps"><li><b>Kapsamı belirle</b></li><li><b>Rolleri ata</b></li><li><b>Akışı haritala</b>Giriş, işlem, çıkış</li><li><b>Test ve onay</b>Saha ekibiyle doğrula</li></ol>
+</div>
+<div>
+<h3>En sık 3 yazım hatası</h3>
+<ul><li><b>Kavram karışıklığı:</b> politika içine prosedür adımı sıkıştırmak.</li><li><b>Aşırı karmaşık dil:</b> çalışanın anlamadığı bürokratik metin.</li><li><b>Kopya doküman:</b> kuruma uymayan hazır şablon.</li></ul>
+<h3>KTÜN vakası: değerlendirme karnesi</h3>
+<div class="lvl">
+<div>Yasal uyum 5/5<span style="width:100%"></span></div>
+<div>Güvenlik kapsamı 4/5<span style="width:80%"></span></div>
+<div>Teknik detay dengesi 2/5<span style="width:40%"></span></div>
+<div>Anlaşılırlık 2/5<span style="width:40%"></span></div>
+</div>
+<p>ISO 27001'e ve KVKK'ya tam uyumlu ama prosedür adımları politikaya karışmış ve dil ağır. <b>Tek cümlelik öneri:</b> teknik adımlar ayrı prosedür belgelerine taşınmalı, politika herkesin tek okuyuşta anlayacağı yalın dile kavuşturulmalı.</p>
+<h3>Benimsetme ve denetim</h3>
+<ul><li>Benimsetme: sürekli eğitim, oltalama simülasyonu, portalda kolay erişim.</li><li>Denetim: yıllık gözden geçirme, 6 ayda bir iç denetim, geri bildirim kanalı.</li><li><b>4 altın kural:</b> yönetim desteği, yalın anlatım, net hiyerarşi, sürekli eğitim.</li></ul>
+</div>
+</div>
+<div class="trap"><b>Tuzak:</b> Bu sunum standart örneği olarak "şifre 90 günde bir değiştirilmeli" diyor. Parola sunumu ise NIST SP 800-63B'ye göre <b>zorunlu periyodik değişim olmamalı</b> diyor. Soru "politika mı standart mı?" diye soruyorsa cevap <b>standarttır</b>. Soru "NIST ne önerir?" diyorsa cevap <b>sadece ihlal kanıtı varsa değiştirmektir</b>.</div>
+</div></section>
+
+<!-- 2 ISO -->
+<section class="t band" id="iso"><div class="wrap">
+<div class="meta">Politika ve yönetim · Sunum: Politika ve yönetim gözüyle ISO/IEC 27001<label class="done-l"><input type="checkbox" data-done="iso"> Bitirdim</label></div>
+<h2>ISO 27001 bir ürün değil, risk–kontrol–iyileştirme döngüsüyle yaşayan bir yönetim sistemidir</h2>
+<p class="core">ISO/IEC 27001, Bilgi Güvenliği Yönetim Sistemi (BGYS) standardıdır. Temeli üç sacayağıdır: risk yönetimi, kontrol mekanizmaları ve sürekli iyileştirme. Hazır kontrol kataloğu Ek A'dadır.</p>
+<div class="cols">
+<div>
+<h3>ISO mu, IEC mi?</h3>
+<ul><li><b>ISO:</b> dünyanın en büyük gönüllü standart kuruluşu; genel ticari, endüstriyel ve yönetim standartları.</li><li><b>IEC:</b> elektrik, elektronik ve bilgi teknolojileri standartları.</li><li>27001, iki kurumun <b>ortak komitesinin</b> ürünüdür.</li></ul>
+<h3>Standartlar neden doğdu?</h3>
+<ul><li><b>Ortak güven dili:</b> sınır ötesi veri paylaşımında güven ("küresel pasaport").</li><li><b>Kaosu önlemek:</b> herkes tekerleği yeniden icat etmesin.</li><li><b>En iyi pratikler:</b> binlerce olaydan çıkan dersler tek rehberde.</li></ul>
+<h3>BGYS'nin bilgi anlayışı</h3>
+<p>Bilgi sadece dijital veri değildir: <b>kâğıt evrak, fikrî mülkiyet, insan bilgisi, kurum itibarı ve fiziki arşiv</b> de korunur. Güvenlik satın alınan bir antivirüs değil, kurum kültürü ve süreçtir.</p>
+</div>
+<div>
+<h3>CIA üçlemesi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>İlke</th><th>Anlamı</th><th>Örnek</th></tr></thead><tbody>
+<tr><td>Gizlilik (Confidentiality)</td><td>Sadece yetkili erişir</td><td>Bordroyu sadece İK görür</td></tr>
+<tr><td>Bütünlük (Integrity)</td><td>Veri yetkisiz değişmez, doğru ve tam kalır</td><td>Banka bakiyesi izinsiz değişmez</td></tr>
+<tr><td>Erişilebilirlik (Availability)</td><td>Yetkili ihtiyaç anında ulaşır</td><td>Sunucular çökmez</td></tr>
+</tbody></table></div>
+<h3>PUKÖ (PDCA) döngüsü</h3>
+<ol class="steps"><li><b>Planla</b>Varlıkları belirle, risk analizi, politika ve hedef</li><li><b>Uygula</b>Eğitim ver, kontrolleri devreye al</li><li><b>Kontrol et</b>Logları incele, iç denetim</li><li><b>Önlem al</b>Açıkları kapat, kuralları güncelle</li></ol>
+<p>Neden sürekli iyileştirme? Çünkü tehditler, teknolojiler ve saldırı yöntemleri sürekli değişir.</p>
+</div>
+</div>
+<h3>Ek A (Annex A) 2022: 4 tema, 93 kontrol</h3>
+<div class="lvl">
+<div>Organizasyonel 37<span style="width:100%"></span></div>
+<div>Teknolojik 34<span style="width:92%"></span></div>
+<div>Fiziksel 14<span style="width:38%"></span></div>
+<div>İnsan 8<span style="width:22%"></span></div>
+</div>
+<div class="tip"><b>Tüyo:</b> Kontrol numarasının ilk hanesi temayı söyler: <b>5 = Organizasyonel, 6 = İnsan, 7 = Fiziksel, 8 = Teknolojik.</b> Böylece "A.7.7 temiz masa" fizikseldir, "A.6.3 farkındalık eğitimi" insandır diye kolayca bulursun.</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Kontrol</th><th>Konu</th><th>Politika</th><th>Standart</th></tr></thead><tbody>
+<tr><td>A.5.15</td><td>Erişim kontrolü</td><td>En az yetki prensibi</td><td>Şifre en az 12 karakter + MFA</td></tr>
+<tr><td>A.7.7</td><td>Temiz masa ve temiz ekran</td><td>Gizli bilgi fiziksel gözlemden korunur</td><td>Kalkarken Win + L, masada evrak yok</td></tr>
+<tr><td>A.8.10</td><td>Bilgi silme</td><td>Ömrü biten veri güvenli imha edilir</td><td>Disk fiziksel imha, geri getirilemez silme</td></tr>
+<tr><td>A.8.1</td><td>Kullanıcı cihazları</td><td>Uç cihazlar korunur</td><td>Disk şifreleme açık, izinsiz USB çıkışı kapalı</td></tr>
+</tbody></table></div>
+<p>Diğer sunumlarda geçen kontroller: <b>A.7.2</b> fiziksel giriş, <b>A.5.24–5.28</b> olay yönetimi (planlama, değerlendirme, müdahale, öğrenme, delil toplama), <b>A.6.3</b> farkındalık eğitimi, <b>A.6.8</b> olay raporlama kanalı.</p>
+<div class="cols"><div>
+<h3>Vaka: laptopta disk şifreleme</h3>
+<p>Risk: laptop çalınır veya unutulur. <b>Politika:</b> "Taşınabilir cihazlar yetkisiz erişime karşı korunmak zorundadır." <b>Standart:</b> "Tüm laptoplarda BitLocker zorunludur." <b>Prosedür:</b> "IT personeli kurulumda BitLocker'ı şu 5 adımla açar."</p>
+</div><div>
+<h3>En zayıf halka: insan</h3>
+<p>Saldırıların <b>%80'den fazlası</b> sosyal mühendislik ve insan hatasından gelir. Şifre kâğıda yazılıp ekrana yapıştırılıyorsa en güçlü standart bile işe yaramaz. Çözüm: düzenli eğitim ve sahte oltalama testleri.</p>
+</div></div>
+</div></section>
+
+<!-- 3 PAROLA -->
+<section class="t band" id="parola"><div class="wrap">
+<div class="meta">Politika ve yönetim · Sunum: Parola, MFA ve erişim kontrol politikası<label class="done-l"><input type="checkbox" data-done="parola"> Bitirdim</label></div>
+<h2>Uzun parola, oltalamaya dayanıklı MFA ve en az yetki: kimliği doğrula, yetkiyi daralt</h2>
+<p class="core">Modern parola politikası karmaşıklığı değil uzunluğu ister. MFA farklı kategorilerden en az iki faktördür. Yetki minimum, süreli ve role bağlı verilir; kritik işler tek kişiye bırakılmaz.</p>
+<div class="cols">
+<div>
+<h3>Karmaşıklık değil, uzunluk</h3>
+<div class="scroll"><table><thead><tr><th>Parola</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td><code>Tr!5x9@k</code> (8 karakter, 95 sembol, zor ezber)</td><td>95⁸ ≈ 6,6×10¹⁵</td></tr>
+<tr><td><code>kedi-vapur-limon-çatı-pusula</code> (5 rastgele kelime, 7.776'lık liste)</td><td>7776⁵ ≈ 2,8×10¹⁹</td></tr>
+</tbody></table></div>
+<p>Arama uzayı yaklaşık <b>4.200 kat</b> büyük. Şart: kelimeler gerçekten rastgele seçilmeli.</p>
+<h3>NIST SP 800-63B ne der?</h3>
+<ul><li>Uzun parolaya izin ver (en az 64 karakter, boşluk dahil).</li><li>Yeni parolayı sızdırılmış ve yaygın parola listesine karşı kontrol et.</li><li><b>Yapma:</b> "büyük harf + sembol zorunlu" gibi kompozisyon kuralı.</li><li><b>Yapma:</b> periyodik zorunlu değişim. Sadece ihlal kanıtı varsa değiştirt.</li></ul>
+<p>Neden terk edildi? 90 günde değiştirmeye zorlanan kullanıcı tahmin edilebilir desene kayar: <code>Yaz2025!</code> → <code>Sonbahar2025!</code></p>
+</div>
+<div>
+<h3>MFA: üç faktör kategorisi</h3>
+<ul><li><b>Bilinen:</b> parola, PIN</li><li><b>Sahip olunan:</b> authenticator uygulaması, FIDO2 anahtarı</li><li><b>Biyometrik:</b> parmak izi, yüz</li></ul>
+<div class="trap"><b>Tuzak:</b> Parola + güvenlik sorusu MFA <b>değildir</b>, çünkü ikisi de "bilinen" kategorisindedir. MFA farklı kategorilerden en az iki faktör ister.</div>
+<h3>Oltalamaya karşı direnç</h3>
+<div class="lvl">
+<div>SMS OTP<span style="width:20%"></span></div>
+<div>TOTP / Push<span style="width:55%"></span></div>
+<div>FIDO2 / Passkey<span style="width:100%"></span></div>
+</div>
+<ul><li><b>SMS OTP (düşük):</b> SIM swap, SS7 dinleme, kodun sahte siteye girilip anında aktarılması.</li><li><b>TOTP/Push (orta):</b> kod hâlâ oltalanabilir; push bombardımanına karşı <b>sayı eşleştirme</b> şart.</li><li><b>FIDO2/Passkey (yüksek):</b> imza alan adına bağlıdır, sahte sitede çalışmaz. "Phishing-resistant MFA" budur.</li></ul>
+</div>
+</div>
+<div class="cols">
+<div>
+<h3>En az ayrıcalık ilkesi (PoLP)</h3>
+<p>Kullanıcıya, sisteme veya sürece görevi için gereken <b>minimum yetki</b>, gereken <b>en kısa süre</b> boyunca verilir.</p>
+<ul><li><b>Varsayılan: reddet.</b> Açıkça verilmeyen her erişim kapalıdır.</li><li><b>Günlük hesap ≠ yönetici hesabı.</b> E-posta ve web için standart hesap, yönetim için ayrı ayrıcalıklı hesap.</li><li><b>Süreli yetki ve düzenli gözden geçirme.</b></li></ul>
+<p>Örnek: 120 bilgisayarın hepsinde herkes yerel admin ise ele geçirilen her makine tam yetki demektir (120/120). PoLP ile 3/120 ayrıcalıklı hesap kalır; saldırgan önce yetki yükseltmek zorunda kalır ve bu iz bırakır.</p>
+<h3>Görevler ayrılığı (Separation of Duties)</h3>
+<p>Kritik iş tek kişinin kontrolünde olmaz: <b>başlatan, onaylayan, uygulayan farklıdır.</b></p>
+<ul><li>Yazılım: geliştirici yazar → başka geliştirici gözden geçirir → DevOps canlıya alır. Geliştirici kendi kodunu doğrudan production'a çıkaramaz.</li><li>Satın alma: satın alma tedarikçi açar → bütçe yetkilisi onaylar → muhasebe öder. Aynı kişi sahte tedarikçi açıp ödeme onaylayamaz.</li><li>Faydası: iç tehdide karşı (tek kişi yetmez), "dört göz ilkesi" ile hatayı yakalar.</li><li>Küçük ekipte tam ayrım yoksa: <b>telafi edici kontrol</b> (işlem kaydı + dönemsel bağımsız denetim).</li></ul>
+</div>
+<div>
+<h3>Hesap yaşam döngüsü: Joiner, Mover, Leaver</h3>
+<p><b>Joiner (açma):</b></p>
+<ol class="steps"><li><b>Talep</b>İK veya birim yöneticisi</li><li><b>RBAC</b>Unvana göre rol paketi</li><li><b>Onay</b>Sistem sahibi</li><li><b>Hesap + MFA</b>Geçici parola, ilk girişte değişim</li><li><b>Kayıt</b>Denetim izi</li></ol>
+<div class="trap"><b>Tuzak:</b> "Ayşe Hanım'ın yetkilerinin aynısını ver" talebi <b>reddedilir</b>. Yetki kopyalama yasaktır, çünkü Ayşe Hanım'ın yıllar içinde biriktirdiği fazla yetkiler de geçer.</div>
+<p><b>Mover (birim değişikliği):</b> <b>privilege creep</b> (yetki birikmesi) riski. Doğrusu "yeni rol ekle" değil, <b>"eski rolü kaldır, yeni rolü ver"</b>. Ayrıca 6 ayda bir erişim gözden geçirmesi (access review).</p>
+<p><b>Leaver (ayrılma, mezuniyet):</b></p>
+<ul><li><b>T+0 (İK bildirimiyle eşzamanlı):</b> tüm oturumları ve tokenları sonlandır; AD/SSO hesabını <b>pasife al (silme değil)</b>; VPN, sertifika, MFA cihazları iptal.</li><li><b>İlk 24 saat:</b> API anahtarları iptal, servis hesaplarının sahibi değişir, bildiği ortak parolalar değişir.</li><li><b>Devir:</b> dosya, e-posta, sistem sahipliği yöneticiye; cihazlar teslim alınır.</li><li><b>Saklama sonu:</b> hesap silinir, loglar politika süresince korunur.</li></ul>
+</div>
+</div>
+<h3>Kötü örnek: ortak admin hesabı</h3>
+<p>6 yönetici aynı "admin" hesabını yıllardır değişmeyen parolayla kullanıyor; parola Excel'de ve WhatsApp'ta. Notlar silindiğinde logda sadece "admin" yazıyor.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>Anlamı</th></tr></thead><tbody>
+<tr><td>İzlenebilirlik kaybı</td><td>İşlemi kimin yaptığı kanıtlanamaz; <b>inkâr edememe (non-repudiation)</b> çöker</td></tr>
+<tr><td>Genişleyen saldırı yüzeyi</td><td>Parolayı bilen her kişi, cihaz ve mesaj bir sızıntı noktası; ortak hesaba kişisel MFA kurulamaz</td></tr>
+<tr><td>Zor offboarding</td><td>Biri ayrılınca parola her yerde değişmeli; ertelenir, eski çalışan erişimi korur</td></tr>
+<tr><td>Yanal hareket</td><td>Aynı hesap her yerde geçerli; saldırgan sunucudan sunucuya geçer</td></tr>
+</tbody></table></div>
+<p><b>Çözüm:</b> kişiye özel yönetici hesabı (<code>ahmet.adm</code>), merkezi loglama (SIEM), <b>PAM kasası</b> (parolayı kimse bilmez, her kullanımdan sonra döner), <b>JIT</b> (tam zamanında erişim: talep → onay → süreli oturum → kayıt → geri alma), her yöneticiye kendi FIDO2 anahtarı.</p>
+<h3>Okul parola standardı (BİDB-STD-009)</h3>
+<ul><li>Minimum uzunluk: <b>12 karakter öğrenci, 14 karakter akademik ve idari personel</b>, 64+ karaktere kadar izin; büyük harf veya sembol zorunluluğu yok.</li><li>Parola yöneticisi teşvik edilir; yapıştırma ve otomatik doldurma engellenmez.</li><li>Yasaklı: okul adı, kullanıcı adı, doğum tarihi, öğrenci no, <code>123456</code>, <code>qwerty</code>, sızıntı listesindekiler.</li><li>MFA zorunlu: öğrenci bilgi sistemi, kurumsal e-posta, VPN. <b>SMS sadece yedek</b>; yönetici hesaplarında FIDO2.</li><li>Zorunlu periyodik değişim yok. Sıfırlama sadece: ihlal şüphesi, sızıntı listesinde görülme, cihaz kaybı.</li><li><b>5 hatalı denemede 15 dakika kilit</b> (kaba kuvvet koruması).</li><li>Paylaşım yasak; bilgi işlem personeli de parola istemez; ortak hesap yok. Standart her yıl gözden geçirilir.</li></ul>
+</div></section>
+
+<!-- 4 TEMİZ MASA -->
+<section class="t band" id="fiziksel"><div class="wrap">
+<div class="meta">Politika ve yönetim · Sunum: Temiz masa, temiz ekran ve fiziksel güvenlik<label class="done-l"><input type="checkbox" data-done="fiziksel"> Bitirdim</label></div>
+<h2>Kilitle, kaldır, kontrol et: bilgi masada, ekranda ve binada da korunur</h2>
+<p class="core">Güvenlik sadece yazılım değildir. Masada açık belge herkesin bilgisidir, kilitsiz ekran şifresiz erişimdir, kontrolsüz giriş diğer önlemleri boşa çıkarır. Dayanak: ISO A.7.7 (temiz masa ve ekran), A.7.2 (fiziksel giriş), KVKK m.12.</p>
+<div class="cols">
+<div>
+<h3>Temiz masa</h3>
+<ul><li>Evrak kilitli çekmece veya dolaba.</li><li>USB ve telefon masada kalmaz.</li><li>Parola kâğıtta durmaz.</li><li>Beyaz tahta toplantı bitince tamamen silinir.</li></ul>
+<h3>Temiz ekran</h3>
+<ul><li><b>Elle kilit:</b> Win + L (Mac: Ctrl + Cmd + Q), her kalkışta.</li><li><b>Otomatik kilit:</b> 5–10 dakika hareketsizlikte.</li><li><b>Konum:</b> ekran geçiş yoluna dönük olmasın, gizlilik filtresi, kilit ekranında bildirim önizlemesi kapalı.</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Durum</th><th>Yapılacak</th></tr></thead><tbody>
+<tr><td>Kısa mola</td><td>Win + L</td></tr><tr><td>Toplantıya gidiş</td><td>Evrakı kapat, beyaz tahtayı sil</td></tr><tr><td>Öğle arası</td><td>Kilitle, evrakı çekmeceye kaldır</td></tr><tr><td>Mesai bitişi</td><td>Bilgisayarı kapat, dolabı kilitle</td></tr><tr><td>Uzaktan çalışma</td><td>Aynı kurallar evde de geçerli</td></tr>
+</tbody></table></div>
+<h3>Ekran kilidinde sık hatalar</h3>
+<ul><li>Ekran koruyucu var, parola yok: fareyi oynatan girer.</li><li>Kilit süresi 30 dakika ve üstü.</li><li>Kolay PIN (1234).</li><li>Ortak hesap: işlemi kimin yaptığı belli olmaz.</li></ul>
+</div>
+<div>
+<h3>Katmanlı koruma</h3>
+<ol class="steps"><li><b>Bina çevresi</b>Çit, kapı, görevli</li><li><b>Giriş kapısı</b>Kart, kayıt, kimlik</li><li><b>Oda / alan</b>Kilit, yetkili erişim</li><li><b>Cihaz</b>Ekran kilidi, kablo kilidi</li></ol>
+<p>Bir katman aşılırsa sıradaki devreye girer.</p>
+<h3>Yazıcı</h3>
+<p>Çıktı sahibini beklemez; ilk gören okur ve kimin aldığı kaydedilmez. Tek unutulan sayfa bile ihlal olabilir.</p>
+<ol class="steps"><li><b>Yazdır</b>Secure Print, PIN belirle</li><li><b>Al</b>Kart okut, hemen al</li><li><b>Kullan</b>Masada bırakma, dolaba kaldır</li><li><b>İmha</b>Çöpe değil parçalayıcıya</li></ol>
+<p>Sahibi belli olmayan gizli çıktı: <b>parçalayıcı</b>. En etkili teknik önlem: <b>güvenli yazdırma (PIN veya kart)</b>.</p>
+</div>
+</div>
+<div class="cols">
+<div>
+<h3>Ziyaretçi süreci</h3>
+<ol class="steps"><li><b>Kayıt</b>Kimlik ve ziyaret nedeni</li><li><b>Kart</b>Görünür ziyaretçi kartı</li><li><b>Refakat</b>Yalnız kalmaz</li><li><b>Çıkış</b>Kart iade, kayıt kapanır</li></ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Ziyaretçi</th><th>Kural</th></tr></thead><tbody>
+<tr><td>Misafir</td><td>Kayıt, görünür kart, refakat</td></tr>
+<tr><td>Bakım / teknik servis</td><td>Önceden onay, iş emri, refakat</td></tr>
+<tr><td>Kurye / teslimat</td><td>Giriş alanında teslim, içeri alınmaz</td></tr>
+<tr><td>Müşteri / denetçi</td><td>Randevu, sınırlı alan, imzalı kayıt</td></tr>
+</tbody></table></div>
+<h3>Tailgating</h3>
+<p>Yetkili birinin arkasından <b>kart okutmadan kapıdan geçmek</b>. Yapılacak: kibarca sor ("Yardımcı olabilir miyim?"), herkes kendi kartını okutsun, şüpheliyi güvenlik veya BT birimine bildir.</p>
+<div class="mem">Kapıyı tutmak nezaket değil, güvenlik açığıdır.</div>
+</div>
+<div>
+<h3>Sunucu odası</h3>
+<p>Fiziksel erişim <b>en yüksek yetki</b> demektir ve CIA'nın üçünü birden tehdit eder: disk alınabilir (gizlilik), kablo/ayar değişebilir (bütünlük), sistem durdurulabilir (erişilebilirlik).</p>
+<ul><li>Yetkili listesi (en az yetki, düzenli gözden geçirme)</li><li>Kartlı veya biyometrik kapı</li><li>Giriş kaydı: kim, ne zaman, neden?</li><li>Kamera (giriş ve raf önü), refakat</li><li>Ortam: yangın, klima, sıcaklık</li></ul>
+<ol class="steps"><li><b>Talep</b>Neden ve süre yazılır</li><li><b>Onay</b>Sorumlu kişi</li><li><b>Giriş</b>Kayıt ve refakat</li><li><b>Çıkış</b>Oda ve raflar kontrol</li></ol>
+<h3>Lab gözlemi ve risk önceliği</h3>
+<p>10 dakika, isim ve fotoğraf yok; sadece davranış ve sayı not edildi (kişiyi değil süreci değerlendirmek için). Sınırları: kısa süre, dar alan, gözlemci etkisi. Öncelik: <b>Risk = olasılık × etki</b>.</p>
+<div class="mem">En iyi önlem, kişiye bırakılmayan önlemdir (otomatik kilit, güvenli yazdırma). İhlallerin çoğu kötü niyetten değil unutkanlıktan olur.</div>
+</div>
+</div>
+</div></section>
+
+<!-- 5 VPN BYOD -->
+<section class="t band" id="byod"><div class="wrap">
+<div class="meta">Politika ve yönetim · Sunum: Evden çalışırken veri kimin elinde? (VPN, uzaktan çalışma, BYOD)<label class="done-l"><input type="checkbox" data-done="byod"> Bitirdim</label></div>
+<h2>BYOD'da sorun maliyet değil kontrol: kural, onaylı VPN ve hızlı bildirim olmadan tek kayıp telefon krize döner</h2>
+<p class="core">POED (BYOD, Kendi Cihazını Getir) çalışanın kişisel cihazını iş için de kullanmasıdır. Ucuz ve esnektir ama şirket cihazı denetleyemez, kişisel ve kurumsal veri iç içe geçer.</p>
+<div class="cols">
+<div>
+<h3>Dörtgen Dijital vakası (kurgu)</h3>
+<p>4 kişilik ekip evden çalışıyor; diş kliniği hasta listesi, müşteri reklam şifreleri ellerinde. Roze telefonunu cuma akşamı kafede unutuyor, <b>yaklaşık 4 gün sonra</b> (salı) bildiriyor. Hasta listesi kötüye kullanılıyor, reklam hesabında yetkisiz hareket.</p>
+<div class="trap"><b>Tuzak:</b> Telefonda <b>ekran kilidi vardı</b>. Krizi yaratan üçlü: <b>açık oturumlar</b>, <b>"cihazımı bul" ve uzaktan silmenin olmaması</b> ve <b>~4 günlük bildirim gecikmesi</b>.</div>
+<h3>Beş hata</h3>
+<ol><li>Kuralsız POED: güvenlik standardı yok.</li><li>Güvensiz VPN: Sena ücretsiz VPN kullanıyor, Asmin dışında kimsede VPN yok.</li><li>Kontrolsüz veri: WhatsApp, ortak not, kişisel cihazlar, kardeşle paylaşılan bilgisayar.</li><li>Kayba hazırlıksızlık: açık oturum, bul/sil kapalı.</li><li>Geç bildirim: utanç ve suçlanma korkusu.</li></ol>
+<h3>VPN</h3>
+<p>Evden şirket sistemine giden bağlantıyı <b>şifreleyen güvenli tünel</b>; açık Wi-Fi'de bile veriyi korur. Ücretsiz VPN sorunu: trafiğin kimin üzerinden geçtiği ve nasıl işlendiği belirsiz. VPN şifre saklamaz, o iş şifre yöneticisinindir.</p>
+<p><b>Tehdit haritası:</b> kayıp/çalınma, açık Wi-Fi'de dinleme, zararlı uygulama, oltalama (kişisel ve iş e-postası aynı telefonda), ortak kullanım, güncellenmemiş yazılım.</p>
+</div>
+<div>
+<h3>KVKK boyutu</h3>
+<p>Hasta bilgisi <b>sağlık verisi = özel nitelikli kişisel veri</b>. Veri sorumlusu ihlali en kısa sürede ve <b>en geç 72 saatte</b> Kurul'a bildirir.</p>
+<h3>Suçlayan ve suçsuz kültür</h3>
+<p>Suçlayan kültür ("Nasıl unutursun?") hatayı gizletir, bildirim gecikir. Suçsuz bildirim kültürü ("Hemen haber ver, birlikte çözeriz") müdahaleyi dakikalara indirir.</p>
+<h3>Kayıp cihaz müdahale planı</h3>
+<ol class="steps"><li><b>İlk 15 dk: Bildir</b>Ortak kanala yaz, suçlama yok</li><li><b>30 dk: Kilitle</b>"Cihazımı bul" ile kayıp modu</li><li><b>1 saat: Oturumları kapat</b>E-posta, bulut, mesajlaşma; şifreleri değiştir</li><li><b>2 saat: Gerekirse sil</b>İş profilindeyse sadece iş verisi</li><li><b>Aynı gün: Kayıt ve bildirim</b>Müşteri ve gerekirse KVKK</li></ol>
+<div class="tip"><b>Tüyo:</b> Sıra <b>bildir → kilitle → oturum kapat ve şifre değiştir → gerekirse sil → kaydet</b>. "Önce kendin ara, bulamazsan bildir" yanlış cevaptır. Kural: kayıp en geç <b>2 saat</b> içinde bildirilir.</div>
+</div>
+</div>
+<h3>Bir sayfalık evden çalışma kuralları ve kapattıkları hata</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Kural</th><th>İçerik</th><th>Kapattığı hata</th></tr></thead><tbody>
+<tr><td>Cihaz güvenliği</td><td>Ekran kilidi, disk şifreleme, güncel işletim sistemi</td><td>Kuralsız cihaz</td></tr>
+<tr><td>Onaylı VPN</td><td>Ekibin seçtiği güvenilir VPN; ücretsiz VPN yasak</td><td>Ücretsiz VPN</td></tr>
+<tr><td>Hesap koruması</td><td>İki adımlı doğrulama, şifre yöneticisi</td><td>Şifreler ortak notta</td></tr>
+<tr><td>Veri nerede durur</td><td>Sadece şirket bulutu; WhatsApp'a dosya yok</td><td>Dosyalar WhatsApp'ta</td></tr>
+<tr><td>Ortak cihaz</td><td>Aileyle paylaşılan cihazda şirket verisi yok, ayrı profil</td><td>Faturalar ortak bilgisayarda</td></tr>
+<tr><td>Kayıp ve çalıntı</td><td>Bul ve uzaktan sil açık, en geç 2 saatte bildirim, suçlama yok</td><td>4 gün gecikme, açık oturum</td></tr>
+<tr><td>Dışarıda çalışma</td><td>Cihaz hep başında, ekran kilitli, açık Wi-Fi'de VPN</td><td>Kafede açık Wi-Fi</td></tr>
+<tr><td>Cihaz değişimi</td><td>Satarken şirket verisi silinir, oturumlar kapanır</td><td>–</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>Sınır nerede? Dört seçenekli ölçek</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Seçenek</th><th>Ne demek</th></tr></thead><tbody>
+<tr><td>A. Kural yok</td><td>Eski hâl; en az güvenlik</td></tr>
+<tr><td>B. Uygulama + yazılı kural</td><td>Kilit, güncelleme, uzaktan silme onayı</td></tr>
+<tr><td>C. İş profili / ayrı alan</td><td>Şirket sadece iş alanını yönetir ve siler</td></tr>
+<tr><td>D. Şirket cihazı</td><td>En güvenli, en pahalı</td></tr>
+</tbody></table></div>
+<p>Küçük ekip için dengeli seçenek: <b>C</b>; olmuyorsa <b>B</b>, ama yazılı onayla.</p>
+</div>
+<div>
+<h3>Sınırın 5 ilkesi ve hukuk</h3>
+<ul><li>Şirketin hakkı sadece iş verisinde; kişisel fotoğraf, mesaj, konum, tarama geçmişine dokunulmaz.</li><li>Her şey yazılı: ne kurulur, ne izlenir, ne silinir.</li><li>Çalışan onay verir; istemeyene şirket cihazı.</li><li>Mesai dışı bildirim ve maliyet için makul sınır.</li></ul>
+<p>Hukuk: <span class="law">KVKK m.10</span> aydınlatma (çalışan neyin görüldüğünü bilmeli), <span class="law">m.4</span> ölçülülük, <span class="law">m.12</span> güvenlik (kişisel cihaza izin vermek yükümlülüğü kaldırmaz).</p>
+<p>Mini durumlar: telefon satılıyor → iş profili/uygulama içi silme, cihaz sıfırlanmaz. İşten ayrılma → iş hesabı ve alanı kapanır, kişisele dokunulmaz. "Telefonunda neler var?" → <b>Hayır</b>, şirket sadece iş uygulamasının güvenlik durumunu görür.</p>
+<p>Kaynaklar: NIST SP 800-46 (uzaktan çalışma, BYOD), NIST SP 800-124 (mobil cihaz). Takvim: ilk gün ücretsiz adımlar, ilk hafta VPN ve bulut, ilk ay yazılı kural ve eğitim; 3 ayda bir tatbikat.</p>
+</div>
+</div>
+</div></section>
+
+<!-- 6 AĞ İÇİ SIZMA -->
+<section class="t band" id="ag"><div class="wrap">
+<div class="meta">Saldırı ve olay · Sunum: Ağ içi sızma, cihaz tespiti ve saldırı senaryoları<label class="done-l"><input type="checkbox" data-done="ag"> Bitirdim</label></div>
+<h2>ARP kimlik doğrulamaz: ağa giren saldırgan ortadaki adam olup şifresiz trafiği okur</h2>
+<p class="core">Sızma testi beş aşamalıdır: ağa erişim, cihaz tespiti, ağ içi saldırı, veri toplama, savunma. Sınavda en çok <b>araç–görev eşleştirmesi</b> ve <b>saldırı–savunma eşleştirmesi</b> sorulur.</p>
+<ol class="steps"><li><b>Ağa erişim</b>Wi-Fi parolasını kırma</li><li><b>Cihaz tespiti</b>IP ve port haritası</li><li><b>Ağ içi saldırı</b>ARP zehirleme</li><li><b>Veri toplama</b>Parola ve oturum</li><li><b>Savunma</b>Açıkları kapatma</li></ol>
+<div class="scroll"><table class="stack"><thead><tr><th>Araç</th><th>Ne işe yarar?</th></tr></thead><tbody>
+<tr><td>macchanger</td><td>MAC adresini değiştirip iz gizleme</td></tr>
+<tr><td>airmon-ng</td><td>Kablosuz kartı <b>monitor (izleme) moduna</b> alma</td></tr>
+<tr><td>airodump-ng</td><td>Çevredeki kablosuz paketleri dinleme</td></tr>
+<tr><td>Deauth saldırısı</td><td>İstemciyi düşürüp yeniden bağlanırken <b>WPA2 el sıkışmasını</b> yakalama</td></tr>
+<tr><td>aircrack-ng</td><td>Yakalanan el sıkışmadan Wi-Fi parolasını kırma</td></tr>
+<tr><td>netdiscover</td><td>ARP ile aktif cihazların <b>IP, MAC ve üreticisini</b> bulma</td></tr>
+<tr><td>Nmap</td><td><b>Açık port</b>, servis, sürüm ve işletim sistemi taraması</td></tr>
+<tr><td>arpspoof</td><td>ARP zehirleme (kurbana modem, modeme kurban gibi görünme)</td></tr>
+<tr><td>SSLStrip</td><td>HTTPS'i şifresiz HTTP'ye düşürme</td></tr>
+<tr><td>BeEF (+ MITMf)</td><td>JavaScript kanca (hook) ile tarayıcıyı kontrol</td></tr>
+<tr><td>msfvenom / Metasploit</td><td>Zararlı üretip Reverse TCP ile <b>Meterpreter</b> kabuğu açma</td></tr>
+<tr><td>Meterpreter</td><td>Tuş kaydı, ekran görüntüsü, dosya indirme</td></tr>
+<tr><td>Wireshark</td><td>Paketleri yakalayıp düz metin parolaları okuma</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>MITM mekanizması</h3>
+<p>ARP protokolü <b>kimlik doğrulama yapmaz</b>. <code>arpspoof</code> ile çift yönlü kandırma yapılır. Kurbanın interneti kesilip fark etmemesi için Linux'ta <b><code>ip_forward</code> açılır</b>; paketler gerçek hedefe iletilir, trafik görünmez biçimde saldırgandan geçer.</p>
+<h3>Dört senaryo</h3>
+<ul><li><b>SSLStrip:</b> HTTPS → HTTP indirgeme</li><li><b>DNS zehirleme:</b> alan adını sahte giriş sayfasına yönlendirme</li><li><b>BeEF ve JS enjeksiyonu:</b> tarayıcı oturumunu kancalama</li><li><b>Metasploit ve truva atı:</b> Reverse TCP ile tam erişim</li></ul>
+<p><b>Elde edilen:</b> düz metin kullanıcı adı/parola, <b>oturum çerezleri</b> (parola girmeden hesaba erişim), tuş kayıtları, ekran görüntüleri, sistem dosyaları.</p>
+</div>
+<div>
+<h3>Kritik portlar</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Port</th><th>Servis</th><th>Risk</th></tr></thead><tbody>
+<tr><td>21 / 22 / 23</td><td>FTP, SSH, Telnet</td><td>FTP ve Telnet şifresiz, doğrudan dinlenir</td></tr>
+<tr><td>53</td><td>DNS</td><td>Sahte siteye yönlendirme (DNS spoofing)</td></tr>
+<tr><td>80 / 443</td><td>HTTP / HTTPS</td><td>Trafik izleme, kod enjeksiyonu</td></tr>
+<tr><td>137 / 138 / 139</td><td>NetBIOS / SMB</td><td>Dosya paylaşımı zafiyetleri</td></tr>
+<tr><td>389 / 636</td><td>LDAP / LDAPS</td><td>Kurumsal dizin ve kimlik bilgisi</td></tr>
+</tbody></table></div>
+<h3>Saldırı → savunma</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Zafiyet</th><th>Savunma</th></tr></thead><tbody>
+<tr><td>ARP güvensizliği (MITM)</td><td>Switch'te <b>Dinamik ARP Denetimi (DAI)</b>, kritik sunucuda <b>statik ARP</b></td></tr>
+<tr><td>SSLStrip</td><td>Web sunucusunda <b>HSTS</b> zorunlu</td></tr>
+<tr><td>Şifresiz trafik, ortak ağ</td><td><b>VPN</b> ve <b>WPA3</b></td></tr>
+<tr><td>Zayıf Wi-Fi parolası</td><td>Uzun, sözlükte olmayan parola</td></tr>
+</tbody></table></div>
+<div class="mem">ARP zehirleme + SSLStrip'e karşı en etkili ikili: <b>DAI (statik ARP) + HSTS</b>.</div>
+</div>
+</div>
+<div class="tip"><b>Tüyo (hukuk bağlantısı):</b> Bunlar izole lab'da yapıldı. İzinsiz yapılırsa: ağa girmek <b>TCK 243/1</b>, girmeden ağdaki veri trafiğini dinlemek <b>TCK 243/4 (1–3 yıl)</b>, veriye müdahale <b>TCK 244</b>. Ağ güvenliği tek seferlik kurulum değil, düzenli tarama ve trafik analiziyle sürekli izlemedir.</div>
+</div></section>
+
+<!-- 7 OLAY MÜDAHALE -->
+<section class="t band" id="olay"><div class="wrap">
+<div class="meta">Saldırı ve olay · Sunum: Oltalama gelince: ilk 5 dakika, SOME, USOM ve test (olay müdahale ve farkındalık eğitimi)<label class="done-l"><input type="checkbox" data-done="olay"> Bitirdim</label></div>
+<h2>Oltalamada kullanıcının görevi ilk halkayı tamamlamak: kes, kapatma, temiz cihazdan değiştir, silmeden bildir</h2>
+<p class="core">Oltalama yazılım açığı değil, şifreyi kullanıcının kendisinden almaktır: <b>taklit</b> (güvenilen kimlik), <b>baskı</b> (aciliyet, korku, ödül), <b>eylem</b> (tıkla, yaz, gönder). Kurumda bildirim SOME'ye, zararlı link USOM'a, kişisel veri ihlali 72 saatte KVK Kurulu'na gider.</p>
+<div class="cols">
+<div>
+<h3>Türler</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tür</th><th>Kanal / hedef</th></tr></thead><tbody>
+<tr><td>Phishing</td><td>Toplu e-posta, binlerce kişiye aynı mesaj</td></tr>
+<tr><td>Spear phishing</td><td>Hedefi araştırıp kişiye özel mesaj</td></tr>
+<tr><td>Whaling</td><td>Rektör, dekan, genel müdür gibi yetkililer</td></tr>
+<tr><td>CEO dolandırıcılığı / BEC</td><td>Yönetici taklidiyle acil ödeme, hediye kartı; çoğu zaman link bile yok</td></tr>
+<tr><td>Smishing</td><td>SMS ("kargonuz bekliyor, 18,90 TL")</td></tr>
+<tr><td>Vishing</td><td>Telefon ("size gelen kodu okuyun")</td></tr>
+<tr><td>Quishing</td><td>QR kod</td></tr>
+<tr><td>Ses / görüntü taklidi</td><td>Yapay zekâyla tanıdık ses ("müdür arıyor")</td></tr>
+</tbody></table></div>
+<div class="mem">Doğrulama kuralı: mesaj hangi kanaldan gelirse gelsin, <b>başka bir kanaldan doğrula</b>. Gerçek kurumlar telefonda şifre veya SMS kodu istemez.</div>
+<h3>Kırmızı bayraklar</h3>
+<ul><li>Görünen ad ("Bilgi İşlem") herkes yazabilir; gerçek adrese bak.</li><li>Benzer alan adları: <code>e-devIet.com</code> (büyük I), <code>rnicrosoft.com</code> (r+n).</li><li><b>Alan adı sağdan okunur:</b> <code>universite.edu.tr.giris-dogrula.ru</code> adresinin sahibi <b>giris-dogrula.ru</b>'dur.</li><li>Linkin üstüne gel (telefonda basılı tut); düğme yazısı ile adres farklıysa dur.</li><li>Aciliyet ("[ACİL] 24 saat"), genel hitap ("Sayın kullanıcı").</li></ul>
+<p><b>Tıklamadıysan:</b> dur (tıklama, cevaplama, iletme) → doğrula (bildiğin kanaldan) → bildir ("Oltalama bildir" düğmesi), <b>maili silme</b>.</p>
+</div>
+<div>
+<h3>Tıkladıysan: ilk 5 dakika</h3>
+<ol class="steps">
+<li><b>1. Bağlantıyı kes</b>Wi-Fi, kablo, uçak modu. Gücü kesme</li>
+<li><b>2. Bilgisayarı kapatma</b>RAM'deki uçucu veri silinir</li>
+<li><b>3. Temiz cihazdan şifre değiştir</b>Tüm oturumlardan çık, 2FA aç</li>
+<li><b>4. Bildir, maili silme</b>.eml ek olarak ilet; kart verdiysen bankayı ara</li>
+<li><b>5. Not al</b>Saat saat ne oldu</li>
+</ol>
+<div class="trap"><b>Tuzak:</b> İlk refleks bilgisayarı kapatmaktır ama <b>yanlıştır</b>. RAM'de açık oturumlar, süreçler, ağ bağlantıları, şifresi çözülmüş veriler durur (uçucu veri). <b>RFC 3227</b>: en uçucudan en kalıcıya topla (önce bellek ve ağ, sonra disk). Bağlantıyı kes ama gücü kesme.</div>
+<p>Normal "ilet" başlık bilgisini (hangi sunucudan geldiği) kaybettirebilir; <b>ek olarak (.eml) iletmek</b> korur. Şifreyi tıklanan cihazdan değiştirme, orada zararlı varsa yenisi de çalınır.</p>
+<h3>Kurum içi bildirim zinciri</h3>
+<ol class="steps"><li><b>Kullanıcı</b>Fark eder, bildirir</li><li><b>Yardım masası</b>Kayıt açar</li><li><b>SOME</b>Doğrular, müdahale eder</li><li><b>BG yöneticisi</b>Etki, yasal bildirim kararı</li><li><b>Üst yönetim</b>Ciddi olayda onay</li></ol>
+<p><b>SOME</b> (Siber Olaylara Müdahale Ekibi): doğrular ve önceliklendirir, maili tüm kutulardan silip alan adını engeller, etkilenen hesabı kilitler, delili korur, USOM'a bildirir, raporlar. Kurumsal SOME (kurumun kendi) ve sektörel SOME (bankacılık, enerji). 2012 Bakanlar Kurulu Kararı ile kuruldu.</p>
+</div>
+</div>
+<h3>Kime bildirilir? (en çok karıştırılan yer)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Durum</th><th>Kime</th><th>Süre / dayanak</th></tr></thead><tbody>
+<tr><td>Zararlı link, oltalama sitesi</td><td><b>USOM</b> (usom.gov.tr → İhbar Bildir, ihbar@usom.gov.tr)</td><td>BTK bünyesinde, 2012 BKK</td></tr>
+<tr><td>5651 m.8 katalog suçları (müstehcenlik, kumar, uyuşturucu, intihara yönlendirme, çocuk istismarı, Atatürk aleyhine suçlar, yasa dışı bahis)</td><td><b>İhbar Web</b> (ihbarweb.org.tr), BTK'ya bağlı</td><td>5651 m.8</td></tr>
+<tr><td>Kişisel veri ihlali</td><td><b>KVK Kurulu</b> (veri sorumlusu bildirir) + etkilenen kişiler</td><td>En geç <b>72 saat</b> (m.12/5, karar 2019/10)</td></tr>
+<tr><td>7545 kapsamındaki siber olay ve zafiyet</td><td><b>Siber Güvenlik Başkanlığı</b></td><td><b>Gecikmeksizin</b> (m.7), sabit saat yok</td></tr>
+<tr><td>Suç (izinsiz giriş, para, kart)</td><td>Cumhuriyet Başsavcılığı / emniyet siber</td><td>Şikâyet</td></tr>
+<tr><td>Kart veya hesap bilgisi verildi</td><td>Bankanın 7/24 hattı</td><td>Hemen</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Tuzak:</b> Oltalama sitesi İhbar Web'in değil <b>USOM'un</b> konusudur. 24/72 saat süreleri AB'nin <b>NIS2</b> direktifine aittir; 7545 sabit saat koymaz. Başkanlığa bildirim KVKK'daki 72 saatlik bildirimin <b>yerine geçmez</b>, ikisi ayrı yapılır. Hangi dış bildirimin yapılacağına kullanıcı değil kurum karar verir.</div>
+<div class="cols">
+<div>
+<h3>Olay müdahale döngüsü (NIST SP 800-61 Rev.2)</h3>
+<ol class="steps"><li><b>Hazırlık</b>Roller, iletişim, eğitim, bildir düğmesi</li><li><b>Tespit ve analiz</b>Kaç kişi, kim tıkladı, önem</li><li><b>Sınırlama, temizleme, kurtarma</b>Mail sil, domain engelle, hesap kilitle</li><li><b>Olay sonrası</b>Dersler, politika güncelle</li></ol>
+<p>ISO/IEC 27035 aynı süreci <b>5 aşamada</b> anlatır. NIST Rev.3 (2024) süreci CSF 2.0 ile uyumlu hâle getirdi.</p>
+<h3>Önem seviyeleri (örnek)</h3>
+<ul><li><b>Düşük:</b> mail geldi, kimse tıklamadı.</li><li><b>Orta:</b> birkaç kişi tıkladı, bilgi girmedi.</li><li><b>Yüksek:</b> şifre girildi veya zararlı ek açıldı.</li><li><b>Kritik:</b> çok hesap ele geçti veya kişisel veri sızdı (72 saat bildirimi devreye girer).</li></ul>
+<p>Örnek: 300 kişiye gitti, 4 tıkladı, 1 şifre girdi → <b>Yüksek</b>; o hesaptan öğrenci verisine erişildiyse → <b>Kritik</b>.</p>
+</div>
+<div>
+<h3>Politikalarda ne yazar?</h3>
+<p><b>Olay müdahale politikası:</b> §1 amaç-kapsam, §2 tanımlar ve önem seviyeleri, §3 roller, §4 bildirim, §5 müdahale ve delil, §6 dış bildirim, §7 gözden geçirme (her ciddi olaydan sonra, en az yılda bir). Örnek madde: bildiren personel <b>disiplin işlemine konu edilmez</b>.</p>
+<p><b>Farkındalık eğitimi politikası (ISO A.6.3):</b> tüm çalışan, akademisyen, stajyer, yüklenici; işe başlarken ve en az yılda bir; role göre (muhasebeye BEC, yöneticiye whaling); habersiz tatbikat; tek tıkla bildirim; <b>suçlamayan kültür</b>; kayıt ve yıllık güncelleme.</p>
+<p><b>Tatbikat:</b> duyur (politikada, tarih söylenmez) → senaryo → gönder (gerçek şifre toplanmaz) → ölç → öğret (isimsiz rapor). Amaç kişiyi değil kurumu ölçmek.</p>
+<p><b>Başarı ölçütleri:</b> tıklama oranı ↓ (sıfırlanmaz), bildirme oranı ↑, bildirme süresi ↓. Verizon 2024: kullanıcıların %20'den fazlası bildirdi, tıklayanların %11'i sonra bildirdi.</p>
+</div>
+</div>
+<h3>Mevzuat ve standart künyesi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Düzenleme</th><th>Ne getirir?</th></tr></thead><tbody>
+<tr><td>KVKK m.12/5 + Kurul kararı 2019/10 (24.01.2019)</td><td>"En kısa süre" = öğrenmeden itibaren gecikmeksizin, en geç 72 saat; gecikirse gerekçe; kişilere makul en kısa sürede; "Kişisel Veri İhlali Bildirim Formu"</td></tr>
+<tr><td>7545 Siber Güvenlik Kanunu</td><td>Kabul 12.03.2025, RG 19.03.2025 sayı 32846. Siber Güvenlik Başkanlığı; m.7 bildirim; m.5 SOME'leri Başkanlık kurar ve denetler</td></tr>
+<tr><td>2019/12 Cumhurbaşkanlığı Genelgesi</td><td>RG 06.07.2019 sayı 30823; Bilgi ve İletişim Güvenliği Rehberi zorunlu; devlet üniversiteleri dahil; olay yönetimi ve farkındalık eğitimi zorunlu</td></tr>
+<tr><td>ISO 27001:2022 Ek A</td><td>5.24–5.28 olay yönetimi, 6.3 farkındalık, 6.8 olay raporlama</td></tr>
+<tr><td>TCK</td><td>243/1 çalınan şifreyle girme, 244 şifre değiştirme/silme, 245 kart, <b>245/A</b> oltalama kiti gibi yasak araç, <b>158/1-f</b> bilişim yoluyla nitelikli dolandırıcılık</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- 8 KVKK -->
+<section class="t band" id="kvkk"><div class="wrap">
+<div class="meta">Hukuk ve mevzuat · Sunum: KVKK, kişisel verilerimizi koruyoruz<label class="done-l"><input type="checkbox" data-done="kvkk"> Bitirdim</label></div>
+<h2>6698 sayılı KVKK: "Bu bilgi kimin?" sorusunu cevaplayan her bilgi kişisel veridir</h2>
+<p class="core">KVKK (6698, 2016'da yürürlüğe girdi) kişisel veri işleyen herkesin uyacağı kuralları koyar. Amaç: kişilerin temel hak ve özgürlüklerini, özellikle <b>özel hayatın gizliliğini</b> korumak. Uygulamayı <b>Kişisel Verileri Koruma Kurumu</b> denetler.</p>
+<div class="cols">
+<div>
+<h3>Kişisel veri türleri</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Tür</th><th>Örnek</th></tr></thead><tbody>
+<tr><td>Doğrudan belirleyen</td><td>Ad-soyad, TC kimlik no, yüz fotoğrafı, ses kaydı</td></tr>
+<tr><td>Dolaylı belirleyen</td><td>Telefon, e-posta, öğrenci no, <b>IP adresi</b>, araç plakası</td></tr>
+<tr><td>Özel nitelikli</td><td>Sağlık, din, etnik köken, biyometrik; daha sıkı korunur</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Tuzak:</b> Öğrenci numarası, e-posta, plaka özel nitelikli <b>değildir</b>. Özel nitelikli şıkkı arıyorsan sağlık, din, etnik köken veya biyometriğe bak. Kanun numaralarını karıştırma: <b>6698 KVKK, 5651 internet, 5237 TCK, 7545 siber güvenlik.</b></div>
+<h3>WhatsApp'ta sınıf listesi</h3>
+<p>Listeyi gruba atmak <b>veri işleme ve aktarma</b> sayılır. Riskler: kontrolsüz iletilir, ekran görüntüsüyle kalıcı olur, numaralar spam ve dolandırıcılığa gider, <b>gruptan çıkılsa bile dosya başkalarının cihazında kalır</b>.</p>
+<p><b>Risk seviyesi:</b> yüksek (TCKN, telefon, adres, sağlık, foto/video, şifre), orta (öğrenci no, not, devamsızlık, doğum tarihi, sıralama), düşük (sadece ad ve şube, baş harfli liste).</p>
+<p><b>Güvenli paylaşım:</b> az bilgi paylaş, bilgilendir ve izin al, resmî kanalı (e-Okul) kullan, işi bitince sil.</p>
+</div>
+<div>
+<h3>7 temel ilke</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>İlke</th><th>Kısaca</th><th>Okul örneği</th></tr></thead><tbody>
+<tr><td>Hukuka uygunluk (ve dürüstlük)</td><td>Kanun, açık rıza veya meşru gerekçe</td><td>Öğretmenin öğrencinin sosyal medyasını habersiz kaydetmesi aykırı</td></tr>
+<tr><td>Amaçla bağlılık</td><td>Belirtilen amaç dışında kullanılmaz</td><td>Acil durum için alınan veli numarası dershane reklamına verilmez</td></tr>
+<tr><td>Ölçülülük</td><td>Sadece gereken kadar veri</td><td>Kulüp formunda aile geliri sormak aykırı</td></tr>
+<tr><td>Doğruluk ve güncellik</td><td>Kayıt doğru ve güncel</td><td>Değişen veli numarası güncellenmezse acilde ulaşılamaz</td></tr>
+<tr><td>Saklama süresi</td><td>Gereken süre kadar, sonra sil/yok et/anonimleştir</td><td>Yarışma fotoğrafları süre bitince imha</td></tr>
+<tr><td>Güvenlik (m.12)</td><td>Teknik ve idari tedbir</td><td>Not çizelgesi kilitli dolapta, bilgisayar şifreli</td></tr>
+<tr><td>Şeffaflık / aydınlatma (m.10)</td><td>Kişi kim, neden, nasıl bilmeli</td><td>Kayıtta aydınlatma metni, "kamera ile izleme" levhası</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Tüyo:</b> İlk 5 ilke <b>m.4</b>'teki temel ilkelerdir; güvenlik (<b>m.12</b>) ve şeffaflık/aydınlatma (<b>m.10</b>) onları tamamlayan yükümlülüklerdir. Soru kökündeki <b>anahtar kelimeyi</b> yakala: "reklam için verildi" → amaçla bağlılık, "gelir sordu" → ölçülülük, "güncellenmedi" → doğruluk ve güncellik, "süresiz saklandı" → saklama süresi.</div>
+<p><b>Kişinin hakları:</b> verisi hakkında bilgi isteme, yanlışsa düzeltme, uygun durumda silme talebi.</p>
+</div>
+</div>
+</div></section>
+
+<!-- 9 AYDINLATMA -->
+<section class="t band" id="aydinlatma"><div class="wrap">
+<div class="meta">Hukuk ve mevzuat · Sunum: Mobil uygulamalarda gizlilik: aydınlatma, açık rıza ve VERBİS (Trendyol örneği)<label class="done-l"><input type="checkbox" data-done="aydinlatma"> Bitirdim</label></div>
+<h2>Aydınlatma bilgi vermek, açık rıza izin almak, VERBİS sicile beyan etmektir; üçü birbirinin yerine geçmez</h2>
+<p class="core">Aydınlatma her veri işlemede yapılır. Açık rıza sadece hukuki dayanak olarak gerektiğinde alınır. VERBİS'e kayıtlı olmak hukuka uygunluğun kanıtı değildir.</p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Aydınlatma yükümlülüğü</th><th>Açık rıza</th><th>VERBİS</th></tr></thead><tbody>
+<tr><td>Madde</td><td>KVKK <b>m.10</b></td><td>KVKK <b>m.3</b> (tanım)</td><td>Veri Sorumluları Sicili</td></tr>
+<tr><td>Nedir</td><td>Bilgi verme yükümlülüğü</td><td>Belirli bir işleme için izin</td><td>Veri Sorumluları Sicil Bilgi Sistemi</td></tr>
+<tr><td>Ne zaman</td><td>Veri işlendiğinde, hukuki dayanak ne olursa olsun</td><td>Sadece açık rızanın dayanak olarak gerektiği durumda</td><td>Kayıt yükümlülüğü olan veri sorumluları için</td></tr>
+<tr><td>Sağladığı</td><td>Kullanıcı bilgilenir</td><td>Kullanıcı özgürce karar verir</td><td>Beyan edilen faaliyetler incelenebilir</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>Aydınlatma metninin 5 unsuru (m.10)</h3>
+<ol><li>Veri sorumlusunun kimliği (tam ticari unvan)</li><li>İşleme amaçları (sipariş, teslimat, destek)</li><li>Kimlere, hangi amaçla aktarılabileceği (kargo, lojistik)</li><li>Toplama yöntemi ve hukuki sebep (ör. sözleşmenin kurulması veya ifası)</li><li>İlgili kişinin hakları (bilgi, düzeltme, silme)</li></ol>
+<p>Metnin <b>var olması yetmez</b>: açık, anlaşılır, faaliyete uygun olmalı. Aydınlatma yapmak için açık rıza almak gerekmez.</p>
+<p><b>Ceza (5651 sunumundaki 2026 rakamı):</b> aydınlatma yükümlülüğüne aykırılık için KVKK m.18 uyarınca <b>85.000 TL – 1.700.000 TL</b> idari para cezası.</p>
+</div>
+<div>
+<h3>Açık rızanın 3 unsuru</h3>
+<ul><li><b>Belirli bir konuya ilişkin:</b> "Tüm verilerimin her amaçla kullanılmasını kabul ediyorum" geçersiz yaklaşımdır.</li><li><b>Bilgilendirmeye dayanan:</b> hangi veri, hangi amaç bilinmeli.</li><li><b>Özgür iradeyle verilen:</b> isteğe bağlı pazarlama izni, temel hizmetin koşulu yapılamaz.</li></ul>
+<p>Açık rıza <b>geri alınabilir</b>. Trendyol örneği: sipariş teslimi için açık rıza gerekmez (sözleşme gibi başka dayanak var); kampanya SMS'i ayrı izin ister.</p>
+<div class="trap"><b>Tuzak:</b> "Uygulamayı kullanmaya devam etmek" her türlü işleme için açık rıza <b>sayılmaz</b>. Her işleme için açık rıza da <b>gerekmez</b>. VERBİS kaydı "her şey hukuka uygun, sistem güvenli" demek <b>değildir</b>.</div>
+<h3>VERBİS sorgusu nasıl yapılır?</h3>
+<ol class="steps"><li><b>Unvanı bul</b>Aydınlatma metninden tam ticari unvan</li><li><b>Sicilde ara</b>Resmî VERBİS'te</li><li><b>İncele</b>Eşleşen kayıt</li><li><b>Belgele</b>Ekran görüntüsü</li></ol>
+<p>Sadece marka adına dayanılmaz, grup şirketleri farklı tüzel kişiler olabilir.</p>
+</div>
+</div>
+<div class="focus" style="margin-top:20px"><b>Hocanın vurguladığı konu.</b> Klasik sınavda büyük ihtimalle tanım, fark, metin eleştirisi veya "metin yaz/düzelt" tipi soru gelir. Aşağıdaki iki örnek metni ve kontrol listesini mutlaka çalış.</div>
+<h3>Hatalı gizlilik metni ve 4 sorunu (sunumdaki inceleme)</h3>
+<p>Tipik hatalı ifade: <i>"Uygulamayı kullanmaya devam ederek kişisel verilerinizin işlenmesini ve paylaşılmasını kabul etmiş olursunuz."</i></p>
+<ol><li><b>Belirsiz amaç:</b> verilerin hangi amaçla işleneceği açıkça yazılmamış.</li><li><b>Belirsiz veri aktarımı:</b> kimlerle, hangi amaçla paylaşılacağı açıklanmamış.</li><li><b>Açık rıza sorunu:</b> uygulamayı kullanmaya devam etmek, tek başına her türlü işleme için açık rıza anlamına gelmez.</li><li><b>Zorunlu hizmet ile isteğe bağlı işlem birbirine bağlanmış:</b> alışveriş hizmeti, isteğe bağlı pazarlamanın koşulu yapılmış.</li></ol>
+<p><b>Sunumdaki düzeltilmiş metin neden daha iyi?</b> Amaçları açık söyler; aktarımı belirli bir hizmet ihtiyacına (teslimat) bağlar; aydınlatma ile açık rıza ayrımını korur; zorunlu hizmet işlemleri ile isteğe bağlı faaliyetleri birbirinden ayırır.</p>
+<div class="cols">
+<div>
+<h3>Örnek aydınlatma metni (5 unsurla)</h3>
+<p class="sample">Örnek metin: sunumdaki 5 unsura göre yazıldı, şirket adı kurgu.</p>
+<div class="doc">
+<p><b>Müşteri Aydınlatma Metni</b></p>
+<p><span class="tag">1 Veri sorumlusu</span> Kişisel verileriniz, veri sorumlusu sıfatıyla Örnek Alışveriş A.Ş. tarafından işlenmektedir.</p>
+<p><span class="tag">2 Amaç</span> Ad, soyad, telefon, e-posta ve teslimat adresiniz; siparişinizin oluşturulması, teslim edilmesi ve müşteri desteği sağlanması amacıyla işlenir.</p>
+<p><span class="tag">3 Aktarım</span> Siparişin teslimi için gerekli bilgiler, yalnızca bu amaçla kargo ve lojistik hizmet sağlayıcılarıyla paylaşılır.</p>
+<p><span class="tag">4 Yöntem ve hukuki sebep</span> Verileriniz üyelik ve sipariş ekranları aracılığıyla elektronik ortamda toplanır ve sözleşmenin kurulması ve ifası için gerekli olması hukuki sebebine dayanılarak işlenir.</p>
+<p><span class="tag">5 Haklar</span> KVKK kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, yanlışsa düzeltilmesini ve kanuni şartlar varsa silinmesini veya yok edilmesini isteme haklarına sahipsiniz.</p>
+</div>
+<p>Dikkat: Bu metin <b>bilgi verir</b>, onay istemez. Altında "kabul ediyorum" kutusu olması gerekmez.</p>
+</div>
+<div>
+<h3>Örnek açık rıza metni (3 unsurla)</h3>
+<p class="sample">Örnek metin: sunumdaki açık rıza unsurlarına göre yazıldı.</p>
+<div class="doc">
+<p><b>Kampanya ve Tanıtım İletişimi İçin Açık Rıza</b></p>
+<p><span class="tag">Belirli konu</span> Telefon numaramın ve e-posta adresimin, yalnızca kampanya ve tanıtım mesajları gönderilmesi amacıyla işlenmesine,</p>
+<p><span class="tag">Bilgilendirme</span> Müşteri Aydınlatma Metni'ni okuyarak hangi verimin hangi amaçla işleneceği konusunda bilgilendirildikten sonra,</p>
+<p><span class="tag">Özgür irade</span> kendi isteğimle onay veriyorum. Bu onayı vermesem de alışveriş hizmetinden yararlanabileceğimi ve onayımı istediğim zaman geri alabileceğimi biliyorum.</p>
+<p>☐ Onaylıyorum <span class="sample" style="display:inline">(kutu önceden işaretli olmamalı)</span></p>
+</div>
+<p>Dikkat: <b>isteğe bağlıdır</b>, temel hizmetin şartı değildir ve <b>geri alınabilir</b>.</p>
+</div>
+</div>
+<h3>Bir metni değerlendirirken kontrol listesi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Aydınlatma metni için sor</th><th>Açık rıza için sor</th></tr></thead><tbody>
+<tr><td>Veri sorumlusunun kimliği ve ticari unvanı açık mı?</td><td>Kampanya mesajı istenip istenmediği <b>ayrı</b> seçilebiliyor mu?</td></tr>
+<tr><td>İşleme amaçları anlaşılır mı?</td><td>Pazarlama izni vermeden alışveriş yapılabiliyor mu?</td></tr>
+<tr><td>Kimlere, hangi amaçla aktarılacağı yazıyor mu?</td><td>İznin hangi amaçla istendiği açık mı?</td></tr>
+<tr><td>Toplama yöntemi ve hukuki sebep açıklanmış mı?</td><td>İznin nasıl geri alınacağı söylenmiş mi?</td></tr>
+<tr><td>Kullanıcı hakları var mı?</td><td>Rıza "her amaçla" gibi genel ifadeyle mi alınmış?</td></tr>
+</tbody></table></div>
+<div class="tip"><b>Tüyo, sunumların sonuç cümlesi:</b> Bir uygulamanın kişisel verileri koruma yaklaşımını değerlendirmek için yalnızca gizlilik metninin varlığına bakmak yetmez; <b>metnin içeriği, izin süreçleri ve sicil (VERBİS) bilgileri birlikte</b> incelenmelidir. Gerçek izin ekranları görülmeden bir şirketin izin sürecine "hukuka aykırı" veya "uygun" diye kesin hüküm verilmez.</div>
+<h3>Aydınlatmanın diğer sunumlarda geçtiği yerler</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Sunum</th><th>Aydınlatma ile bağlantısı</th></tr></thead><tbody>
+<tr><td>KVKK</td><td>Şeffaflık ilkesi (m.10): okul kayıtta aydınlatma metni verir; kamera varsa girişte "kamera ile izleme yapılmaktadır" uyarısı</td></tr>
+<tr><td>5651</td><td>Wi-Fi giriş ekranında (captive portal) KVKK aydınlatma metni gösterilmeli. Aydınlatmadan log toplamak veya telefonları pazarlamaya kullanmak KVKK ihlali; aydınlatmaya aykırılık cezası m.18'e göre 85.000 – 1.700.000 TL (2026)</td></tr>
+<tr><td>VPN ve BYOD</td><td>Çalışan, cihazında neyin işlendiğini ve şirketin neyi görebildiğini önceden bilmeli (m.10); ölçülülük (m.4) ve güvenlik (m.12) ile birlikte</td></tr>
+<tr><td>Olay müdahale</td><td>Oltalama tatbikatı yapılacağı politikada ve aydınlatma metninde önceden yazılır (tarihi söylenmez)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- 10 KURUL -->
+<section class="t band" id="kurul"><div class="wrap">
+<div class="meta">Hukuk ve mevzuat · Sunum: KVKK Kurul kararları, gerçek ihlallerden dersler<label class="done-l"><input type="checkbox" data-done="kurul"> Bitirdim</label></div>
+<h2>Kurul kâğıt üstündeki değil, fiilen çalışan tedbiri arıyor; bildirim yapmamak ayrı ceza kalemidir</h2>
+<p class="core">İki karar da KVKK <b>m.12</b>'ye dayanır: veri sorumlusu hukuka aykırı işleme ve erişimi önlemek, verinin muhafazasını sağlamak için <b>her türlü teknik ve idari tedbiri</b> almakla yükümlüdür.</p>
+<div class="cols">
+<div>
+<h3>Kurum ve Kurul</h3>
+<ul><li>6698, <b>7 Nisan 2016</b>'da yürürlüğe girdi.</li><li>Kurum: idari ve mali özerk, kamu tüzel kişiliğine sahip bağımsız kurum.</li><li>Kurul <b>9 üye</b>; TBMM ve Cumhurbaşkanı seçer.</li><li>VERBİS'i yönetir; şikâyet inceler, <b>resen</b> araştırabilir; idari para cezası verir.</li></ul>
+<p><b>2025:</b> 42 toplantı, <b>2.528 karar</b>, <b>876 veri sorumlusuna 352 milyon TL</b> ceza. İhlal bildirimi 281 (2024) → 328 (2025), %17 artış.</p>
+<p>Her vakada 4 soru: <b>Ne oldu? Hangi ilke ihlal edildi? Ceza ne oldu? Doğru politika olsaydı?</b></p>
+</div>
+<div>
+<h3>İki vaka yan yana</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Vaka 1: E-ticaret</th><th>Vaka 2: Restoran zinciri</th></tr></thead><tbody>
+<tr><td>Karar</td><td><b>2024/1385</b>, 08.08.2024</td><td><b>2025/88</b>, 09.01.2025 (ihlal 2022)</td></tr>
+<tr><td>Saldırı</td><td>Satıcı portalında hesap doğrulama (<b>enumeration</b>), sızmış e-posta listeleriyle</td><td><b>Zararlı yazılım</b> ile BT yöneticisi hesabı ele geçirildi</td></tr>
+<tr><td>Kök neden</td><td>Bot koruması aşıldı, OTP etkisizdi</td><td>Alarm/erken uyarı yok, izleme zayıf, eğitim yetersiz</td></tr>
+<tr><td>Etkilenen</td><td>Belirtilmemiş (hedefli hesaplar)</td><td><b>505.337</b> müşteri (ad, cinsiyet, e-posta, telefon, şehir)</td></tr>
+<tr><td>Madde</td><td>m.12</td><td>m.12 + ilgili kişilere bildirim yükümlülüğü</td></tr>
+<tr><td>Ceza</td><td><b>3.250.000 TL</b>, tek kalem</td><td><b>800.000 + 200.000 = 1.000.000 TL</b></td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="cols">
+<div>
+<h3>Doğru politika olsaydı: Vaka 1</h3>
+<ul><li>Bot yönetimi, WAF, CAPTCHA → enumeration ilk aşamada durur.</li><li>İlk giriş ve yeni IP/cihazda OTP gerçekten zorunlu → e-posta listesi tek başına yetmez.</li><li>Düzenli sızma testi → zayıflık canlıya çıkmadan bulunur.</li><li>Rate limiting, davranışsal analiz, SIEM → erken uyarı.</li></ul>
+</div>
+<div>
+<h3>Doğru politika olsaydı: Vaka 2</h3>
+<ul><li>PAM + EDR → yönetici hesabı kolay ele geçmez.</li><li>Alarm / SIEM → sızma erken fark edilir.</li><li>Farkındalık eğitimi → bulaşma yolu (kimlik avı) kapanır.</li><li>Önceden tanımlı ihlal müdahale prosedürü → 505.337 kişiye süresinde bildirim, ikinci ceza kalemi doğmazdı.</li></ul>
+</div>
+</div>
+<div class="mem">Dört çıkarım: <b>var olmak yetmez, etkili olmalı</b> · insan faktörü teknoloji kadar kritik · <b>bildirim yükümlülüğü ayrı ceza kalemi</b> · uyum artık beklenti.</div>
+<p><b>Üç katmanlı kontrol listesi:</b> teknik (MFA/OTP, WAF, rate limit, SIEM, sızma testi, PAM + EDR), idari (eğitim, asgari ayrıcalık, tedarikçi denetimi, iç denetim), hukuki/süreç (ihlal prosedürü, Kurul'a ve kişilere süresinde bildirim, güncel VERBİS, envanter gözden geçirme).</p>
+</div></section>
+
+<!-- 11 5651 -->
+<section class="t band" id="k5651"><div class="wrap">
+<div class="meta">Hukuk ve mevzuat · Sunum: 5651 sayılı Kanun: log tutma, erişim engelleme ve sorumluluklar<label class="done-l"><input type="checkbox" data-done="k5651"> Bitirdim</label></div>
+<h2>İnternet sunan her işletme sorumludur: log tutmak izlemek değil, kendini ispat etmektir</h2>
+<p class="core">5651, internet ortamındaki yayınları ve sağlayıcıların sorumluluğunu düzenler. Wi-Fi veren kafe, otel, şirket ve okul <b>toplu kullanım sağlayıcısıdır</b> ve erişim (trafik) kayıtlarını <b>2 yıl</b> saklar. Log yoksa suçlu ayrıştırılamaz ve hat sahibi şüpheli olur.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aktör</th><th>Kim?</th><th>Temel yükümlülük</th></tr></thead><tbody>
+<tr><td>Erişim sağlayıcı (ISP)</td><td>Türk Telekom, Turkcell vb.</td><td>Engelleme kararlarını derhal uygular; <b>ESB</b> kararlarını <b>en geç 4 saatte</b>; trafik verisi <b>2 yıl</b>; verinin doğruluk, gizlilik, bütünlüğü. İçeriği denetleme yükümlülüğü yok</td></tr>
+<tr><td>Yer sağlayıcı (hosting)</td><td>Hizmet ve içerik barındıran sistemi sağlayan</td><td>İlke: içeriği önceden kontrol etmez. İstisna: <b>uyar-kaldır</b> (bildirimle haberdar olunca yayından kaldırır). Trafik bilgisi <b>1–2 yıl</b>, zaman damgalı. Ticari olanlar BTK'ya bildirim ve listede yer alır</td></tr>
+<tr><td>Toplu kullanım sağlayıcı</td><td>Kafe, restoran, otel, AVM, ofis, okul, yurt, kamu kurumu</td><td>İç ağdan internete çıkan tüm kullanıcı hareketlerinin tespiti, <b>2 yıl</b> log, filtreleme. Erişim yan hizmet olsa bile yükümlülük değişmez</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>Hukuken geçerli log</h3>
+<ul><li><b>24 ay</b> kesintisiz saklama.</li><li><b>Zaman damgası</b> (TÜBİTAK), SHA-256 hash, otomatik günlük damgalama: değiştirilmediğini ispatlar.</li><li>Eşleşme: <b>iç IP + dış IP + MAC + bağlantı başlangıç/bitiş zamanı</b>.</li><li>Kimlik doğrulama: SMS OTP veya TCKN ile hotspot girişi.</li><li>Port/NAT bilgisi (CGNAT ortamında hangi iç IP hangi porttan çıktı).</li></ul>
+<div class="trap"><b>Tuzak:</b> Saklanan şey <b>içerik değil, erişim verisidir</b> (IP, MAC, zaman). Ev tipi modemin log ekranı <b>yetmez</b>: sınırlıdır, elektrik kesilince silinir, zaman damgası yoktur. Log'u elle düzenlemek hash'i bozar: delil karartma ve sahtecilik.</div>
+<h3>Erişim engelleme</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Madde</th><th>Konu</th><th>Karar veren</th></tr></thead><tbody>
+<tr><td><b>m.8</b></td><td>Katalog suçlar: intihara yönlendirme, çocuk istismarı, uyuşturucu, kumar vb.</td><td>BTK doğrudan</td></tr>
+<tr><td><b>m.9</b></td><td>Kişilik hakları ihlali</td><td>Sulh Ceza Hâkimliği</td></tr>
+<tr><td><b>m.9/A</b></td><td>Özel hayatın gizliliği</td><td>Gecikmesinde sakınca varsa BTK Başkanı (hızlı)</td></tr>
+</tbody></table></div>
+<p><b>URL bazlı engelleme esastır:</b> tüm site değil, ihlalin olduğu sayfa engellenir.</p>
+<p><b>Filtreleme:</b> kafe ve toplu kullanım sağlayıcıları müstehcenlik, yasa dışı bahis, terör, çocuk istismarı sitelerini ağ seviyesinde engeller (BTK onaylı veya aile/çocuk profilli DNS, güvenlik duvarı).</p>
+</div>
+<div>
+<h3>Log tutmayan kafede suç anı</h3>
+<ol class="steps"><li><b>Suç işlenir</b>Kafe Wi-Fi'ından dolandırıcılık, tehdit</li><li><b>IP tespiti</b>Savcılık ISP'den aboneyi bulur: kafe</li><li><b>Kolluk ibrazı</b>Log istenir</li><li><b>Log yok</b>"Kayıt yok" cevabı</li></ol>
+<ul><li>Gerçek suçlu anonim kalır; <b>hat sahibi şüpheli sıfatı alır</b> (ifade, gözaltı, adli kontrol).</li><li><b>İspat yükü</b> log tutmayan işletmeye geçer; "müşteri yaptı" iddiası delilsiz kalır.</li><li><b>CMK 134</b> ile modem, router, kasa/POS, kamera ve sunuculara el konulur: işletme haftalarca durur.</li></ul>
+<h3>İdari yaptırım (mülki amir)</h3>
+<ol class="steps"><li><b>İlk ihlal</b>Yazılı uyarı</li><li><b>Devam ederse</b>3 güne kadar faaliyet durdurma</li><li><b>Ayrıca</b>İdari para cezası, sürekli ihlalde ruhsat iptali riski</li></ol>
+<div class="mem">Çifte risk: <b>log tutmamak 5651 ihlali</b>, <b>izinsiz ve aydınlatmasız log toplamak KVKK ihlali</b>. Wi-Fi giriş ekranında (captive portal) KVKK aydınlatma metni gösterilmeli; toplanan telefonlar pazarlamaya kullanılmamalı.</div>
+<h3>Yanlış inanışlar</h3>
+<ul><li>"Şifreyi duvara yazdım, sorumluluk bağlanandadır" → hayır, kimlik doğrulama zorunlu.</li><li>"Modemin log ekranı yeterli" → hayır.</li><li>"Küçük kafeyim, beni bulmazlar" → IP tespiti otomatiktir.</li><li>Kanunu bilmemek mazeret değildir (<b>TCK m.4</b>).</li></ul>
+</div>
+</div>
+<p><b>Uyumlu kurulum:</b> hotspot + SMS doğrulama, ağ ayrıştırma (misafir ağı personel ve kameradan ayrı), otomatik imzalı log, URL filtreleme. <b>5 adım:</b> ticari internet aboneliği, 5651 uyumlu hotspot ve log sunucusu, captive portal'a KVKK metni, logların dış depoya yedeklenmesi, aylık zaman damgası kontrolü.</p>
+</div></section>
+
+<!-- 12 TCK -->
+<section class="t band" id="tck"><div class="wrap">
+<div class="meta">Hukuk ve mevzuat · Sunum: TCK kapsamında bilişim suçları (243, 244, 245)<label class="done-l"><input type="checkbox" data-done="tck"> Bitirdim</label></div>
+<h2>Girmek 243, bozmak veya kilitlemek 244, kartı kullanmak 245: "sadece baktım" savunma değil, suçun tarifidir</h2>
+<p class="core">Hangi madde? Üç soru sor: <b>Yetki</b> (izin var mıydı?), <b>Fiil</b> (sadece girdi mi, bozdu mu, kart mı kullandı?), <b>Sonuç</b> (veri değişti mi, erişim engellendi mi, yarar sağlandı mı?). Teknik erişim ile hukuki yetki aynı şey değildir; şifreyi bilmek izin değildir.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Fıkra</th><th>Fiil</th><th>Ceza</th><th>Günlük örnek</th></tr></thead><tbody>
+<tr><td><b>243/1</b></td><td>Sisteme izinsiz girmek veya izin bitince kalmaya devam etmek</td><td>1 yıla kadar hapis <b>veya</b> adli para</td><td>Arkadaşın açık Instagram'ında mesaj okumak</td></tr>
+<tr><td>243/2</td><td>Bedel karşılığı yararlanılan (ücretli) sistemde</td><td>Yarısına kadar <b>indirim</b></td><td>Ücretli platforma izinsiz giriş</td></tr>
+<tr><td>243/3</td><td>Girişte veri yok olur veya değişirse (istemeden)</td><td>6 ay – 2 yıl</td><td>Girerken dosyalar silindi</td></tr>
+<tr><td>243/4</td><td>Girmeden, sistemdeki veri nakillerini teknik araçla <b>izlemek</b></td><td>1 – 3 yıl</td><td>Kafede ağ trafiğini dinlemek</td></tr>
+<tr><td><b>244/1</b></td><td>Sistemin işleyişini engellemek veya bozmak</td><td>1 – 5 yıl</td><td>Online sınav sitesini çökertmek (DDoS)</td></tr>
+<tr><td><b>244/2</b></td><td>Veriyi bozmak, yok etmek, değiştirmek, erişilmez kılmak, yerleştirmek, başka yere göndermek</td><td>6 ay – 3 yıl</td><td>Notu 45'ten 85'e çıkarmak; şifreyi değiştirip sahibini dışarıda bırakmak</td></tr>
+<tr><td>244/3</td><td>244/1–2 banka, kredi kurumu veya kamu sisteminde</td><td>Yarı oranında <b>artırım</b></td><td>Belediyenin vergi kayıtlarını silmek</td></tr>
+<tr><td>244/4</td><td>244/1–2 fiilleriyle haksız çıkar (yedek hüküm)</td><td>2 – 6 yıl + 5.000 güne kadar adli para</td><td>Prim tablosunu değiştirip kendine prim tanımlamak</td></tr>
+<tr><td><b>245/1</b></td><td>Başkasının kartını rıza dışı kullanıp yarar sağlamak</td><td>3 – 6 yıl + 5.000 güne kadar adli para</td><td>Bulunan kartla temassız ödeme</td></tr>
+<tr><td>245/2</td><td>Başkasının hesabıyla ilişkili sahte kart üretmek, satmak, devretmek, satın almak, kabul etmek</td><td>3 – 7 yıl + 10.000 güne kadar adli para</td><td>Kopyalanmış kartları satın almak (kullanmasa da)</td></tr>
+<tr><td>245/3</td><td>Sahte kartla ödeme veya para çekerek yarar sağlamak</td><td>4 – 8 yıl + adli para</td><td>Kopya kartla market alışverişi</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>Ayırt edici noktalar</h3>
+<ul><li><b>243/1'de zarar şart değil.</b> İzinsiz girildiği veya kalındığı anda suç tamamlanır. Şifre koruması şart değildir. Herkese açık web sayfasını görmek suç değildir.</li><li><b>243/3 ile 244/2 farkı:</b> 243/3'te zarar <b>istemeden</b> doğar; veriyi <b>bilerek</b> silmek 244/2'dir.</li><li><b>244/1 sisteme</b> (çalışma), <b>244/2 veriye</b> yönelir.</li><li><b>244/3</b> sadece kanunda sayılan sistemler: banka, kredi kurumu, kamu (e-Devlet, hastane, belediye). Özel şirket ne kadar büyük olsa da girmez.</li><li><b>244/4 yedek (tali) hükümdür:</b> önce hırsızlık (142/2-e) veya nitelikli dolandırıcılık (158/1-f) var mı bakılır; yoksa 244/4.</li><li><b>Kast:</b> bilerek ve isteyerek; merak veya amaç önemsiz.</li></ul>
+</div>
+<div>
+<h3>Kart suçlarının inceliği</h3>
+<ul><li><b>245/1:</b> kartı bulmak veya cepte taşımak yetmez; <b>kullanım + yarar</b> gerekir. İzin sınırını aşmak (100 TL denmişken 1.000 TL çekmek) suç olabilir.</li><li><b>245/2:</b> sahte kartı satın almak veya kabul etmek <b>tek başına suçtur</b>; "hiç kullanmadım" savunma olmaz.</li><li><b>245/3:</b> sahte kartla <b>yarar</b> sağlanması aranır.</li><li><b>245/4 şahsi cezasızlık</b> (sadece 245/1 için): ayrılık kararı olmayan eş, üstsoy/altsoy, evlat edinen/evlatlık, <b>aynı konutta yaşayan kardeş</b>. Suç var, ceza verilmez. Ayrı evdeki kardeşe uygulanmaz.</li><li><b>245/5 etkin pişmanlık</b> (sadece 245/1, TCK 168'e atıf): kovuşturma başlamadan tam giderim → <b>üçte ikiye kadar</b> indirim; başladıktan sonra hükümden önce → <b>yarısına kadar</b>. Kısmi giderimde mağdur rızası aranır. Cezasızlık değil, indirimdir.</li></ul>
+</div>
+</div>
+<h3>Dört Yargıtay kararı</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Karar</th><th>Olay</th><th>Sonuç</th></tr></thead><tbody>
+<tr><td>E-posta kararı · Yargıtay 12. CD 2015/9555 E., 2016/10731 K., 22.06.2016</td><td>Evlilikten bildiği şifreyle eşinin e-postasına girip yazışmaları boşanmada delil yaptı; şifreyi değiştirmedi</td><td>244 oluşmadı, <b>243/1</b>. Şifreyi bilmek izin değildir. Yerel mahkemenin 244 kararı bozuldu</td></tr>
+<tr><td>Facebook kararı · 12. CD 2021/1730 E., 2024/2899 K., 03.06.2024</td><td>Rızayla verilen şifre sonradan değiştirilip sahibi dışarıda bırakıldı iddiası</td><td>Rızayla ilk giriş suç değil; erişim engellendiyse <b>244/2</b>, teknik inceleme gerekir; bozma</td></tr>
+<tr><td>MSN ve Facebook kararı · 12. CD 2016/10818 E., 2017/7390 K., 11.10.2017</td><td>İzinsiz ele geçirilen şifreler değiştirilip sahipler hesaptan atıldı; veriler yayıldı</td><td>Şifreyi değiştirip kilitlemek "sadece girmek" değil, <b>244/2</b>. Her mağdur ayrı değerlendirilir. 136/1 (veri yayma) onandı</td></tr>
+<tr><td>ATM kararı · <b>Yargıtay CGK</b> 2024/199 E., 2026/28 K., 14.01.2026</td><td>ATM'de unutulan kart ve açık oturumdan 500 TL çekildi</td><td><b>245/1</b>. Kart suçu hırsızlığa göre özel kuraldır; kartın fiziksel alınması şart değil; açık oturumdan para çekmek de kart kullanımıdır</td></tr>
+</tbody></table></div>
+<div class="mem">Girmek = 243 · Şifreyi değiştirip kilitlemek = 244/2 · Bulunan/unutulan kartla izinsiz harcama = 245/1. "Küçük tutardı, geri öderim" → suç tamamlanmıştır, sadece etkin pişmanlık indirimi.</div>
+<div class="tip"><b>Kendini dene:</b> Can eski sevgilisinin şifresini tahmin edip e-postasını okur, hiçbir şey silmez → <b>243/1</b>. Elif ekip arkadaşının şirket hesabının şifresini değiştirir, arkadaşı bir hafta giremez → <b>244/2</b>. Mert otobüste düşürülen kartla 400 TL temassız ödeme yapar → <b>245/1</b>. Aynı evde yaşayan kardeşinin kartıyla 1.500 TL harcayan → 245/1 ama <b>245/4</b> nedeniyle ceza verilmez.</div>
+</div></section>
+
+<!-- 13 CMK -->
+<section class="t band" id="cmk"><div class="wrap">
+<div class="meta">Hukuk ve mevzuat · Sunum: Adli bilişim usulü: CMK 134 ve delil zinciri<label class="done-l"><input type="checkbox" data-done="cmk"> Bitirdim</label></div>
+<h2>Delilin değeri nasıl toplandığına bağlıdır: yetki, bit-bit imaj, hash ve kesintisiz zincir</h2>
+<p class="core">Dijital delil kırılgandır; bir tuşa basmak bile değiştirebilir. <b>CMK 134</b> bilgisayarlarda, programlarda ve kütüklerde arama, kopyalama ve el koymayı özel olarak düzenler (klasik arama CMK 116 vd.). Hukuka aykırı elde edilen delil <b>CMK 206/2-a</b> uyarınca reddedilir.</p>
+<div class="cols">
+<div>
+<h3>CMK 134 fıkra fıkra</h3>
+<ul><li><b>f.1 Şart:</b> somut delile dayanan <b>kuvvetli şüphe</b> + başka surette delil elde etme imkânı olmaması (<b>son çare</b>).</li><li><b>f.1 Yetki:</b> <b>hâkim kararı</b>; gecikmesinde sakınca varsa <b>Cumhuriyet savcısı</b>. Savcı kararı <b>24 saat</b> içinde hâkim onayına sunulur, hâkim <b>en geç 24 saatte</b> karar verir. Onay çıkmazsa kopyalar ve çözümlü metinler <b>derhâl imha</b> edilir.</li><li><b>f.2:</b> şifre çözülemezse veya işlem uzun sürerse cihaza el konulur; iş bitince gecikmeden <b>iade</b> edilir.</li><li><b>f.3–4:</b> el koymada sistemdeki tüm veriler yedeklenir; yedekten bir kopya <b>şüpheliye veya vekiline</b> verilir ve imzalanır.</li><li><b>f.5:</b> el koymadan kopya alınabilir; veriler kâğıda yazdırılır, tutanağa geçirilir, ilgililerce imzalanır.</li></ul>
+<h3>Cihaza dokunmadan önce</h3>
+<ul><li>Karar belgesi ve kapsam: merci, dosya no, suç, cihaz türleri, zaman aralığı.</li><li>Kimlik, yetki, şüpheli/müdafi hazır bulunması.</li><li>Yerinde tespit: açık/kapalı durumu, ekran, kablolar <b>yerinden oynatılmadan fotoğraf</b>.</li><li>Marka, model, seri no, IMEI, MAC, kapasite; etiket.</li><li><b>Ağ izolasyonu:</b> uçak modu, <b>Faraday torbası</b>, ağ kablosu (uzaktan silmeye karşı).</li><li>Yöntem: yerinde kopya mı, laboratuvarda mı; gerekçe tutanağa.</li></ul>
+</div>
+<div>
+<h3>Açık mı, kapalı mı?</h3>
+<ul><li><b>Açık cihaz:</b> RAM ve açık oturumlar kapatınca kaybolur; önce ekran görüntüsü ve saat kayda alınır; <b>gerekçesiz kapatılmaz</b>. Şifreli diskte canlı toplama gerekebilir.</li><li><b>Kapalı cihaz:</b> içeriğe bakmak için gelişigüzel <b>açılmaz</b>; yöntemi uzman belirler.</li></ul>
+<h3>İmaj ve hash</h3>
+<ol class="steps"><li><b>Bağla</b>Yazma engelleyici (write blocker)</li><li><b>İmaj al</b>Dosya kopyası değil, sektör düzeyinde bit-bit</li><li><b>Hash</b>Orijinal ve imaj için SHA-256 (ve MD5)</li><li><b>Kopyada çalış</b>Orijinal mühürlenir</li></ol>
+<p>Hash, verinin parmak izi gibi sabit uzunlukta özettir. <b>Tek bit fark</b> bütünlüğün bozulduğunu gösterir.</p>
+<div class="trap"><b>Tuzak:</b> Hash eşleşmesi <b>bütünlüğü</b> destekler; içeriğin doğru olduğunu veya işlemin <b>hukuka uygun</b> olduğunu tek başına kanıtlamaz. Write blocker kaynak diske yazmayı önler; şifre bulmaz, interneti hızlandırmaz.</div>
+<h3>Delil zinciri (chain of custody)</h3>
+<ol class="steps"><li><b>Tespit, fotoğraf</b></li><li><b>Etiket, mühür</b>Antistatik poşet</li><li><b>Taşıma, teslim tutanağı</b></li><li><b>Laboratuvarda saklama</b>Erişim kaydı</li><li><b>İnceleme, rapor</b></li><li><b>Mahkemeye sunum</b></li></ol>
+<p>Her el değişiminde: tarih, saat, amaç, delil kimliği, mühür durumu, teslim eden ve alan.</p>
+</div>
+</div>
+<div class="cols">
+<div>
+<h3>Delili sakatlayan hatalar</h3>
+<ul><li>Kapsam dışı cihaz veya hesap incelemek</li><li>Hâkim onayının 24 saatte alınmaması</li><li>Hash'siz imaj</li><li>Şüpheliye kopya verilmemesi</li><li>İmzasız tutanak (imzadan kaçınma şerh edilir)</li><li>Zincir boşluğu</li><li>Açık cihazı gerekçesiz kapatmak veya üzerinde doğrudan çalışmak</li></ul>
+</div>
+<div>
+<h3>Tutanak dili</h3>
+<p>Yorum değil gözlem: <b>"görüldü", "alındı", "tespit edildi"</b>. Zaman ve yer, cihaz kimliği, kullanılan yazılım ve sürümü, hash değerleri, hazır bulunanlar ve imzaları. Kayıt, başka bir uzmanın işlemi denetleyebileceği kadar açık olmalı. Rapor: <b>tarafsız, tarihli, doğrulanabilir</b>.</p>
+<div class="mem">Senaryo: kurum bilgisayarında şüpheli dosya. Yanlış hamle: bilgisayarı açıp dosyayı aramak. Doğru: <b>alanı sabitle → yetkiyi doğrula → imaj al → hash'i kaydet → tutanakla devret.</b></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<style>
+.sum{background:var(--ink);color:var(--bg)}
+.sum h2{color:var(--bg)}
+.sum table{background:transparent}.sum th{background:transparent;color:var(--bg)}
+.sum th,.sum td{border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
+.sum .core{color:var(--bg)}
+</style>
+<section class="band sum" id="karisanlar"><div class="wrap">
+<h2>Birbirine karışanlar: sınavdan önce son bakış</h2>
+<p class="core">Çeldiriciler genellikle bu çiftlerden çıkar.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Karışan çift</th><th>Fark</th></tr></thead><tbody>
+<tr><td>Politika / standart / prosedür / kılavuz</td><td>Neden / ölçülebilir kural / adım adım / isteğe bağlı öneri</td></tr>
+<tr><td>ISO / IEC</td><td>Genel ticari-endüstriyel ve yönetim / elektrik, elektronik, BT</td></tr>
+<tr><td>Aydınlatma / açık rıza / VERBİS</td><td>Bilgi verme (m.10) / izin (m.3, gerekirse) / sicile beyan</td></tr>
+<tr><td>USOM / İhbar Web</td><td>Oltalama ve zararlı link / 5651 m.8 katalog suç içerikleri</td></tr>
+<tr><td>KVK Kurulu / Siber Güvenlik Başkanlığı</td><td>Kişisel veri ihlali, en geç 72 saat / 7545 siber olay, gecikmeksizin (sabit saat yok)</td></tr>
+<tr><td>TCK 243/3 / 244/2</td><td>Girişte veri istemeden değişti / veriye bilerek müdahale</td></tr>
+<tr><td>TCK 244/1 / 244/2</td><td>Sistemin çalışmasına / veriye yönelik</td></tr>
+<tr><td>TCK 245/1 / 245/2 / 245/3</td><td>Gerçek kartı izinsiz kullanma + yarar / sahte kartı üretme-satma-alma (yarar aranmaz) / sahte kartla yarar</td></tr>
+<tr><td>245/4 / 245/5</td><td>Aile yakınlığında ceza verilmez / zararı giderene indirim (sadece 245/1)</td></tr>
+<tr><td>Erişim / yer / toplu kullanım sağlayıcı</td><td>İnterneti götüren ISP, 2 yıl, ESB 4 saat / hosting, uyar-kaldır, 1–2 yıl / kafe-kurum, 2 yıl</td></tr>
+<tr><td>5651 m.8 / m.9 / m.9/A</td><td>Katalog suç, BTK / kişilik hakkı, sulh ceza hâkimi / özel hayat, acilde BTK Başkanı</td></tr>
+<tr><td>SMS OTP / TOTP-Push / FIDO2</td><td>Düşük / orta / yüksek oltalama direnci (alan adına bağlı imza)</td></tr>
+<tr><td>Bağlantıyı kes / bilgisayarı kapat</td><td>Yapılır (Wi-Fi, kablo, uçak modu) / yapılmaz (RAM'deki uçucu veri gider)</td></tr>
+<tr><td>Hesabı pasife al / sil</td><td>Ayrılışta hemen pasif / saklama süresi dolunca silinir</td></tr>
+<tr><td>DAI + statik ARP / HSTS</td><td>ARP zehirlemeye karşı / SSLStrip'e karşı</td></tr>
+</tbody></table></div>
+<h2 style="margin-top:1.2em">Madde haritası</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Madde</th><th>Konu</th></tr></thead><tbody>
+<tr><td>KVKK m.3 / m.4 / m.10 / m.12 / m.18</td><td>Açık rıza tanımı / temel ilkeler / aydınlatma / veri güvenliği ve ihlal bildirimi (12/5) / idari para cezaları</td></tr>
+<tr><td>Kurul kararı 2019/10</td><td>İhlal bildirimi en geç 72 saat</td></tr>
+<tr><td>Kurul kararları 2024/1385 ve 2025/88</td><td>E-ticaret 3,25 milyon TL / restoran zinciri 1 milyon TL</td></tr>
+<tr><td>7545 m.5 / m.7</td><td>SOME'ler / Başkanlığa gecikmeksizin bildirim</td></tr>
+<tr><td>5651 m.8 / m.9 / m.9/A</td><td>Erişim engelleme türleri</td></tr>
+<tr><td>CMK 116 / 134 / 206/2-a</td><td>Klasik arama / bilgisayarda arama-kopyalama-el koyma / hukuka aykırı delilin reddi</td></tr>
+<tr><td>TCK 4 / 136/1 / 142/2-e / 158/1-f / 168</td><td>Kanunu bilmemek mazeret değil / veriyi hukuka aykırı yayma / bilişim yoluyla hırsızlık / bilişim yoluyla nitelikli dolandırıcılık / etkin pişmanlık</td></tr>
+<tr><td>ISO 27001 Ek A</td><td>5.15 erişim, 5.24–5.28 olay, 6.3 farkındalık, 6.8 olay raporlama, 7.2 fiziksel giriş, 7.7 temiz masa, 8.1 kullanıcı cihazı, 8.10 bilgi silme</td></tr>
+<tr><td>NIST</td><td>SP 800-63B parola, SP 800-61 olay müdahale, SP 800-46 uzaktan çalışma, SP 800-124 mobil</td></tr>
+<tr><td>RFC 3227</td><td>Delil toplama sırası: en uçucudan kalıcıya</td></tr>
+</tbody></table></div>
+</div></section>
+
+<style>
+#klasik details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+#klasik summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px;list-style-position:outside}
+#klasik summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#klasik details>div{padding:0 16px 14px;border-top:1px solid var(--line)}
+#klasik .pri summary::after{content:" · hocanın vurgusu";color:var(--trapink);font-weight:800}
+#klasik h3{margin-top:1.6em}
+</style>
+<section class="band" id="klasik" style="background:var(--soft)"><div class="wrap">
+<h2>Klasik sınav: soruyu önce kendin yaz, sonra örnek cevaba bak</h2>
+<p class="core">Sorular sadece bu sunumlardan gelecek. Her soruda önce kâğıda 5–8 satır yaz, sonra "aç"ıp karşılaştır. Örnek cevaplar sunumların bilgisiyle yazıldı. Ezberlemek için değil, eksik unsuru görmek için bak.</p>
+<div class="cols">
+<div>
+<h3 style="margin-top:0">Cevap yazarken 5 adım</h3>
+<ol class="steps"><li><b>Tanımla</b>Kavramın tek cümlelik tanımı</li><li><b>Dayanak</b>Madde no: KVKK m.10, TCK 243/1…</li><li><b>Unsurlar</b>Maddeler hâlinde say</li><li><b>Örnek</b>Sunumdaki örnek (Trendyol, okul, kafe)</li><li><b>Sonuç</b>Tek cümle değerlendirme</li></ol>
+</div>
+<div>
+<h3 style="margin-top:0">Soru tipine göre</h3>
+<ul><li><b>"Farkını açıklayın":</b> küçük bir tablo çiz (iki sütun), her satırda bir ölçüt.</li><li><b>Senaryo / olay:</b> tespit et (hangi ilke, hangi madde) → gerekçelendir → çözüm öner.</li><li><b>"Metni değerlendirin":</b> eksik unsurları tek tek say, sonra düzeltilmiş cümle yaz.</li><li>Sayıları ve madde numaralarını yanlış yazmaktansa kavramı doğru anlat. Ama biliyorsan yaz, puan getirir.</li></ul>
+</div>
+</div>
+
+<h3>Aydınlatma, açık rıza, VERBİS</h3>
+<details class="pri"><summary>Aydınlatma yükümlülüğünü tanımlayınız. Bir aydınlatma metninde bulunması gereken unsurları yazınız.</summary><div>
+<p>Aydınlatma yükümlülüğü, kişisel verileri işleyen kuruluşun (veri sorumlusunun), verisi işlenen kişiyi verileri hakkında bilgilendirme yükümlülüğüdür. <b>KVKK m.10</b>'da düzenlenir.</p>
+<p>Unsurları: (1) veri sorumlusunun kimliği / ticari unvanı, (2) verilerin hangi amaçla işlendiği, (3) kimlere ve hangi amaçla aktarılabileceği, (4) toplama yöntemi ve dayanılan hukuki sebep, (5) ilgili kişinin hakları (bilgi isteme, düzeltme, şartları varsa silme).</p>
+<p>Metnin sadece var olması yetmez; açık, anlaşılır ve ilgili işleme faaliyetine uygun olmalıdır. Aydınlatma, hukuki sebep ne olursa olsun yapılır ve bunun için açık rıza almak gerekmez.</p></div></details>
+<details class="pri"><summary>Açık rızayı tanımlayınız. Geçerli bir açık rızanın unsurlarını örnekle açıklayınız.</summary><div>
+<p>Açık rıza, kişinin belirli bir konuda bilgilendirildikten sonra özgür iradesiyle kişisel verilerinin işlenmesine izin vermesidir. <b>KVKK m.3</b>'te tanımlanır.</p>
+<ul><li><b>Belirli bir konuya ilişkin olmalı:</b> "tüm verilerimin her amaçla kullanılmasını kabul ediyorum" gibi genel onay geçerli bir yaklaşım değildir.</li><li><b>Bilgilendirmeye dayanmalı:</b> kişi hangi verinin hangi amaçla işleneceğini bilmelidir.</li><li><b>Özgür iradeyle verilmeli:</b> isteğe bağlı pazarlama izni, temel hizmeti kullanmanın şartı yapılmamalıdır.</li></ul>
+<p>Örnek: Trendyol'da alışveriş yapan kullanıcıdan kampanya SMS'i için ayrı ve isteğe bağlı izin alınması. Açık rıza <b>geri alınabilir</b> ve şirketin her işlem için aldığı genel bir onay değildir.</p></div></details>
+<details class="pri"><summary>Aydınlatma yükümlülüğü ile açık rıza arasındaki farkları açıklayınız.</summary><div>
+<div class="scroll"><table class="stack"><thead><tr><th>Ölçüt</th><th>Aydınlatma</th><th>Açık rıza</th></tr></thead><tbody>
+<tr><td>Niteliği</td><td>Bilgi verme yükümlülüğü</td><td>İzin alma işlemi</td></tr>
+<tr><td>Madde</td><td>KVKK m.10</td><td>KVKK m.3 (tanım)</td></tr>
+<tr><td>Ne zaman</td><td>Veri işlendiğinde her zaman, hukuki şart ne olursa olsun</td><td>Sadece açık rızanın hukuki dayanak olarak gerektiği durumlarda</td></tr>
+<tr><td>Amacı</td><td>Kişinin bilgilendirilmesi</td><td>Kişinin belirli konuda özgür iradesiyle karar vermesi</td></tr>
+<tr><td>Kullanıcı ne yapar</td><td>Okur</td><td>Onaylar veya reddeder, sonradan geri alabilir</td></tr>
+</tbody></table></div>
+<p>Sonuç: ikisi birbirinin yerine geçmez ve ayrı değerlendirilmelidir.</p></div></details>
+<details class="pri"><summary>Bir alışveriş uygulamasında (Trendyol örneği) siparişin teslim edilmesi ile kampanya SMS'leri gönderilmesi KVKK açısından nasıl değerlendirilir?</summary><div>
+<p>İki işlem aynı şey değildir. <b>Siparişin teslimi</b> için gerekli veri işleme (ad, telefon, adres, kargo firmasına aktarım), uygun hukuki şarta (ör. sözleşmenin kurulması veya ifası) dayanabilir; her işlem için açık rıza gerekmez ama kullanıcı aydınlatma metniyle bilgilendirilmelidir.</p>
+<p><b>Kampanya SMS'leri</b> isteğe bağlı pazarlama faaliyetidir. Gerekli izin ayrıca alınmalı, kullanıcının tercihi açık olmalı, izin vermeyen kullanıcı da alışveriş yapabilmeli ve izin geri alınabilmelidir. Alışveriş hizmeti pazarlama iznine bağlanırsa rıza özgür olmaz.</p></div></details>
+<details class="pri"><summary>"Uygulamamızı kullanmaya devam ederek tüm kişisel verilerinizin işlenmesini ve paylaşılmasını kabul etmiş olursunuz." Bu gizlilik metnini değerlendirip düzeltiniz.</summary><div>
+<p>Sorunlar: (1) işleme amaçları belirsiz, (2) verilerin kimlerle ve hangi amaçla paylaşılacağı belirsiz, (3) uygulamayı kullanmaya devam etmek tek başına her işleme için açık rıza sayılmaz, (4) zorunlu hizmet ile isteğe bağlı faaliyetler birbirine bağlanmış. Ayrıca rıza "tüm veriler" için genel; belirli konuya ilişkin değil.</p>
+<p>Düzeltilmiş metin: "Alışveriş hizmetlerinin sunulması kapsamında hesap ve sipariş bilgileriniz, siparişinizin oluşturulması ve teslim edilmesi amacıyla işlenir. Siparişin yerine getirilmesi için gerekli veriler, ilgili hizmet sağlayıcılarla uygun hukuki şartlar çerçevesinde paylaşılır. İşleme amaçları, hukuki sebepler, toplama yöntemleri ve alıcı grupları aydınlatma metninde açıklanır. Kampanya ve tanıtım iletişimi gibi isteğe bağlı faaliyetler için izin, belirli amaç için, bilgilendirmeye dayanarak ve özgür iradeyle ayrıca alınır."</p></div></details>
+<details class="pri"><summary>VERBİS nedir? Aydınlatma metni ve açık rızadan farkı nedir? Bir şirketin VERBİS'e kayıtlı olması ne anlama gelir?</summary><div>
+<p>VERBİS, <b>Veri Sorumluları Sicil Bilgi Sistemi</b>'dir. Kişisel Verileri Koruma Kurumu'nun yürüttüğü sicildir; kayıt yükümlülüğü olan veri sorumluları veri işleme faaliyetlerini buraya beyan eder.</p>
+<p>Fark: aydınlatma metni kullanıcıya bilgi verir; açık rıza gerektiğinde kullanıcıdan izin alır; VERBİS ise veri sorumlusunun Kurum'a yaptığı beyanları içeren sicildir.</p>
+<p>VERBİS kaydı, sicil bilgilerinin incelenmesini sağlar ama <b>tüm işlemlerin hukuka uygun olduğunu veya sistemlerin güvenli olduğunu kanıtlamaz</b>. Sorgulamada marka adı değil, aydınlatma metnindeki tam ticari unvan kullanılır, sonuç ekran görüntüsüyle belgelenir.</p></div></details>
+<details class="pri"><summary>Bir kafe müşterilerine Wi-Fi veriyor. Giriş ekranında aydınlatma neden gereklidir, uyulmazsa sonuç ne olur?</summary><div>
+<p>5651'e göre kafe toplu kullanım sağlayıcısıdır ve log tutmak zorundadır. Log tutarken kişilerin telefon numarası, MAC adresi ve kimlik verileri işlenir. Bu yüzden Wi-Fi giriş ekranında (captive portal) KVKK aydınlatma metni gösterilmelidir.</p>
+<p>Aydınlatma yapılmadan log toplamak veya toplanan telefon numaralarını pazarlamada kullanmak KVKK ihlalidir. Aydınlatma yükümlülüğüne aykırılığın cezası KVKK m.18'e göre 2026 için 85.000 – 1.700.000 TL idari para cezasıdır. Çifte risk: log tutmamak 5651 ihlali, izinsiz veya aydınlatmasız log toplamak KVKK ihlali.</p></div></details>
+
+<h3>KVKK ve Kurul kararları</h3>
+<details><summary>KVKK'nın temel ilkelerini okul örnekleriyle açıklayınız.</summary><div>
+<p>6698 sayılı KVKK m.4: hukuka uygunluk (kanun, açık rıza veya meşru gerekçe; öğretmenin öğrencinin sosyal medyasını habersiz kaydetmesi aykırı), amaçla bağlılık (acil durum için alınan veli numarası dershane reklamına verilmez), ölçülülük (kulüp formunda aile geliri sorulmaz), doğruluk ve güncellik (değişen veli numarası güncellenir), saklama süresi (yarışma fotoğrafları süre bitince imha edilir). Bunları tamamlayan yükümlülükler: güvenlik m.12 (not çizelgesi kilitli dolapta, bilgisayar şifreli) ve şeffaflık/aydınlatma m.10 (kayıtta aydınlatma metni, kamera uyarısı).</p></div></details>
+<details><summary>Kişisel veri nedir? Doğrudan, dolaylı ve özel nitelikli kişisel veriyi örneklerle açıklayınız.</summary><div>
+<p>Kimliği belirli veya belirlenebilir gerçek kişiye ilişkin her türlü bilgidir; tek başına veya başka bilgiyle birleşince "bu kimin?" sorusunu cevaplar. Doğrudan: ad-soyad, TC kimlik no, yüz fotoğrafı, ses kaydı. Dolaylı: telefon, e-posta, öğrenci no, IP adresi, plaka. Özel nitelikli: sağlık, din, etnik köken, biyometrik; kötüye kullanılma riski yüksek olduğu için daha sıkı korunur.</p></div></details>
+<details><summary>Bir KVKK Kurul kararını "ne oldu, hangi ilke ihlal edildi, ceza, doğru politika" başlıklarıyla analiz ediniz.</summary><div>
+<p><b>Karar 2025/88 (09.01.2025), restoran zinciri.</b> Ne oldu: 2022'de zararlı yazılımla BT yöneticisinin bilgisayarına sızıldı, ayrıcalıklı hesap ele geçirildi, 505.337 müşterinin ad, cinsiyet, e-posta, telefon ve şehir bilgisine erişildi; etkilenen kişilere bildirim yapılmadı.</p>
+<p>İhlal: KVKK m.12 (yeterli teknik ve idari tedbir yok: alarm/erken uyarı sistemi yok, izleme yetersiz, personel eğitimi yetersiz) ve ilgili kişilere bildirim yükümlülüğü. Ceza: 800.000 + 200.000 = 1.000.000 TL.</p>
+<p>Doğru politika: PAM ve EDR, SIEM/alarm, düzenli farkındalık eğitimi, önceden tanımlı ihlal müdahale prosedürü. Ders: tedbirin var olması değil etkili çalışması gerekir; bildirim yapmamak ayrı ceza kalemidir. (Alternatif: 2024/1385, e-ticaret, enumeration, bot koruması ve OTP etkisiz, 3.250.000 TL.)</p></div></details>
+<details><summary>Veri ihlalinde bildirim süreleri nelerdir? KVKK ile 7545 bildirimini karşılaştırınız.</summary><div>
+<p>KVKK m.12/5 ve Kurul kararı 2019/10'a göre veri sorumlusu ihlali öğrendiği andan itibaren gecikmeksizin ve <b>en geç 72 saat</b> içinde Kurul'a bildirir; gecikirse gerekçesini açıklar; etkilenen kişilere makul en kısa sürede bildirim yapar. 7545 sayılı Siber Güvenlik Kanunu m.7'ye göre kapsamdaki kurumlar siber olayları Siber Güvenlik Başkanlığı'na <b>gecikmeksizin</b> bildirir; kanun sabit saat koymaz (24/72 saat NIS2'ye aittir). Başkanlığa bildirim KVKK bildiriminin yerine geçmez, ikisi ayrı yapılır.</p></div></details>
+
+<h3>Politika, ISO, erişim, fiziksel güvenlik, BYOD</h3>
+<details><summary>Politika, standart, prosedür ve kılavuz arasındaki farkları örneklerle açıklayınız.</summary><div>
+<p>Politika "ne ve neden"i söyler; üst yönetim onaylar, teknolojiden bağımsız, nadiren değişir ("Kurumumuz verilerin gizliliğini korumayı taahhüt eder"). Standart ölçülebilir zorunlu kuraldır ("şifreler en az 12 karakter"). Prosedür adım adım nasıl yapılacağını, sorumlularıyla sıralı anlatır (parola değişiminde MFA ile giriş → eski şifre kontrolü → karmaşıklık testi). Kılavuz zorunlu değildir, tavsiye ve en iyi uygulamadır ("güvenli evden çalışma ve Wi-Fi rehberi"). İlk üçü zorunlu, kılavuz isteğe bağlıdır.</p></div></details>
+<details><summary>KTÜN bilgi güvenliği politikasının güçlü ve zayıf yönlerini, iyileştirme önerisini yazınız.</summary><div>
+<p>Güçlü: ISO 27001 ve KVKK'ya tam uyum (5/5), kapsamlı varlık ağacı ve geniş güvenlik kapsamı (4/5). Zayıf: prosedür adımları politika metnine karışmış (teknik detay dengesi 2/5), bürokratik dil nedeniyle zor anlaşılıyor (2/5). Öneri: teknik operasyon adımları ayrı prosedür belgelerine taşınmalı ve politika herkesin tek okuyuşta anlayacağı yalın dile kavuşturulmalı. Ardından yıllık gözden geçirme, 6 aylık iç denetim ve geri bildirim kanalıyla PUKÖ döngüsü işletilmeli.</p></div></details>
+<details><summary>ISO 27001'in temel mantığını (BGYS, CIA, PUKÖ, Ek A) açıklayınız.</summary><div>
+<p>ISO/IEC 27001, Bilgi Güvenliği Yönetim Sistemi (BGYS) standardıdır; dijital veriyle birlikte kâğıt evrak, fikrî mülkiyet, insan bilgisi ve itibarı da korur; güvenliği ürün değil süreç olarak görür. Amaç CIA'yı korumaktır: gizlilik (bordroyu sadece İK görür), bütünlük (bakiye izinsiz değişmez), erişilebilirlik (sunucu çökmez). Mantığı risk – kontrol – sürekli iyileştirme üçlüsüdür ve PUKÖ ile işler: planla (risk analizi, politika), uygula (eğitim, kontroller), kontrol et (log, iç denetim), önlem al (düzeltici faaliyet). Ek A, risk sonucuna göre seçilen hazır kontrollerdir: 2022'de 4 tema, 93 kontrol (37 organizasyonel, 8 insan, 14 fiziksel, 34 teknolojik).</p></div></details>
+<details><summary>En az ayrıcalık ilkesi ve görevler ayrılığını açıklayınız. Ortak admin hesabı neden risklidir?</summary><div>
+<p>En az ayrıcalık (PoLP): kullanıcıya görevi için gereken minimum yetki, gereken en kısa süre verilir; varsayılan reddettir, günlük hesap ile yönetici hesabı ayrıdır, yetkiler süreli ve düzenli gözden geçirilir. Görevler ayrılığı: kritik iş tek kişiye bırakılmaz; başlatan, onaylayan ve uygulayan farklıdır (satın alma tedarikçi açar, bütçe yetkilisi onaylar, muhasebe öder).</p>
+<p>Ortak admin hesabı: izlenebilirlik kaybolur (logda sadece "admin", inkâr edememe çöker), saldırı yüzeyi genişler (parolayı bilen herkes sızıntı noktası, kişisel MFA kurulamaz), ayrılan çalışanın erişimi kapatılamaz, saldırgan tek parolayla yanal hareket eder. Çözüm: kişiye özel yönetici hesabı, SIEM, PAM kasası, JIT erişim, FIDO2.</p></div></details>
+<details><summary>Modern parola politikası ve MFA hakkında NIST'in yaklaşımını açıklayınız.</summary><div>
+<p>NIST SP 800-63B karmaşıklık yerine uzunluğu öne çıkarır: en az 64 karaktere ve boşluğa izin verilmeli, yeni parola sızdırılmış parola listesine karşı kontrol edilmeli; büyük harf/sembol zorunluluğu gibi kompozisyon kuralları ve periyodik zorunlu değişim dayatılmamalı (kullanıcı Yaz2025! → Sonbahar2025! gibi tahmin edilebilir desene kayar). MFA farklı kategorilerden (bilinen, sahip olunan, biyometrik) en az iki faktördür; parola + güvenlik sorusu MFA değildir. Oltalamaya direnç: SMS OTP düşük (SIM swap, SS7), TOTP/push orta (sayı eşleştirme şart), FIDO2/passkey yüksek (imza alan adına bağlı).</p></div></details>
+<details><summary>Temiz masa ve temiz ekran politikasını, ziyaretçi ve sunucu odası kontrollerini açıklayınız.</summary><div>
+<p>Temiz masa: evrak kilitli dolapta, USB/telefon ve parola notu masada bırakılmaz, beyaz tahta silinir. Temiz ekran: Win + L ile kilit, 5–10 dakikada otomatik kilit, ekran geçiş yoluna dönük değil, bildirim önizlemesi kapalı (ISO A.7.7). Yazıcıda güvenli yazdırma (PIN/kart), sahipsiz çıktı parçalayıcıya. Ziyaretçi: kayıt, görünür kart, refakat, çıkışta kart iadesi; kurye içeri alınmaz. Tailgating (kart okutmadan arkadan geçme) kibarca durdurulur. Sunucu odası: en az yetkiyle yetkili listesi, kartlı/biyometrik kapı, giriş kaydı, kamera, refakat; talep → onay → kayıtlı giriş → çıkış kontrolü.</p></div></details>
+<details><summary>Dörtgen Dijital vakasında hangi hatalar yapıldı, kayıp cihaz müdahale planı nasıl olmalı?</summary><div>
+<p>Hatalar: kuralsız BYOD, güvensiz (ücretsiz) VPN ve çoğunda VPN yokluğu, müşteri verisinin WhatsApp/ortak not/kişisel cihazlara dağılması, açık oturumlar ve "cihazımı bul"/uzaktan silmenin olmaması, kaybın yaklaşık 4 gün sonra bildirilmesi (utanç, suçlanma korkusu). Ekran kilidi vardı; sorun oturumlar ve gecikmeydi. Hasta verisi özel nitelikli olduğundan 72 saat bildirimi gündeme gelir.</p>
+<p>Plan: ilk 15 dk bildir (suçlama yok), 30 dk "cihazımı bul" ile kilitle, 1 saatte oturumları kapat ve şifreleri değiştir, 2 saatte gerekirse uzaktan sil (iş profilindeyse sadece iş verisi), aynı gün kaydet ve müşteri/KVKK bildirimini değerlendir. Önerilen yapı: iş profili (C), olmazsa yazılı onaylı uygulama (B).</p></div></details>
+
+<h3>Saldırı, olay müdahalesi, 5651, TCK, CMK</h3>
+<details><summary>ARP zehirleme ile ortadaki adam saldırısı nasıl yapılır, nasıl önlenir?</summary><div>
+<p>ARP kimlik doğrulama yapmaz. Saldırgan arpspoof ile kurbana kendini modem, modeme kendini kurban olarak tanıtır; ip_forward açılarak paketler gerçek hedefe iletilir, kurban fark etmez ve tüm trafik saldırgandan geçer. Ardından SSLStrip ile HTTPS HTTP'ye düşürülür, DNS zehirlemeyle sahte sayfaya yönlendirilir, Wireshark ile düz metin parolalar ve oturum çerezleri toplanır. Savunma: switch'te Dinamik ARP Denetimi (DAI) ve kritik sunucularda statik ARP, sunucuda HSTS, ortak ağlarda VPN ve WPA3, güçlü parola, sürekli izleme.</p></div></details>
+<details><summary>Oltalama mailindeki linke tıkladınız. İlk 5 dakikada ne yaparsınız, olay kime bildirilir?</summary><div>
+<p>1) İnternet bağlantısını kes (Wi-Fi, kablo, uçak modu). 2) Bilgisayarı kapatma: RAM'deki uçucu veri (oturumlar, süreçler, bağlantılar) delil için gerekir; RFC 3227 en uçucudan kalıcıya toplamayı önerir. 3) Temiz bir cihazdan şifreyi değiştir, tüm oturumlardan çık, iki adımlı doğrulamayı aç. 4) Bilgi İşlem'e bildir, maili silme, .eml olarak ek iletip başlık bilgisini koru; kart bilgisi verdiysen bankayı ara. 5) Saatleriyle not al.</p>
+<p>Zincir: kullanıcı → yardım masası → SOME → bilgi güvenliği yöneticisi → üst yönetim. Dış bildirim: zararlı link USOM'a; kişisel veri ihlali KVK Kurulu'na en geç 72 saatte; 7545 kapsamındaki olay Siber Güvenlik Başkanlığı'na gecikmeksizin; suç varsa savcılık. Oltalama sitesi İhbar Web'in değil USOM'un konusudur.</p></div></details>
+<details><summary>5651'e göre log tutmayan bir kafede suç işlenirse ne olur? Sağlayıcı türlerini ve yükümlülükleri açıklayınız.</summary><div>
+<p>Suç kafe Wi-Fi'ından işlenir, savcılık ISP'den IP'nin aboneyi (kafe) gösterdiğini öğrenir, kolluk log ister, log yoktur. Gerçek suçlu anonim kalır, hat sahibi şüpheli olur, ispat yükü işletmeye geçer; CMK 134 ile modem, POS, kamera ve sunuculara el konulup işletme haftalarca durabilir. İdari olarak ilk ihlalde yazılı uyarı, devamında 3 güne kadar faaliyet durdurma, para cezası ve ruhsat riski.</p>
+<p>Erişim sağlayıcı: engelleme kararlarını uygular (ESB kararları en geç 4 saat), trafik verisini 2 yıl saklar. Yer sağlayıcı: içeriği önceden kontrol etmez, bildirimle haberdar olunca kaldırır (uyar-kaldır), 1–2 yıl log. Toplu kullanım sağlayıcı (kafe, otel, şirket, okul): iç IP, dış IP, MAC ve zamanı zaman damgalı olarak 2 yıl saklar, filtreleme yapar. Log içerik değil erişim verisidir.</p></div></details>
+<details><summary>Olayları TCK açısından değerlendiriniz: (a) şifreyi tahmin edip e-postaları okumak, (b) arkadaşının hesabının şifresini değiştirip onu dışarıda bırakmak, (c) bulunan kartla temassız ödeme yapmak.</summary><div>
+<p>(a) <b>TCK 243/1</b>: bilişim sistemine izinsiz girmek; zarar şart değildir, girildiği anda suç tamamlanır; şifreyi bilmek izin değildir (Yargıtay 12. CD 2016/10731 K.). Ceza 1 yıla kadar hapis veya adli para. (b) <b>TCK 244/2</b>: veriyi erişilmez kılmak; girişten öte müdahale vardır (Yargıtay 2017/7390 K.). 6 ay – 3 yıl. (c) <b>TCK 245/1</b>: başkasının kartını rızası dışında kullanıp yarar sağlamak; kartı bulmak tek başına yetmez, kullanım ve yarar gerekir. 3 – 6 yıl ve adli para. Kart aynı evde yaşayan kardeşe aitse 245/4 nedeniyle ceza verilmez; zarar kovuşturmadan önce giderilirse 245/5 ile indirim.</p></div></details>
+<details><summary>CMK 134'e göre bilgisayarda arama ve el koymanın şartlarını, delil zincirini ve hash doğrulamasını açıklayınız.</summary><div>
+<p>Şartlar: somut delile dayanan kuvvetli şüphe ve başka surette delil elde etme imkânının olmaması; hâkim kararı, gecikmesinde sakınca varsa savcı kararı (24 saatte hâkim onayına, hâkim 24 saatte karar; onay yoksa kopyalar derhâl imha). Şifre çözülemezse el konulur, iş bitince iade edilir; tüm veriler yedeklenir, bir kopya şüpheliye veya vekiline verilir.</p>
+<p>Usul: alan sabitlenir ve fotoğraflanır, yetki doğrulanır, cihaz ağdan yalıtılır (Faraday torbası), açık cihaz gerekçesiz kapatılmaz. Write blocker ile bit-bit imaj alınır, orijinal ve imajın SHA-256/MD5 hash'leri karşılaştırılır; inceleme kopya üzerinde yapılır. Delil zinciri: tespit → etiket/mühür → taşıma tutanağı → saklama → inceleme → mahkeme; her el değişimi kaydedilir. Hash eşleşmesi bütünlüğü destekler ama hukuka uygunluğu kanıtlamaz; usulsüz delil CMK 206/2-a ile reddedilir.</p></div></details>
+</div></section>
+
+<style>
+.exam .qhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.score{font-size:22px;font-weight:800}
+button.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--y);color:var(--yink);cursor:pointer}
+button.btn:focus-visible,.q button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.pick button{font:inherit;font-weight:600;font-size:14.5px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pick small{opacity:.7;font-weight:500}
+#qm{font-weight:800;font-size:19px;margin:6px 0}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 10px;font-weight:700}
+.q .opts{display:grid;gap:6px}
+.q button{font:inherit;text-align:left;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.q button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border-color:var(--ok);font-weight:700}
+.q button.no{background:color-mix(in srgb,var(--bad) 16%,var(--bg));border-color:var(--bad)}
+.q .ex{margin-top:8px;font-size:15px;color:var(--mute)}
+.q .ex b{color:var(--ink)}
+.q .src{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+</style>
+<section class="band exam" id="testler"><div class="wrap">
+<div class="qhead"><h2 style="margin:0">Testler</h2><div>Doğru: <span class="score" id="sc">0 / 0</span></div></div>
+<p>Konu seç: o konunun bütün soruları gelir. "Karışık 20" bütün konulardan rastgele 20 soru seçer, her basışta farklı. Şıkka tıkla, doğru cevap ve gerekçesi açılır. Sınav klasik; bu testler kavramları ve sayıları hatırlayıp hatırlamadığını hızlıca ölçmek için.</p>
+<div class="pick" id="pick" role="group" aria-label="Test seç"></div>
+<div id="qm"></div>
+<div id="ex"></div>
+<p><button class="btn" id="again" type="button">Bu testi baştan başlat</button></p>
+</div></section>
+
+<script>
+{
+const T=[
+['politika','Güvenlik politikası','c1'],['iso','ISO 27001','c1'],['parola','Parola, MFA, erişim','c1'],['fiziksel','Temiz masa, fiziksel','c1'],['byod','VPN ve BYOD','c1'],
+['ag','Ağ içi sızma','c2'],['olay','Olay müdahale, oltalama','c2'],
+['kvkk','KVKK temel','c3'],['aydinlatma','Aydınlatma, rıza, VERBİS','c3'],['kurul','Kurul kararları','c3'],['k5651','5651 sayılı Kanun','c3'],['tck','TCK 243–245','c3'],['cmk','CMK 134, delil zinciri','c3']];
+
+const Q=[
+['politika','"Tüm şifreler en az 12 karakter olmalıdır." ifadesi hangisidir?',['Politika','Standart','Prosedür','Kılavuz'],1,'Sayısal, ölçülebilir zorunlu eşik içerdiği için standarttır.'],
+['politika','Hangi belge türü zorunlu değildir, tavsiye niteliğindedir?',['Politika','Standart','Prosedür','Kılavuz'],3,'Kılavuz (guideline) isteğe bağlı rehberdir; diğer üçü zorunludur.'],
+['politika','"Adım adım nasıl yapılır?" sorusunun cevabı hangi belgededir?',['Prosedür','Politika','Standart','Kılavuz'],0,'Prosedür kimin, ne zaman, nasıl yapacağını sıralı adımlarla tanımlar.'],
+['politika','KTÜN politikasının en düşük puan aldığı iki kriter hangileridir?',['Yasal uyum ve kapsam','Teknik detay dengesi ve anlaşılırlık','Kapsam ve anlaşılırlık','Yasal uyum ve teknik detay'],1,'Teknik detay dengesi 2/5 (prosedür politikaya karışmış) ve anlaşılırlık 2/5 (ağır dil).'],
+['politika','Politika yazımında en sık yapılan hatalardan biri DEĞİLDİR?',['Politikaya prosedür adımı sıkıştırmak','Aşırı bürokratik dil','Kuruma uymayan kopya şablon','Yılda bir revizyon yapmak'],3,'Yılda en az bir revizyon "güncellik" ilkesinin gereğidir, hata değildir.'],
+['iso','ISO ve IEC arasındaki temel fark nedir?',['ISO sadece bilişim, IEC genel endüstri','ISO genel endüstriyel ve yönetim, IEC elektrik-elektronik-BT standartları','ISO Türkiye\'ye özeldir','Aynı kurumdur'],1,'27001 iki kurumun ortak komitesinin ürünüdür.'],
+['iso','ISO 27001\'in temel mantığını oluşturan üçlü sacayağı nedir?',['Donanım, yazılım, ağ','Risk yönetimi, kontrol mekanizmaları, sürekli iyileştirme','Şifreleme, yetkilendirme, kimlik doğrulama','Politika, bütçe, insan kaynakları'],1,'BGYS\'nin kalbi: risk → kontrol → iyileştirme döngüsü.'],
+['iso','ISO 27001:2022 Ek A\'da kaç kontrol vardır?',['114','93','37','14'],1,'37 organizasyonel + 8 insan + 14 fiziksel + 34 teknolojik = 93. (114, eski 2013 sürümünün sayısıdır.)'],
+['iso','A.7.7 kontrolü hangi temaya aittir?',['Organizasyonel','İnsan','Fiziksel','Teknolojik'],2,'İlk hane 7 = fiziksel. A.7.7 temiz masa ve temiz ekrandır.'],
+['iso','"Banka bakiyesinin izinsiz değişmemesi" CIA\'nın hangi ilkesidir?',['Gizlilik','Bütünlük','Erişilebilirlik','İnkâr edememe'],1,'Bütünlük: veri yetkisiz değişmez, doğru ve tam kalır.'],
+['iso','PUKÖ döngüsünün "Kontrol et" aşamasında ne yapılır?',['Risk analizi','Eğitim verilir','Loglar incelenir, iç denetim yapılır','Açıklar kapatılır'],2,'Planla: risk analizi; Uygula: eğitim ve kontroller; Kontrol et: ölçüm ve denetim; Önlem al: düzeltici faaliyet.'],
+['parola','NIST SP 800-63B hangisini ÖNERMEZ?',['Uzun parolaya izin vermek','Sızıntı listesine karşı kontrol','90 günde bir zorunlu değişim','Boşluklu parolaya izin'],2,'Periyodik zorunlu değişim tahmin edilebilir desene (Yaz2025! → Sonbahar2025!) yol açtığı için önerilmez.'],
+['parola','Hangisi MFA sayılmaz?',['Parola + FIDO2 anahtarı','Parola + parmak izi','Parola + güvenlik sorusu','PIN + authenticator uygulaması'],2,'Parola ve güvenlik sorusu ikisi de "bilinen" kategorisinde; MFA farklı kategori ister.'],
+['parola','Oltalamaya en dayanıklı (phishing-resistant) MFA hangisidir?',['SMS OTP','E-posta kodu','TOTP','FIDO2 / Passkey'],3,'FIDO2 imzası alan adına bağlıdır; sahte sitede çalışmaz.'],
+['parola','Birim değiştiren personelin eski yetkilerinin üstüne yenilerinin eklenmesine ne denir?',['Yanal hareket','Privilege creep (yetki birikmesi)','JIT erişim','Görevler ayrılığı'],1,'Doğrusu eski rolü kaldırıp yenisini vermek ve 6 ayda bir access review yapmaktır.'],
+['parola','İşten ayrılan personelin hesabına ilk anda ne yapılır?',['Hemen silinir','Pasife alınır, oturum ve tokenlar sonlandırılır','Yöneticisine şifresi verilir','Bir ay açık bırakılır'],1,'Silinmez, pasife alınır; silme saklama süresi dolunca yapılır.'],
+['parola','Ortak admin hesabının en temel zararı hangisidir?',['Disk dolması','İşlemi kimin yaptığının kanıtlanamaması (inkâr edememe kaybı)','Ekranın kilitlenmemesi','VPN yavaşlaması'],1,'Logda sadece "admin" yazar; izlenebilirlik ve hesap verebilirlik çöker.'],
+['parola','Okul parola standardına göre art arda kaç hatalı denemede hesap 15 dk kilitlenir?',['3','5','10','20'],1,'5 hatalı deneme → 15 dakika geçici kilit (kaba kuvvet koruması).'],
+['fiziksel','Tailgating nedir?',['Yetkili birinin ardından kart okutmadan kapıdan geçmek','Parola tahmin etmek','Kamera kaydını silmek','Ziyaretçi kartı basmak'],0,'"Kapıyı tutmak nezaket değil güvenlik açığıdır."'],
+['fiziksel','Yazıcıda unutulan çıktıya karşı en etkili teknik önlem?',['Yazıcıyı başka kata taşımak','Güvenli yazdırma (PIN veya kart)','Renkli kâğıt','Yüksek sesle söylemek'],1,'Secure Print: çıktı ancak kişi yazıcı başında kimliğini doğrulayınca basılır.'],
+['fiziksel','Kurye ziyaretçisi için doğru kural hangisi?',['Refakatle ofise alınır','Giriş alanında teslim alınır, içeri alınmaz','Sunucu odasına girebilir','Kartsız dolaşabilir'],1,'Kurye ve teslimat: giriş alanında teslim.'],
+['fiziksel','Sunucu odası erişiminde temel ilke nedir?',['Herkese açık erişim','En az yetki','Anahtarı kapıda bırakmak','Ziyaretçiye serbest giriş'],1,'Yetkili listesi en az yetki ilkesiyle tutulur ve düzenli gözden geçirilir.'],
+['fiziksel','Lab gözleminde bulgular nasıl önceliklendirildi?',['Alfabetik','Risk = olasılık × etki','Rastgele','Kişi sayısına göre'],1,'Sık görülen ve etkisi büyük olan önce düzeltilir.'],
+['byod','Roze\'nin telefonunu veri krizine dönüştüren üçlü hangisidir?',['Ekran kilidi yokluğu, ücretsiz VPN, ortak not','Açık oturumlar, bul/uzaktan silme yokluğu, ~4 gün gecikme','Eski telefon, bitmiş pil, kapanan kafe','Uzun toplantı, kısa mesai, hafta sonu'],1,'Telefonda ekran kilidi vardı; sorun açık oturumlar, uzaktan silme yokluğu ve gecikmeydi.'],
+['byod','BYOD\'un şirket açısından temel güvenlik zorluğu?',['Pil ömrü','Kişisel ve kurumsal verinin iç içe geçmesi ve şirketin sınırlı kontrolü','Cihaz maliyeti','Çalışanın cihazı sevmemesi'],1,'Sorun maliyet değil kontroldür.'],
+['byod','Kayıp cihaz müdahalesinde doğru sıra?',['Sil, kilitle, bildir','Önce kendin ara, bulamazsan bildir','Bildir, kilitle, oturumları kapat ve şifre değiştir, gerekirse sil, kaydet','Şifre değiştir, bir gün bekle, bildir'],2,'Hız önemli: önce bildirim ve kilit, sonra oturumlar, en son gerekirse silme ve kayıt.'],
+['byod','Küçük ekip için önerilen dengeli BYOD seçeneği?',['Kural yok','İş profili / ayrı alan','Tüm telefonun silinme yetkisi','Çalışanın tüm uygulamalarının izlenmesi'],1,'C seçeneği; olmuyorsa yazılı onaylı B.'],
+['ag','Kablosuz kartı izleme (monitor) moduna alan araç?',['netdiscover','airmon-ng','arpspoof','msfconsole'],1,'airmon-ng monitor mode; airodump-ng ile paketler dinlenir.'],
+['ag','Ağdaki aktif cihazların IP ve MAC adreslerini ARP ile bulan araç?',['macchanger','sslstrip','netdiscover','aircrack-ng'],2,'netdiscover IP, MAC ve donanım üreticisini listeler.'],
+['ag','MITM sırasında kurbanın interneti kesilmesin diye ne açılır?',['Monitor mode','HSTS','ip_forward','NetBIOS'],2,'Paketler gerçek hedefe iletilir, kurban fark etmez.'],
+['ag','HTTPS bağlantısını HTTP\'ye düşüren saldırı?',['DNS spoofing','SSLStrip','Fake auth','Reverse TCP'],1,'Savunması HSTS\'dir.'],
+['ag','ARP zehirleme ve SSLStrip\'e karşı en etkili ikili?',['WEP ve HTTP','Telnet ve FTP','DAI (statik ARP) ve HSTS','NetBIOS ve DNS'],2,'DAI switch\'te ARP paketlerini denetler, HSTS HTTPS\'i zorunlu kılar.'],
+['ag','Tarayıcıyı JavaScript kanca koduyla kontrol eden araç?',['BeEF','Airodump-ng','Sqlmap','Maltego'],0,'BeEF (Browser Exploitation Framework).'],
+['olay','universite.edu.tr.giris-dogrula.ru adresinin gerçek sahibi kimdir?',['universite.edu.tr','edu.tr','giris-dogrula.ru','universite'],2,'Alan adı sağdan okunur; baştaki tanıdık kelimeler sahibini değiştirmez.'],
+['olay','Oltalama linkine tıkladın. İlk yapılması gereken?',['Bilgisayarı kapatmak','İnternet bağlantısını kesmek','Maili silmek','Aynı cihazdan şifre değiştirmek'],1,'Bağlantıyı kes ama gücü kesme; RAM\'deki uçucu veri delil için gerekir.'],
+['olay','Oltalama sitesi nereye ihbar edilir?',['İhbar Web','USOM','VERBİS','Sulh ceza hâkimliği'],1,'İhbar Web 5651 m.8 katalog suçları içindir; oltalama USOM\'un konusudur.'],
+['olay','7545 sayılı Kanun\'a göre siber olay Başkanlığa ne zaman bildirilir?',['24 saat','72 saat','Gecikmeksizin (sabit saat yok)','30 gün'],2,'24/72 saat NIS2\'ye aittir; KVKK bildirimi ayrıca yapılır.'],
+['olay','Şüpheli maili Bilgi İşlem\'e iletirken neden "ek olarak (.eml)" iletilir?',['Daha hızlı gider','Başlık bilgileri (hangi sunucudan geldiği) korunur','Virüs temizlenir','Gönderene bildirim gider'],1,'Normal iletimde header bilgisi kaybolabilir.'],
+['olay','NIST SP 800-61 Rev.2 olay müdahale döngüsünde kaç aşama vardır?',['3','4','5','6'],1,'Hazırlık; tespit ve analiz; sınırlama-temizleme-kurtarma; olay sonrası. ISO 27035 aynı süreci 5 aşamada anlatır.'],
+['olay','Oltalama tatbikatında başarıyı en iyi hangi üçlü ölçer?',['Tıklama ↑, bildirme ↓, süre ↑','Tıklama ↓, bildirme oranı ↑, bildirme süresi ↓','Sadece tıklama oranı sıfır','Ceza alan kişi sayısı'],1,'Tıklama oranı sıfırlanmaz; hızlı ve yüksek bildirim ekibe erken uyarı verir.'],
+['olay','CEO dolandırıcılığı (BEC) için doğru olan?',['Mutlaka zararlı link içerir','Yönetici taklidiyle acil ödeme veya hediye kartı ister, çoğu zaman link yoktur','Sadece SMS ile gelir','Sadece rektörü hedefler'],1,'Rektör/dekan gibi yetkiliyi hedefleyen tür whaling\'dir.'],
+['kvkk','KVKK\'nın kanun numarası?',['5237','6698','6563','5651'],1,'5237 TCK, 5651 internet kanunu.'],
+['kvkk','Hangisi özel nitelikli kişisel veridir?',['Öğrenci numarası','E-posta','Araç plakası','Sağlık bilgisi'],3,'Sağlık, din, etnik köken, biyometrik özel niteliklidir.'],
+['kvkk','Sunuma göre kişiyi dolaylı belirleyen veri hangisidir?',['Ad-soyad','TC kimlik no','Ses kaydı','IP adresi'],3,'IP, telefon, e-posta, öğrenci no, plaka başka bilgiyle eşleşince kişiye ulaştırır.'],
+['kvkk','Acil durum için alınan veli numarasının dershane reklamına verilmesi hangi ilkeye aykırıdır?',['Saklama süresi','Amaçla bağlılık','Doğruluk ve güncellik','Güvenlik'],1,'Belirtilen amaç dışında kullanım.'],
+['kvkk','Kulüp başvuru formunda hangisini sormak ölçülülük ilkesine aykırıdır?',['Ad-soyad','Sınıf','İletişim','Ailenin gelir düzeyi'],3,'Amaç için gereken kadar veri istenir.'],
+['kvkk','Sınıf listesini WhatsApp grubunda paylaşma riskiyle ilgili doğru olan?',['Gruptan çıkınca dosya silinir','Liste grup dışına iletilemez','Gruptan çıkılsa bile dosya başkalarının cihazında kalır','Numaralar kötüye kullanılamaz'],2,'Paylaşılan veri geri alınamaz.'],
+['aydinlatma','Aydınlatma yükümlülüğü KVKK\'nın hangi maddesindedir?',['m.3','m.4','m.10','m.12'],2,'m.3 açık rıza tanımı, m.4 ilkeler, m.12 veri güvenliği.'],
+['aydinlatma','Açık rızanın üç unsuru hangisidir?',['Yazılı, noter onaylı, süresiz','Belirli konuya ilişkin, bilgilendirmeye dayalı, özgür iradeyle','Sözlü, genel, zorunlu','Sadece reşit, ücretli, kalıcı'],1,'Genel "her amaçla kabul ediyorum" ifadesi geçersiz yaklaşımdır.'],
+['aydinlatma','VERBİS kaydı için hangisi doğrudur?',['Kayıtlı olmak tüm işlemlerin hukuka uygun olduğunu kanıtlar','Kayıtlı olmak sistemin güvenli olduğunu kanıtlar','Sicil kaydıdır; tek başına hukuka uygunluğu kanıtlamaz','Kullanıcıdan izin alma sistemidir'],2,'VERBİS = Veri Sorumluları Sicil Bilgi Sistemi.'],
+['aydinlatma','Trendyol örneğinde sipariş teslimatı için hangisi doğrudur?',['Mutlaka açık rıza gerekir','Uygun başka hukuki şarta (sözleşme) dayanabilir, her işlem için açık rıza gerekmez','Hiç bilgi verilmez','Kampanya SMS izniyle aynı şeydir'],1,'Kampanya SMS\'i ise ayrıca izin ister.'],
+['kurul','Kurul kararlarında ihlal edildiği tespit edilen temel madde?',['KVKK m.4','KVKK m.10','KVKK m.12','KVKK m.18'],2,'m.12: veri güvenliğine ilişkin teknik ve idari tedbir yükümlülüğü.'],
+['kurul','Restoran zinciri kararında (2025/88) toplam ceza ve kalemleri?',['3.250.000 TL tek kalem','1.000.000 TL: 800.000 tedbir + 200.000 bildirim yapmama','500.000 TL','352 milyon TL'],1,'Bildirim yükümlülüğünün ihlali ayrı ceza kalemi oldu.'],
+['kurul','E-ticaret vakasındaki (2024/1385) saldırı türü?',['Fidye yazılımı','Hesap doğrulama (enumeration) ve bot korumasının aşılması','DDoS','Fiziksel hırsızlık'],1,'Sızmış e-posta listeleri satıcı portalında tek tek denendi; OTP de etkisizdi.'],
+['kurul','İki vakanın ortak dersi nedir?',['Tedbir olması yeterlidir','Tedbirin var olması değil fiilen etkili çalışması gerekir','Sadece büyük şirketler cezalandırılır','Bildirim isteğe bağlıdır'],1,'Vaka 1\'de OTP ve bot koruması vardı ama aşılabiliyordu.'],
+['kurul','KVK Kurulu kaç üyeden oluşur?',['5','7','9','11'],2,'TBMM ve Cumhurbaşkanı tarafından seçilen 9 üye.'],
+['k5651','Kafe, otel, şirket gibi Wi-Fi sunanlar 5651\'de hangi statüdedir?',['Erişim sağlayıcı','Yer sağlayıcı','İçerik sağlayıcı','Toplu kullanım sağlayıcı'],3,'Erişim yan hizmet olsa bile yükümlülük değişmez.'],
+['k5651','Toplu kullanım sağlayıcı trafik kayıtlarını ne kadar saklar?',['6 ay','1 yıl','2 yıl','5 yıl'],2,'24 ay, zaman damgalı ve değiştirilmediği ispatlanabilir şekilde.'],
+['k5651','ESB üzerinden iletilen engelleme kararı en geç kaç saatte uygulanır?',['1','4','24','72'],1,'Erişim sağlayıcı yükümlülüğü.'],
+['k5651','Kişilik hakları ihlalinde erişim engelleme kararını kim verir (m.9)?',['BTK doğrudan','Sulh Ceza Hâkimliği','Savcı','Mülki amir'],1,'m.8 katalog suçlar BTK; m.9/A özel hayatta acilde BTK Başkanı.'],
+['k5651','Yer sağlayıcının içerik sorumluluğu nasıldır?',['Tüm içeriği önceden denetler','İçeriği önceden kontrol etmez; bildirimle haberdar olunca kaldırır (uyar-kaldır)','Hiçbir sorumluluğu yoktur','Sadece ücretli içerikten sorumludur'],1,'İlke: kontrol yok; istisna: uyar-kaldır.'],
+['k5651','Log tutmayan kafede suç işlenirse ne olur?',['Hiçbir şey','Hat sahibi şüpheli olur, ispat yükü işletmeye geçer, CMK 134 ile cihazlara el konulabilir','Sadece müşteri aranır','BTK ödül verir'],1,'"Log tutmak izlemek değil, kendini ispatlamaktır."'],
+['k5651','5651 loglarında saklanan nedir?',['Ziyaret edilen sayfaların tam içeriği','Mesaj içerikleri','IP, MAC ve zaman eşleşmesi gibi erişim verisi','Kullanıcının parolaları'],2,'İçerik değil, erişim/trafik verisi.'],
+['tck','Şifresini bildiği eşinin e-postasına girip hiçbir şey değiştirmeden okuyan kişi?',['TCK 244/2','TCK 243/1','TCK 245/1','Suç yok'],1,'Yargıtay 2016/10731 K.: şifreyi bilmek izin değildir.'],
+['tck','Ekip arkadaşının hesap şifresini değiştirip onu bir hafta dışarıda bırakmak?',['243/1','244/1','244/2','245/2'],2,'Veriyi erişilmez kılmak 244/2\'dir.'],
+['tck','Okul sisteminde notunu 45\'ten 85\'e çıkaran öğrenci?',['243/1','243/2','244/2','245/3'],2,'Sadece girmek değil, veriyi değiştirmek var.'],
+['tck','Girmeden kafedeki ağ trafiğini dinlemek?',['243/1','243/4','244/1','Suç değil'],1,'Veri nakillerini teknik araçla izlemek: 1–3 yıl.'],
+['tck','ATM\'de unutulan kart ve açık oturumdan para çekmek (CGK 2026/28 K.)?',['Hırsızlık (141)','TCK 245/1','TCK 243/1','Suç yok'],1,'Kartın fiziksel alınması şart değil; kart suçu hırsızlığa göre özel kuraldır.'],
+['tck','Sahte kartı satın alıp hiç kullanmayan kişi?',['Suç yok','245/1','245/2','245/3'],2,'245/2\'de satın almak veya kabul etmek tek başına suçtur.'],
+['tck','TCK 245/4 şahsi cezasızlık hangi durumda uygulanır?',['Ayrı evde yaşayan kardeşin kartı','Aynı konutta yaşayan kardeşin kartı (245/1)','Sahte kart üretimi','Kamu sistemine saldırı'],1,'Sadece 245/1 fiillerinde ve kanundaki yakınlık ilişkilerinde.'],
+['tck','244/3 artırımı hangi sistemde uygulanmaz?',['Banka','Belediye','Büyük özel holding','Kredi kurumu'],2,'Sadece banka, kredi kurumu ve kamu sistemleri.'],
+['tck','Kovuşturma başlamadan zararı tamamen gideren 245/1 failine ne olur?',['Suç ortadan kalkar','Ceza üçte ikiye kadar indirilebilir','Ceza artar','Hiçbir etkisi yoktur'],1,'245/5 etkin pişmanlık; cezasızlık değil indirim.'],
+['cmk','Bilgisayarlarda arama, kopyalama ve el koymayı düzenleyen CMK maddesi?',['CMK 100','CMK 125','CMK 134','CMK 150'],2,'Klasik arama CMK 116 vd.'],
+['cmk','Gecikmesinde sakınca olan hâlde savcının CMK 134 kararı ne zaman hâkim onayına sunulur?',['24 saat içinde','48 saat içinde','72 saat içinde','1 hafta içinde'],0,'Hâkim de en geç 24 saatte karar verir; onay yoksa kopyalar derhâl imha edilir.'],
+['cmk','Yazma engelleyici (write blocker) ne işe yarar?',['Kaynak diske veri yazılmasını önler','İnterneti hızlandırır','Dosyaları siler','Şifreleri bulur'],0,'Orijinal medyanın değişmemesini sağlar.'],
+['cmk','İmajın hash değerinin orijinalle eşleşmesi neyi destekler?',['Bilgisayarın yeni olduğunu','Delilin kesin hukuka uygun alındığını','Verilerin bütünlüğünün korunduğunu','Dosyaların zararsız olduğunu'],2,'Hukuka uygunluğu tek başına kanıtlamaz.'],
+['cmk','Bilgisayar kapalıysa uzman ne yapmalıdır?',['Hemen açmalı','Diski biçimlendirmeli','Gelişigüzel kurcalamalı','Durumu değerlendirip uygun usule göre hareket etmeli'],3,'Kapalı cihaz içeriğe bakmak için gelişigüzel açılmaz.'],
+['cmk','Hukuka aykırı yolla elde edilen delillerin reddini düzenleyen hüküm?',['CMK 134/5','CMK 206/2-a','TCK 243','KVKK m.12'],1,'Usule aykırı toplanan dijital delil kullanılamaz.'],
+['cmk','Uzaktan silmeyi önlemek için el konulan telefon nereye konur?',['Antistatik poşete','Faraday torbasına','Buzdolabına','Şarja'],1,'Faraday torbası sinyali keser; alternatif uçak modu.']
+];
+
+const S='sya207-done';
+let done={};try{done=JSON.parse(localStorage.getItem(S)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(S,JSON.stringify(done))}catch(e){}};
+
+const nav=document.getElementById('nav');
+nav.innerHTML=T.map(t=>`<a href="#${t[0]}">${t[1]}</a>`).join('')+'<a href="#karisanlar">Karışanlar</a><a href="#klasik">Klasik sorular</a><a href="#testler">Testler</a>';
+
+function chips(){
+ ['c1','c2','c3'].forEach(c=>{document.getElementById(c).innerHTML=T.filter(t=>t[2]===c).map(t=>`<a href="#${t[0]}" class="${done[t[0]]?'done':''}">${t[1]}</a>`).join('')});
+ const n=T.filter(t=>done[t[0]]).length;
+ document.getElementById('pc').textContent=n;
+ document.getElementById('pb').style.width=(n/T.length*100)+'%';
+}
+document.querySelectorAll('[data-done]').forEach(cb=>{
+ cb.checked=!!done[cb.dataset.done];
+ cb.addEventListener('change',()=>{done[cb.dataset.done]=cb.checked;save();chips()});
+});
+chips();
+
+const name=id=>(T.find(t=>t[0]===id)||[])[1]||'';
+function qhtml(q,i,src){
+ return `<div class="q" data-a="${q[3]}">${src?`<div class="src">${name(q[0])}</div>`:''}<p>${i+1}. ${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button type="button" data-j="${j}">${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><div class="ex" hidden><b>Doğru: ${String.fromCharCode(65+q[3])}.</b> ${q[4]}</div></div>`;
+}
+let sc=[0,0],mode='mix';
+const scEl=document.getElementById('sc');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const modes=[['mix','Karışık 20'],['all','Tüm sorular',Q.length]].concat(T.map(t=>[t[0],t[1],Q.filter(q=>q[0]===t[0]).length]));
+const pick=document.getElementById('pick');
+pick.innerHTML=modes.map(m=>`<button type="button" data-m="${m[0]}" aria-pressed="false">${m[1]}${m[2]?` <small>${m[2]}</small>`:''}</button>`).join('');
+function run(m){
+ mode=m;
+ let qs=m==='mix'?shuf(Q).slice(0,20):m==='all'?shuf(Q):Q.filter(q=>q[0]===m);
+ const lab=modes.find(x=>x[0]===m)[1];
+ document.getElementById('qm').textContent=lab+': '+qs.length+' soru';
+ document.getElementById('ex').innerHTML=qs.map((q,i)=>qhtml(q,i,m==='mix'||m==='all')).join('');
+ pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ sc=[0,0];scEl.textContent='0 / 0';
+}
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b){run(b.dataset.m);document.getElementById('qm').scrollIntoView({block:'start'})}});
+document.getElementById('again').addEventListener('click',()=>{run(mode);document.getElementById('qm').scrollIntoView({block:'start'})});
+run('mix');
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.q button');if(!b)return;
+ const box=b.closest('.q');if(box.dataset.done)return;
+ box.dataset.done=1;
+ const a=+box.dataset.a,j=+b.dataset.j;
+ box.querySelectorAll('button').forEach((x,k)=>{if(k===a)x.classList.add('ok');else if(k===j)x.classList.add('no')});
+ box.querySelector('.ex').hidden=false;
+ if(box.closest('#ex')){sc[1]++;if(j===a)sc[0]++;scEl.textContent=sc[0]+' / '+sc[1]}
+});
+}
+</script>
+</body>
+</html>

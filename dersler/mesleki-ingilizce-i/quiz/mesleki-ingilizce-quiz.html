@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesleki İngilizce Quiz Hazırlık</title>
+<meta name="description" content="7 haftalık nottan 20 soruluk 3 deneme">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and focused
+   IDEA an exam answer sheet (optik form) with a blue pen
+   PICTURE the live answer-sheet bubble grid: 20 bubbles filling green/red as you answer
+   COLOUR paper white, ink black, cobalt pen blue leads, highlighter yellow accent; green/red only for results
+   TYPE Archivo 800 + Inter
+   LAYOUT top band: title, test tabs, answer sheet + score; then one column of questions; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--paper:light-dark(#f4f6fb,#161b23);--ink:light-dark(#14161a,#e9edf3);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#dfe3ec,#2a313d);--blue:light-dark(#1f4fd8,#7ea1ff);--blueSoft:light-dark(#e6edff,#1b2645);--hi:#ffe14d;--ok:light-dark(#11804a,#4fd18b);--okBg:light-dark(#e3f6ec,#12301f);--bad:light-dark(#c62828,#ff7a72);--badBg:light-dark(#fde8e7,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.wrap{max-width:1100px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
+.head p{margin:8px 0 0;opacity:.88;max-width:60ch}
+.tabs{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+.tab{border:0;background:rgba(255,255,255,.14);color:#fff;padding:12px 20px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab small{font-weight:500;opacity:.75;margin-left:6px}
+.sheet{background:var(--bg);padding:24px max(5vw,16px) 8px}
+.sheetIn{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px 8px}
+.bub{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:2px}
+.bub span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bub i{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);display:block;transition:background .25s,border-color .25s}
+.bub.ok i{background:var(--ok);border-color:var(--ok)}
+.bub.bad i{background:var(--bad);border-color:var(--bad)}
+.score{text-align:right}
+.score b{font-family:Archivo,sans-serif;font-size:clamp(44px,6vw,64px);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.score .sub{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:8px;margin-top:10px;overflow:hidden;width:180px;margin-left:auto}
+.bar div{height:100%;background:var(--blue);width:0;transition:width .3s}
+.tools{max-width:1100px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.tools .legend{display:flex;gap:16px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.tools .legend em{font-style:normal;display:inline-flex;gap:6px;align-items:center}
+.tools .legend em::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px}
+.btn.on{background:var(--blueSoft);border-color:var(--blue);color:var(--blue)}
+@media(max-width:700px){.sheetIn{grid-template-columns:minmax(0,1fr)}.score{text-align:left;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.bar{margin-left:0;width:100%}.grid{gap:8px 4px}.bub i{width:28px;height:28px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Mesleki İngilizce</h1>
+    <p>7 haftalık ders notu ve soru bankasından karışık 3 deneme. Sorular İngilizce, açıklamalar Türkçe.</p>
+   </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+ </div>
+</header>
+<section class="sheet">
+ <div class="sheetIn">
+  <div class="grid" id="grid" aria-label="Cevap kâğıdı"></div>
+  <div class="score"><b id="sc">0/0</b><span class="sub" id="sub">20 sorudan 0'ı cevaplandı</span><div class="bar"><div id="bar"></div></div></div>
+ </div>
+ <div class="tools">
+  <div class="legend"><em style="--c:var(--ok)">Doğru</em><em style="--c:var(--bad)">Yanlış</em><em style="--c:var(--line)">Boş</em></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="onlyBad">Sadece yanlışları göster</button><button class="btn" id="retry">Yanlışları yeniden çöz</button><button class="btn" id="reset">Testi sıfırla</button></div>
+ </div>
+</section>
+
+<style>
+main{padding:8px max(5vw,16px) 56px}
+.qs{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.q{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg);scroll-margin-top:16px}
+.q.hide{display:none}
+.qh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.qn{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:var(--blue)}
+.tag{font-size:13px;color:var(--mute);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.qt{font-weight:600;font-size:17px;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.op{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:48px;transition:border-color .15s,background .15s}
+.op:hover:not(:disabled){border-color:var(--blue);background:var(--blueSoft)}
+.op:disabled{cursor:default}
+.op .L{width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--blue)}
+.op.ok{border-color:var(--ok);background:var(--okBg)}
+.op.ok .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.bad{border-color:var(--bad);background:var(--badBg)}
+.op.bad .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.op.dim{opacity:.6}
+.ex{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15.5px}
+.ex.okx{background:var(--okBg);border-left:4px solid var(--ok)}
+.ex.badx{background:var(--badBg);border-left:4px solid var(--bad)}
+.ex strong{display:block;margin-bottom:2px}
+.ex .ans{color:var(--ok);font-weight:600}
+.end{max-width:820px;margin:28px auto 0;border-radius:16px;padding:22px 24px;background:var(--paper);border:1px solid var(--line)}
+.end h2{font-size:28px;margin-bottom:6px}
+.end p{margin:4px 0}
+.end .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.end .jump button{border:1px solid var(--bad);color:var(--bad);background:var(--bg);border-radius:8px;min-width:44px;min-height:40px;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+</style>
+<main>
+ <div class="qs" id="qs"></div>
+ <div class="end" id="end"></div>
+</main>
+
+<script>
+{
+const D=[
+[ // TEST 1
+{t:"Week 1 · Computers & You",q:"What are the four basic operations of the information-processing cycle, in the correct order?",o:["Input, processing, output, storage","Processing, input, storage, output","Input, storage, processing, output","Storage, input, output, processing"],e:"Bilgi işleme döngüsü (information-processing cycle): input (giriş) → processing (işlem) → output (çıktı) → storage (depolama). Bilgisayar bu dört işlemi yapabilen cihaz olarak tanımlanır."},
+{t:"Q&A · Network Security",q:"A hospital's patient system goes down for six hours and doctors cannot reach any records. Which principle of the CIA Triad has failed?",o:["Availability","Confidentiality","Integrity","Authentication"],e:"CIA Triad: Confidentiality (gizlilik, yalnızca yetkililer erişir), Integrity (bütünlük, veri değiştirilmez), Availability (erişilebilirlik, ihtiyaç anında ulaşılabilir). Sisteme ulaşılamaması Availability ihlalidir; DDoS saldırıları da bunu hedefler."},
+{t:"Week 2 · System Unit",q:"What is the smallest piece of data a computer can work with, and how many of them make one byte?",o:["A bit; eight bits make one byte","A byte; eight bytes make one bit","A bit; four bits make one byte","A character; sixteen characters make one byte"],e:"Bilgisayar yalnızca 0 ve 1 (binary) ile çalışır. En küçük veri birimi bit'tir (on/off, 0/1). 8 bit = 1 byte ve bir byte bir karakteri temsil eder."},
+{t:"Week 3 · Input/Output & Storage",q:"Hard disks record data on concentric bands called tracks, which are divided into sectors. What is a group of two or more sectors called?",o:["A cluster","A partition","A platter","A pit"],e:"Track (iz) → sector (sektör) → cluster (küme, iki veya daha fazla sektör). Partition ise diskin ayrı bir disk gibi ayrılmış bölümüdür; pit ise optik disklerdeki çukurdur (binary 0)."},
+{t:"Q&A · OSI, TCP/UDP, DHCP, DNS",q:"DHCP assigns dynamic IP addresses through a four-step process. What are these steps?",o:["Discover, Offer, Request, Acknowledge (DORA)","SYN, SYN-ACK, ACK, FIN","Ping, Echo, Reply, Close","Identify, Authorize, Allocate, Terminate"],e:"DHCP kiralama süreci DORA'dır: Discover → Offer → Request → Acknowledge. SYN, SYN-ACK, ACK ise TCP'nin üçlü el sıkışmasıdır (three-way handshake)."},
+{t:"Week 4 · System Software",q:"During start-up, what is the purpose of the power-on self-test (POST)?",o:["To check that the computer and its peripheral devices are working properly","To load the user's desktop icons","To install the latest Windows updates","To ask the user for a user name and password"],e:"Açılışın 2. adımıdır. POST başarısız olursa bip sesi gelir, ekranda hata mesajı çıkar ve bilgisayar durur. 1. adım BIOS'un belleğe yüklenmesidir; kullanıcı doğrulama ise 6. ve son adımdır."},
+{t:"Week 5 · Application Software",q:"Which type of software lets you try the program first, and if you like it, you pay for it and continue using it?",o:["Shareware","Freeware","Public domain software","Commercial software"],e:"Commercial: kullanmadan önce satın alınır (Microsoft Office). Shareware: önce dene, beğenirsen öde. Freeware: başkasına satmamak şartıyla ücretsizdir. Public domain: kullanıcı değiştirebilir veya satabilir."},
+{t:"Week 6 · Internet & Web",q:"What are the parts of a complete URL?",o:["Protocol (HTTP), domain name, path, and resource name","IP address, MAC address, and port","User name, host name, and top-level domain","Browser name, plug-in, and history list"],e:"URL (Uniform Resource Locator) bir İnternet kaynağının türünü ve konumunu belirtir: protokol + alan adı + yol + kaynak adı. Kullanıcı adı + e-posta servisi + üst düzey alan adı ise e-posta adresinin parçalarıdır."},
+{t:"Q&A · Phishing & Defense",q:"An attacker registers 'gooogle.com' hoping users will mistype the real address. What is this technique called?",o:["Typosquatting","Whaling","Vishing","Sandboxing"],e:"Typosquatting: yaygın yazım hatalarıyla alan adı kaydetmek. Whaling: CEO/CFO gibi üst düzey yöneticileri hedeflemek. Vishing: telefonla oltalama. Sandboxing: şüpheli link/eki izole ortamda açıp davranışını gözlemlemek (bir savunma tekniği)."},
+{t:"Week 7 · Networks",q:"What is the main difference between a router and a switch?",o:["A router connects two or more networks and chooses the best route; a switch forwards data between nodes within a single network","A router only works wirelessly; a switch only works with cables","A switch connects the LAN to the Internet; a router connects printers","There is no difference; they are two names for the same device"],e:"Router: iki veya daha fazla ağı bağlar, verinin en iyi yolunu belirler (OSI Katman 3, IP adresi). Switch: tek bir ağ içinde düğümler arasında veriyi filtreleyip doğru porta iletir (Katman 2, MAC adresi)."},
+{t:"Week 1 · Computers & You",q:"What is the difference between data and information?",o:["Data is raw, unorganized facts; information is processed, organized data","Data is stored only on paper; information is stored only on computers","Information is the input; data is the output","There is no difference between them"],e:"Data (veri): ham, düzenlenmemiş gerçekler; giriş aşamasında bilgisayara girilir. Information (bilgi): işlenmiş, düzenlenmiş veri; işlem (processing) aşamasında CPU veriyi bilgiye dönüştürür."},
+{t:"Week 2 · System Unit",q:"The control unit manages the four-step machine cycle. What are the steps, in order?",o:["Fetch, decode, execute, store","Input, process, output, store","Decode, fetch, store, execute","Boot, load, run, shut down"],e:"Fetch: komutu bellekten getirir. Decode: programın ne istediğini çözer. Execute: istenen işlemi yapar. Store: sonucu bir register'a kaydeder. CPU'nun iki ana parçası Control Unit ve ALU'dur."},
+{t:"Q&A · Ethical Hacking",q:"What is the first phase of a penetration test?",o:["Reconnaissance","Scanning","Gaining access","Reporting"],e:"Sızma testi aşamaları: Reconnaissance (keşif/bilgi toplama) → Scanning (tarama, ör. Nmap) → Gaining access (erişim) → Maintaining access (erişimi koruma) → Reporting. Rapor en önemli çıktıdır: neyin yanlış olduğunu ve nasıl düzeltileceğini gösterir."},
+{t:"Week 3 · Input/Output & Storage",q:"Which statement about laser printers compared with inkjet printers is correct?",o:["Laser printers are faster and cost less per page for black-and-white printing","Laser printers are impact printers and are very noisy","Inkjet printers are faster but have poor print quality","Laser printers can only print in color"],e:"Inkjet: ucuz, profesyonel renkli çıktı ama yavaş. Laser: elektrostatik teknoloji, daha hızlı, siyah-beyaz sayfa maliyeti düşük; renkli laser yazıcılar hâlâ pahalı. İkisi de nonimpact'tir; impact olan dot-matrix'tir."},
+{t:"Week 4 · System Software",q:"When RAM is full, copies of pages are temporarily stored in a special hard-disk file. What is this file called, and what is the transfer process called?",o:["Swap file; paging","Buffer; booting","Registry; defragmenting","Cache; pipelining"],e:"Virtual memory, RAM'i genişletmek için hard diskin bir kısmını kullanır. Sabit boyutlu birimlere page denir; RAM dolunca sayfalar swap file'a yazılır, RAM ile disk arasındaki bu aktarıma paging denir. Paging bilgisayarı yavaşlatır; bu yüzden RAM eklemek performansı artırmanın en iyi yoludur."},
+{t:"Q&A · Software Security",q:"How can developers prevent SQL injection attacks?",o:["Use parameterized queries and input validation","Buy a faster database server","Add more images to the login page","Use a shorter website address"],e:"SQL injection: saldırgan giriş kutusuna SQL kodu yazarak parolasız giriş yapar. Önlem: parametreli sorgular (parameterized queries) ve girdi denetimi. OWASP Top 10 (2025) listesinde 1 numara Broken Access Control'dür."},
+{t:"Week 5 · Application Software",q:"Which image format uses lossy compression for complex images such as photographs?",o:["JPEG","GIF","PNG","BMP"],e:"Lossless (kayıpsız): bilgi silinmez; GIF (basit görüntüler, web) ve PNG (patentsiz GIF alternatifi). Lossy (kayıplı): bazı bilgiler silinir ama genelde fark edilmez; JPEG (karmaşık görüntüler). BMP'de sıkıştırma isteğe bağlıdır, dosyalar büyüktür; TIFF yayıncılıkta kullanılır."},
+{t:"Week 6 · Internet & Web",q:"Individuals buying and selling items to each other on eBay is an example of which type of e-commerce?",o:["Consumer-to-Consumer (C2C)","Business-to-Business (B2B)","Business-to-Consumer (B2C)","Government-to-Citizen (G2C)"],e:"B2B: bir işletme diğer işletmelere İnternet üzerinden tedarik sağlar. C2C: bireyler arası ticaret (eBay). B2C: fiziksel mağaza yerine online alışveriş (Amazon)."},
+{t:"Week 7 · Networks",q:"Which statement describes a peer-to-peer (P2P) network?",o:["Files are shared without a file server; it suits small offices of about 10 computers, but security is weak","It needs a dedicated file server and a network operating system","It does not slow down even with heavy use","It is the best choice for very large organizations"],e:"P2P: dosya sunucusu yok, kurulumu kolay, NOS gerekmez, en fazla ~10 bilgisayarlı ev/küçük ofis için uygun; çok kullanıcıda yavaşlar ve güvenliği zayıftır. Client/server ağlar ise bir veya daha fazla dosya sunucusu kullanır ve yoğun kullanımda yavaşlamaz."},
+{t:"Q&A · Network Security",q:"What is the difference between an IDS and an IPS?",o:["An IDS monitors and alerts; an IPS can also automatically block detected threats","An IDS encrypts files; an IPS creates backups","An IDS manages passwords; an IPS manages e-mail accounts","Both are types of ransomware"],e:"IDS (Intrusion Detection System): trafiği izler ve uyarır. IPS (Intrusion Prevention System): tespit ettiği tehdidi otomatik olarak engelleyebilir. Firewall ise trafiği güvenlik kurallarına göre filtreler."}
+],
+[ // TEST 2
+{t:"Week 2 · System Unit",q:"What is cache memory?",o:["A small unit of fast memory built into the processor to improve performance; it is more expensive than RAM","Nonvolatile memory that contains start-up instructions","A portion of the hard disk used to extend RAM","A storage device with no moving parts"],e:"Cache: işlemciye yerleşik, RAM'den hızlı ve pahalı küçük bellek. Primary cache mikroişlemci çipinde, secondary cache devre kartındadır. ROM başlangıç komutlarını tutar (nonvolatile); diskin RAM'i genişletmesi virtual memory'dir."},
+{t:"Week 4 · System Software",q:"Which of the following is NOT one of the five basic functions of an operating system?",o:["Compressing files to speed up downloads","Starting the computer","Managing memory","Providing a user interface"],e:"İşletim sisteminin beş işlevi: bilgisayarı başlatmak, uygulamaları yönetmek, belleği yönetmek, giriş/çıkış aygıt mesajlarını işlemek, kullanıcı arayüzü sağlamak. Dosya sıkıştırma bir system utility (yardımcı program) işidir."},
+{t:"Q&A · OSI, TCP/UDP, DHCP, DNS",q:"Which OSI layer handles physical (MAC) addressing, framing, and node-to-node communication?",o:["Data Link Layer","Physical Layer","Network Layer","Transport Layer"],e:"OSI modelinin 7 katmanı vardır. Katman 2 Data Link: MAC adresleme ve framing; switch bu katmanda çalışır. Katman 3 Network: IP adresleme ve yönlendirme; router bu katmanda çalışır."},
+{t:"Week 6 · Internet & Web",q:"What is the relationship between the Internet and the World Wide Web?",o:["The Web is a portion of the Internet; the Web contains the information and the Internet transports it","They are exactly the same thing","The Internet is a portion of the Web","The Web transports data and the Internet stores Web pages"],e:"İnternet, aynı veri alışveriş yöntemlerini (TCP/IP) kullanan küresel bilgisayar ve ağ sistemidir. Web (WWW) milyarlarca hipermetin belgesinden oluşur ve bilgiyi taşımak için İnternet'i kullanır."},
+{t:"Week 7 · Networks",q:"Why is packet switching used for computer communication instead of circuit switching?",o:["It divides messages into packets that are reassembled on receipt, so it is more efficient and less expensive","It creates a dedicated end-to-end physical circuit for each session","It is used by the public switched telephone network","It sends each message as one unbroken block"],e:"Circuit switching: telefon ağında (PSTN) uçtan uca fiziksel devre ve doğrudan bağlantı. Packet switching: mesajı paketlere böler, paketler bağımsız yönlendirilip alıcıda birleştirilir; daha verimli ve ucuzdur."},
+{t:"Week 3 · Input/Output & Storage",q:"Which statement correctly compares memory (RAM) and storage?",o:["Storage keeps data when the power is off and is less expensive than memory","Memory keeps data when the power is off","Storage is faster than memory","Memory is cheaper and has more capacity than storage"],e:"RAM geçicidir (volatile), elektrik kesilince veri kaybolur. Storage (mass, auxiliary veya secondary storage) veriyi korur, bellekten ucuz ve daha yavaştır ama kapasitesi daha büyüktür. Hard disk secondary, RAM primary storage sayılır."},
+{t:"Q&A · Phishing & Defense",q:"Which e-mail authentication control uses a cryptographic digital signature to ensure the message was not changed?",o:["DKIM","SPF","DMARC","EDR"],e:"SPF: alan adı adına hangi sunucuların mail gönderebileceğini belirtir. DKIM: kriptografik imza ile mailin bütünlüğünü sağlar. DMARC: doğrulamayı geçemeyen maile ne yapılacağını söyler (none / quarantine / reject; reject tamamen engeller). EDR uç nokta güvenliğidir."},
+{t:"Week 5 · Application Software",q:"What is the difference between a patch and a service pack?",o:["A patch is a small fix; a service pack (service release) is a large or major fix","A patch is a new program; a service pack is a trial version","A patch is free; a service pack is always a full new version","They are the same thing"],e:"Yazılım güncel tutulur (upgrading). Küçük düzeltmeler patch, büyük düzeltmeler service pack veya service release olarak adlandırılır. Sürüm numarasındaki ondalık kısım bakım sürümünü (maintenance release) gösterir."},
+{t:"Week 1 · Computers & You",q:"When certain jobs become obsolete because of computer technology, what is this called?",o:["Structural unemployment","Automation","Globalization","E-learning"],e:"Automation: insanların yerini makine ve bilgisayarların alması. Bilgisayar teknolojisi küreselleşmeye ve işlerin outsourcing'ine katkı sağladı. Structural unemployment: bazı mesleklerin modasının geçmesi."},
+{t:"Q&A · Ethical Hacking",q:"Which description fits a grey hat hacker?",o:["Hacks without permission, but usually means no harm","Always works with a signed contract","Only hacks their own computer","Is exactly the same as a white hat"],e:"Bir hacker'ı “etik” yapan şey izindir (permission). White hat izinli çalışır, black hat kötü niyetlidir, grey hat izinsiz girer ama genelde zarar vermek istemez. İzinsiz sisteme girmek TCK 243'e girer."},
+{t:"Week 2 · System Unit",q:"What is the word size of a CPU?",o:["The maximum number of bits the CPU can process at once","The number of characters in an instruction","The speed of the system clock in gigahertz","The physical size of the processor chip"],e:"Data bus, CPU'nun iç bileşenlerini bağlayan paralel kablolardır ve genişliği bit ile ölçülür. Word size, CPU'nun bir seferde işleyebildiği maksimum bit sayısıdır ve hangi işletim sistemi ve yazılımın çalışabileceğini belirler."},
+{t:"Week 6 · Internet & Web",q:"You want results containing exactly “network security policy”. Which search technique should you use?",o:["Phrase searching with quotation marks","An exclusion operator (−)","A wildcard symbol (*)","The Boolean operator OR"],e:"Phrase searching: tırnak içindeki ifade tam haliyle aranır. Inclusion (+): kriteri içerenler. Exclusion (−): kriteri hariç tutar. Wildcard (? ve *): sıfır veya daha fazla karakterin yerini tutar. Boolean: AND, OR, NOT."},
+{t:"Week 7 · Networks",q:"What does a wireless access point (WAP) do?",o:["It receives and transmits radio signals and joins wireless nodes to a wired network","It assigns IP addresses to computers","It stores program and data files for the network","It converts domain names into IP addresses"],e:"WAP, radyo sinyallerini alıp gönderir ve kablosuz düğümleri kablolu ağa bağlar. IP atamak DHCP'nin, alan adını IP'ye çevirmek DNS'in işidir. Dosya sunucusu (file server) program ve veri dosyalarını sağlar ve NOS'u barındırır."},
+{t:"Q&A · Software Security",q:"Hackers attack a flaw before the software developers know about it. What is this called?",o:["A zero-day attack","A brute-force attack","A DDoS attack","A phishing attack"],e:"Zero-day: geliştiricinin henüz haberi olmadığı, yamasız açığa yapılan saldırı. Software vulnerability yazılımdaki zayıflıktır; CVE bilinen bir açığın herkese açık kimlik numarasıdır. Güvenlik açığını düzeltmenin en ucuz zamanı tasarım aşamasıdır (Secure SDLC)."},
+{t:"Week 4 · System Software",q:"What is the first step when a computer starts (boots)?",o:["The BIOS instructions are loaded into memory","The kernel is loaded into memory","The user is authenticated","System utilities such as antivirus are loaded"],e:"Açılışın 6 adımı: 1) BIOS'u belleğe yükle 2) POST 3) İşletim sistemini yükle (BIOS kernel'ı belleğe yükler) 4) Sistem yapılandırmasını kontrol et (registry, sürücüler) 5) Sistem yardımcı programlarını yükle 6) Kullanıcıyı doğrula. Cold boot ve warm boot iki açılış türüdür."},
+{t:"Week 3 · Input/Output & Storage",q:"What controls the resolution (sharpness) of a monitor image?",o:["The number of pixels","The diagonal size of the screen","The thickness of the monitor","The type of video cable"],e:"Resolution görüntünün keskinliğidir ve piksel (picture element) sayısıyla belirlenir; HDTV 1920 x 1080 sunar. Monitör boyutu (size) ise çapraz ölçüdür. Kalite; boyut, görünür alan, çözünürlük ve tazeleme hızına bağlıdır."},
+{t:"Week 5 · Application Software",q:"Which type of program creates vector graphics that can be resized without distortion?",o:["Drawing programs","Paint programs","Image editors","Audio software"],e:"Paint programları bitmapped (raster) görüntüler oluşturur; bunlar piksel denen küçük noktalardan oluşur. Drawing programları vector graphics üretir; bozulmadan düzenlenip boyutlandırılabilir. Image editor'ler bitmap görüntüleri düzenler ama yeni görüntü oluşturamaz."},
+{t:"Q&A · Network Security",q:"What is the main difference between a virus, a worm, and a Trojan horse?",o:["A virus attaches to files, a worm spreads automatically, and a Trojan disguises itself as legitimate software","They all need a password to work","A worm only attacks mobile phones","A Trojan always deletes files immediately"],e:"Virus: başka dosyalara bulaşır. Worm: kendi kendine ağda yayılır. Trojan: meşru yazılım gibi görünerek kandırır. Ransomware dosyaları şifreleyip fidye ister; WannaCry (2017) buna örnektir."},
+{t:"Week 1 · Computers & You",q:"Software is divided into two main types. An operating system belongs to which type?",o:["System software","Application software","Hardware","Firmware only"],e:"Hardware, bilgisayarın fiziksel parçalarıdır. Software bilgisayara talimat veren programların tümüdür. System software bilgisayarın düzgün çalışmasını sağlar (işletim sistemi, utility'ler); application software ise iş yapmak için kullanılır (kelime işlemci, tablo)."},
+{t:"Q&A · OSI, TCP/UDP, DHCP, DNS",q:"What is the main operational difference between TCP and UDP?",o:["TCP is connection-oriented and reliable; UDP is connectionless and faster","UDP guarantees delivery; TCP drops missing packets","TCP works at Layer 7; UDP works at Layer 1","TCP is always encrypted; UDP is never encrypted"],e:"TCP: bağlantı odaklı, teslimatı takip eder, sıralar ve kayıp veriyi yeniden gönderir. UDP: bağlantısız ve daha hızlıdır, garanti vermez (canlı yayın ve oyunlarda tercih edilir). İkisi de OSI Katman 4'te (Transport) çalışır."}
+],
+[ // TEST 3
+{t:"Week 7 · Networks",q:"In TCP/IP, what is the role of IP (Internet Protocol)?",o:["It gives each Internet-connected computer a distinct identification: the IP address","It defines how computers exchange, control, and confirm messages","It connects wireless nodes to a wired network","It encrypts all traffic between two computers"],e:"TCP mesajların nasıl değiş tokuş edileceğini, kontrol edileceğini ve onaylanacağını tanımlar. IP her bilgisayara benzersiz bir kimlik (IP adresi) verir. TCP ve IP birlikte İnternet'in nasıl çalıştığını tanımlar."},
+{t:"Q&A · Phishing & Defense",q:"An attacker who stole a password keeps sending push notifications to the victim until they tap “Approve”. What is this attack called?",o:["MFA fatigue attack","Homograph attack","Reverse proxy phishing","Mass phishing"],e:"MFA fatigue (MFA bombardımanı): kullanıcı bıkıp onaylayana kadar sürekli onay bildirimi gönderilir. MFA farklı türden iki veya daha fazla doğrulama ister ama kullanıcı dikkatsiz onaylarsa aşılabilir. Zero Trust'ın ilkesi: “Never trust, always verify.”"},
+{t:"Week 5 · Application Software",q:"Which type of software can users modify or even sell?",o:["Public domain software","Freeware","Shareware","Copy-protected software"],e:"Freeware ücretsizdir ama başkasına satılamaz. Public domain'de kullanıcı yazılımı değiştirebilir veya satabilir. Copy-protected yazılımın iç süreci yetkisiz kopyayı engeller. Software license bir bilgisayara, site license belirli sayıda bilgisayara kurulum hakkı verir."},
+{t:"Week 4 · System Software",q:"Which operating system is open source, meaning its source code is available to users, and is powerful, free, and popular for Web servers?",o:["Linux","Mac OS X","Windows 7","MS-DOS"],e:"Linux açık kaynaktır, güçlü ve ücretsizdir, web sunucularında yaygınlaşmaktadır. UNIX preemptive multitasking'e sahiptir ama kullanımı zordur. Mac OS kararlı ve kolaydır. MS-DOS komut satırı arayüzlü bir işletim sistemidir."},
+{t:"Week 3 · Input/Output & Storage",q:"Which printer is an impact printer, used mostly for multipart forms, and is noisy with poor print quality?",o:["Dot-matrix printer","Laser printer","Inkjet printer","Thermal-transfer printer"],e:"Dot-matrix: impact yazıcıdır, dakikada 3.000 satır basabilir ama kalitesi düşük ve gürültülüdür. Thermal-transfer: ısı ile basar, mobil baskıda popülerdir. Plotter hareketli kalemlerle çizer ve harita yapımında kullanılır."},
+{t:"Q&A · Software Security",q:"Which exploit did the WannaCry ransomware (2017) use to spread between computers?",o:["EternalBlue, a Windows SMB flaw","A fake Wi-Fi network","A weak admin password","A broken USB driver"],e:"WannaCry, Windows SMB açığı EternalBlue ile yayıldı, dosyaları şifreleyip fidye istedi. Microsoft yamayı önceden yayımlamıştı ama birçok bilgisayar güncellenmemişti. Ders: güvenlik güncellemeleri (patch) bilinen açıkları kapatır; defense in depth birden fazla katman kullanır."},
+{t:"Week 2 · System Unit",q:"Which feature enables a CPU to perform more than one instruction per clock cycle?",o:["Superscalar architecture","Floating-point notation","Legacy technology","Character code"],e:"Superscalar: her saat döngüsünde birden fazla komut. Pipelining: aynı anda birden fazla komutu işleme hattı. Parallel processing: birden fazla işlemcinin aynı anda çalışması. Clock speed GHz ile ölçülür; genelde ne kadar yüksekse o kadar hızlıdır."},
+{t:"Week 6 · Internet & Web",q:"Which of the following shows that a shopping Web site is secure?",o:["The address starts with https:// and a locked padlock symbol is shown","The site has many pop-up advertisements","The site asks for your password by e-mail","The address ends with .com"],e:"Güvenli gezinme kuralları: malware'e karşı antivirüs ve antispyware kur, yalnızca meşru işletmelerden alışveriş yap, https:// ve kilit simgesi olan siteleri kullan, kimliğini koru, çocukları zararlı temastan koru."},
+{t:"Week 1 · Computers & You",q:"Which type of computer carries out very large processing jobs for large companies or government agencies?",o:["Mainframe","Netbook","Professional workstation","Smartphone"],e:"Bireyler için: PC, notebook, netbook (kablosuz web ve e-posta için küçük, ucuz), tablet, smartphone, workstation (teknik uygulamalar). Kurumlar için: server, minicomputer (küçük şirketler), mainframe (büyük şirketler ve devlet), supercomputer (son derece hızlı işlem)."},
+{t:"Q&A · Ethical Hacking",q:"In a black box penetration test, what does the tester know at the start?",o:["Nothing about the target","All of the source code","A normal user account and password","The network diagram and all passwords"],e:"Black box: test eden başlangıçta hiçbir şey bilmez (gerçek dış saldırgan gibi). White box'ta kaynak kod gibi tüm bilgiler verilir; grey box'ta kısmi bilgi (ör. normal kullanıcı hesabı) olur. Bug bounty programlarında şirketler açık bildiren hacker'ları ödüllendirir."},
+{t:"Week 7 · Networks",q:"Which of the following is an ADVANTAGE of networking, not a disadvantage?",o:["Reduced hardware costs","Loss of autonomy","Lack of privacy","Security threats"],e:"Avantajlar: donanım maliyetinin azalması, bilgi/veri/uygulama paylaşımı, veri yönetiminin merkezileşmesi, insanları bağlaması. Dezavantajlar: özerklik kaybı, mahremiyet eksikliği, güvenlik tehditleri, verimlilik kaybı."},
+{t:"Week 4 · System Software",q:"What does an incremental backup include?",o:["Only the files changed or added since the previous backup","All files and data on the hard disk","A mirror image of the entire hard drive","Only the operating system files"],e:"Full backup tüm dosya ve verileri içerir. Incremental backup yalnızca son yedekten beri değişen veya eklenen dosyaları içerir. Drive imaging tüm diskin ayna görüntüsünü alır. Önerilen düzen: bir full backup, ardından düzenli incremental backup'lar."},
+{t:"Q&A · OSI, TCP/UDP, DHCP, DNS",q:"Which topology is the most reliable and fault-tolerant because every device connects to every other device?",o:["Mesh topology","Star topology","Bus topology","Ring topology"],e:"Mesh: her cihaz diğer tüm cihazlara bağlıdır; en güvenilir ve hataya dayanıklı topolojidir. Star: merkezde bir switch vardır, modern ev ve ofis Ethernet LAN'ında tipiktir. Bus: tek omurga kablo, aynı anda tek düğüm gönderebilir. Ring: günümüzde pek kullanılmaz."},
+{t:"Week 6 · Internet & Web",q:"Internet Relay Chat (IRC) lets users join chat groups. What are these groups called?",o:["Channels","Newsgroups","Threads","Portals"],e:"IRC sohbet gruplarına channel denir. Usenet, tek bir konuya ayrılmış newsgroup'lardan oluşur; bir konudaki yorum dizilerine thread denir. Spimming IM spam'idir; flame öfkeli mesajdır; netiquette İnternet görgü kurallarıdır."},
+{t:"Week 2 · System Unit",q:"Which of the following is NOT an example of legacy technology?",o:["USB port","Parallel port","Serial port","PS/2 port"],e:"Legacy technology, kullanımdan kalkmakta olan eski teknolojidir: parallel, serial, SCSI ve PS/2 portları. USB günümüzde kullanılan standart porttur; port, bilgisayara veri gönderip almak için kullanılan arayüzdür."},
+{t:"Week 3 · Input/Output & Storage",q:"Which statement about USB flash drives is correct?",o:["They use solid-state circuitry with no moving parts and do not require a device driver","They use laser beams to store data in pits and lands","They lose their data when the computer is turned off","They store data on magnetic tracks and sectors"],e:"Flash drive: solid-state devre, hareketli parça yok; flash bellek nonvolatile'dir ve veriyi çipte bloklar hâlinde saklar. Floppy ve Zip disklerin yerini almıştır, sürücü gerektirmez ve yalnızca aktif kullanımda değilken çıkarılmalıdır. Lazer, pit ve land optik disklere (CD/DVD/Blu-ray) aittir."},
+{t:"Q&A · Network Basics",q:"Which term describes the maximum amount of data that a connection can carry?",o:["Bandwidth","Latency","Throughput","Topology"],e:"Bandwidth: bağlantının taşıyabileceği maksimum veri miktarı. Latency: gecikme. Throughput: fiilen aktarılan veri miktarı. Topology: ağın fiziksel tasarımı. WAN = Wide Area Network; dünyanın en büyük WAN'ı İnternet'tir."},
+{t:"Week 5 · Application Software",q:"What is a beta version of software?",o:["Software in its final testing stages that may still contain bugs, often available for free","A version that can never be updated","The final, bug-free retail release","A small fix for a security problem"],e:"Beta sürümler son test aşamasındadır, hata (bug) içerebilir ve genelde ücretsiz erişilebilir. Time-limited trial ise ticari programların süreli deneme sürümüdür. System requirements bir programın ihtiyaç duyduğu minimum kaynakları belirtir."},
+{t:"Week 1 · Computers & You",q:"Which of these is a correct rule for using computer hardware safely?",o:["Use surge protectors and leave enough space for air circulation","Plug as many devices as possible into one outlet","Leave cables loose so they can move freely","Place the computer at the edge of the desk"],e:"Donanım kullanım kuralları: prizlere çok cihaz takma, surge protector (aşırı gerilim koruyucu) kullan, donanımı düşmeyeceği yere koy, hava sirkülasyonu için boşluk bırak, kabloları sabitle. Sorumlu kullanıcı e-atığı (e-waste) da doğru şekilde imha eder."},
+{t:"Q&A · Phishing & Defense",q:"A security team automatically isolates an infected laptop from the network. What are they mainly trying to prevent?",o:["Lateral movement","Typosquatting","Credential harvesting","Social engineering"],e:"Lateral movement (yanal hareket): saldırganın ele geçirdiği bir cihazdan ağdaki diğer sistemlere yayılması. Enfekte cihazı izole etmek bunu durdurur. IoC (Indicators of Compromise) ise kötü amaçlı IP'ler ve hash'ler gibi ipuçlarıyla kampanyaları izlemek için kullanılır."}
+]];
+
+const L="ABCD";
+const KEY="mesleki-ing-quiz-v1";
+let st={tab:0,ans:[{},{},{}],only:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ans)&&s.ans.length===3)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const seed=str=>{let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const order=(ti,qi)=>{let s=seed("s13t"+ti+"q"+qi)%2147483646+1;const a=[0,1,2,3];for(let i=3;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const $=id=>document.getElementById(id);
+const tabsEl=$("tabs"),gridEl=$("grid"),qsEl=$("qs"),endEl=$("end");
+
+function stats(ti){const a=st.ans[ti];let ok=0,n=0;for(const k in a){n++;if(a[k]===0)ok++}return{ok,n,bad:n-ok}}
+
+function renderTabs(){
+ tabsEl.innerHTML=D.map((_,i)=>{const s=stats(i);return `<button class="tab" role="tab" aria-selected="${i===st.tab}" data-t="${i}">Test ${i+1}<small>${s.n?s.ok+"/"+s.n:""}</small></button>`}).join("");
+}
+function renderGrid(){
+ const a=st.ans[st.tab];
+ gridEl.innerHTML=D[st.tab].map((_,i)=>{const v=a[i];const c=v===undefined?"":v===0?"ok":"bad";return `<button class="bub ${c}" data-j="${i}" aria-label="Soru ${i+1}"><i></i><span>${i+1}</span></button>`}).join("");
+ const s=stats(st.tab);
+ $("sc").textContent=s.ok+"/"+s.n;
+ $("sub").textContent=`20 sorudan ${s.n}'i cevaplandı · ${s.bad} yanlış`;
+ $("bar").style.width=(s.n/20*100)+"%";
+ $("onlyBad").classList.toggle("on",st.only);
+}
+function qHTML(ti,qi){
+ const q=D[ti][qi],ord=order(ti,qi),v=st.ans[ti][qi],done=v!==undefined;
+ const ops=ord.map((oi,pos)=>{
+  let c="";
+  if(done){if(oi===0)c="ok";else if(oi===v)c="bad";else c="dim"}
+  return `<button class="op ${c}" data-q="${qi}" data-o="${oi}" ${done?"disabled":""}><span class="L">${L[pos]}</span><span>${q.o[oi]}</span></button>`
+ }).join("");
+ let ex="";
+ if(done){
+  const cl=L[ord.indexOf(0)];
+  ex=v===0?`<div class="ex okx"><strong>Doğru!</strong>${q.e}</div>`
+   :`<div class="ex badx"><strong>Yanlış.</strong><span class="ans">Doğru cevap: ${cl}) ${q.o[0]}</span><br>${q.e}</div>`;
+ }
+ const hide=st.only&&v===0?" hide":"";
+ return `<article class="q${hide}" id="q${qi}"><div class="qh"><span class="qn">${qi+1}.</span><span class="tag">${q.t}</span></div><p class="qt">${q.q}</p><div class="opts">${ops}</div>${ex}</article>`;
+}
+function renderQs(){
+ qsEl.innerHTML=D[st.tab].map((_,i)=>qHTML(st.tab,i)).join("");
+ if(st.only&&!qsEl.querySelector(".q:not(.hide)"))qsEl.innerHTML+=`<p class="empty">Bu testte gösterilecek yanlış yok.</p>`;
+ renderEnd();
+}
+function renderEnd(){
+ const s=stats(st.tab);
+ if(s.n<20){endEl.innerHTML=`<p>Testi bitirmek için ${20-s.n} soru kaldı. Bitince sonuç ve yanlış listesi burada görünür.</p>`;return}
+ const bad=Object.keys(st.ans[st.tab]).filter(k=>st.ans[st.tab][k]!==0).map(Number).sort((a,b)=>a-b);
+ const pct=Math.round(s.ok/20*100);
+ const msg=pct>=85?"Çok iyi, quize hazırsın.":pct>=65?"İyi gidiyor; yanlışları bir daha oku.":"Yanlış konuları tekrar etmekte fayda var.";
+ const topics=[...new Set(bad.map(i=>D[st.tab][i].t))];
+ endEl.innerHTML=`<h2>Test ${st.tab+1} sonucu: ${s.ok}/20 (%${pct})</h2><p>${msg}</p>${bad.length?`<p>Tekrar edilecek konular: ${topics.join(", ")}</p><div class="jump">${bad.map(i=>`<button data-j="${i}">${i+1}</button>`).join("")}</div>`:"<p>Hiç yanlışın yok.</p>"}${st.tab<2?`<p style="margin-top:12px"><button class="btn" data-next>Test ${st.tab+2}'ye geç</button></p>`:""}`;
+}
+function renderAll(){renderTabs();renderGrid();renderQs()}
+
+function jump(i){if(st.only&&st.ans[st.tab][i]===0){st.only=false;renderAll()}const el=$("q"+i);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+
+tabsEl.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;st.tab=+b.dataset.t;save();renderAll()});
+gridEl.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b)jump(+b.dataset.j)});
+endEl.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b){jump(+b.dataset.j);return}if(e.target.closest("[data-next]")){st.tab++;save();renderAll();window.scrollTo({top:0,behavior:"smooth"})}});
+qsEl.addEventListener("click",e=>{
+ const b=e.target.closest(".op");if(!b||b.disabled)return;
+ const qi=+b.dataset.q,oi=+b.dataset.o;
+ st.ans[st.tab][qi]=oi;save();
+ const art=$("q"+qi);art.outerHTML=qHTML(st.tab,qi);
+ const nw=$("q"+qi);if(nw&&st.only&&oi===0)nw.classList.remove("hide");
+ renderTabs();renderGrid();renderEnd();
+});
+$("onlyBad").addEventListener("click",()=>{st.only=!st.only;save();renderAll()});
+$("retry").addEventListener("click",()=>{const a=st.ans[st.tab];for(const k in a)if(a[k]!==0)delete a[k];st.only=false;save();renderAll();const first=D[st.tab].findIndex((_,i)=>a[i]===undefined);if(first>=0)jump(first)});
+$("reset").addEventListener("click",()=>{st.ans[st.tab]={};st.only=false;save();renderAll();window.scrollTo({top:0,behavior:"smooth"})});
+
+renderAll();
+}
+</script>
+</body>
+</html>

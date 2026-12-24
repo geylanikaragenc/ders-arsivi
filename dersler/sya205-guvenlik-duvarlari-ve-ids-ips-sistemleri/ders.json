@@ -1,0 +1,22 @@
+{
+  "universite": "iau",
+  "ad": "Güvenlik Duvarları ve IDS/IPS Sistemleri",
+  "kod": "SYA205",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "vize",
+      "baslik": "IDS ve IPS vize notu",
+      "url": "https://drive.google.com/file/d/1a0QLeY2Hpl3VamQe-UzX5LSDoHMYu1Gz/view",
+      "aciklama": "Ders notu, PDF"
+    },
+    {
+      "tur": "odev",
+      "baslik": "Honeypot araştırması",
+      "url": "https://drive.google.com/file/d/1dvwLhP3k2QVyquvSuty8OnD9ISBoRrl9/view",
+      "aciklama": "Araştırma ödevi, son sürüm"
+    }
+  ]
+}

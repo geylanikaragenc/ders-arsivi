@@ -1,0 +1,28 @@
+{
+  "universite": "iu",
+  "ad": "İşletim Sistemlerine Giriş",
+  "kod": "",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders kitabı",
+      "url": "https://drive.google.com/file/d/1gvSjuKsT4_UW5o2CbvqD8EPpT11Lh1Q3/view",
+      "aciklama": "AUZEF ders kitabı, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Üniteler",
+      "url": "https://drive.google.com/drive/folders/1VR_sDZMmUPhm7AnxBd4jdjlS7VnBBq9W",
+      "aciklama": "Bütün ünite PDF’lerinin klasörü"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders sunumları",
+      "url": "https://drive.google.com/drive/folders/1bjStRskcniW6q34bfHkeTPvbm_r6XX1h",
+      "aciklama": "Sunumların klasörü"
+    }
+  ]
+}

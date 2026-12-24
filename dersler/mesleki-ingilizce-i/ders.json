@@ -1,0 +1,16 @@
+{
+  "universite": "iau",
+  "ad": "Mesleki İngilizce I",
+  "kod": "",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "quiz",
+      "baslik": "Quiz Hazırlık: İki Ders",
+      "url": "dersler/sya207-guvenlik-politikalari-ve-yasal-mevzuat/quiz/iki-ders-quiz.html",
+      "aciklama": "Mesleki İngilizce testleri de bu sayfada, SYA207 ile birlikte"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "universite": "iau",
+  "ad": "Kriptografi Temelleri",
+  "kod": "SYA203",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "vize",
+      "baslik": "Kriptografi Temelleri vize notu",
+      "url": "https://drive.google.com/file/d/1bVhph6XZj31c2gIUdkqqSKQ88j5WMJGR/view",
+      "aciklama": "Ders notu, PDF"
+    },
+    {
+      "tur": "odev",
+      "baslik": "Steganografi araştırması",
+      "url": "https://drive.google.com/file/d/1w63hPQPs3f1bNgRVeu5Y4tO34XCy1xao/view",
+      "aciklama": "Araştırma ödevi, son sürüm"
+    }
+  ]
+}

@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ders arşivi</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fbdce7'/%3E%3Cellipse cx='10' cy='16' rx='5' ry='8' fill='none' stroke='%23b3205c' stroke-width='2'/%3E%3Cellipse cx='22' cy='16' rx='6' ry='9' fill='%2326272b'/%3E%3C/svg%3E">
+<title>Ders defterim</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='2' fill='%231b3281'/%3E%3Crect x='4' y='2' width='5' height='28' fill='%23122358'/%3E%3Crect x='12' y='8' width='13' height='9' rx='1' fill='%23fff'/%3E%3Cpath d='M14 13l2 2 5-5' fill='none' stroke='%23d3262f' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site/stil.css">
 <script>try{const t=localStorage.getItem('arsiv:tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
-  <a class="ad" href="#" id="ad">Ders arşivi</a>
+  <a class="ad" href="#" id="ad">Ders defterim</a>
+  <nav class="uniler" id="uniler" aria-label="Üniversite"></nav>
   <div class="ara">
-    <label class="gizli" for="ara">Arşivde ara</label>
+    <label class="gizli" for="ara">Defterlerde ara</label>
     <input id="ara" type="search" placeholder="Ders, konu veya dosya ara" autocomplete="off" spellcheck="false">
   </div>
   <button class="dugme" id="dersEkle" type="button">Ders ekle</button>
-  <button class="dugme sade" id="tema" type="button">Koyu</button>
+  <button class="dugme sade" id="tema" type="button">Kara tahta</button>
 </header>
 <main id="icerik" tabindex="-1"></main>
 
@@ -26,7 +27,7 @@
   <div class="okuUst">
     <button class="dugme sade" id="okuKapat" type="button">Kapat</button>
     <div class="okuAd"><strong id="okuBaslik"></strong><span id="okuDers"></span></div>
-    <button class="isaretle" id="okuIsaret" type="button"><span class="balon" aria-hidden="true"></span><span class="yazi">Çalıştım</span></button>
+    <button class="isaretle" id="okuIsaret" type="button"><span class="tik" aria-hidden="true"></span><span class="yazi">Çalıştım</span></button>
     <button class="dugme sade" id="okuOnce" type="button">Önceki</button>
     <button class="dugme sade" id="okuSonra" type="button">Sonraki</button>
     <a class="dugme sade" id="okuYeni" target="_blank" rel="noopener">Yeni sekmede aç</a>
@@ -37,10 +38,11 @@
 <dialog id="dersFormu" aria-labelledby="formBaslik">
   <form method="dialog">
     <h2 id="formBaslik">Ders ekle</h2>
-    <p>Bilgileri doldur. GitHub hazır doldurulmuş olarak açılır, orada kaydettiğinde ders birkaç dakika içinde arşive eklenir.</p>
-    <label for="fAd">Dersin adı</label><input id="fAd" required placeholder="Diferansiyel Denklemler">
+    <p>Bilgileri doldur. GitHub hazır doldurulmuş olarak açılır, orada kaydettiğinde ders birkaç dakika içinde rafa eklenir.</p>
+    <label for="fUni">Üniversite</label><select id="fUni" required></select>
+    <label for="fAd">Dersin adı</label><input id="fAd" required placeholder="Kriptografi Temelleri">
     <div class="iki">
-      <div><label for="fKod">Ders kodu</label><input id="fKod" placeholder="MAT 201"></div>
+      <div><label for="fKod">Ders kodu</label><input id="fKod" placeholder="SYA203"></div>
       <div><label for="fDonem">Dönem</label><input id="fDonem" required placeholder="2026-2027 Güz"></div>
     </div>
     <label for="fHoca">Öğretim üyesi</label><input id="fHoca">

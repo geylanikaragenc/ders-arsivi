@@ -1,5 +1,9 @@
 {
-  "baslik": "Ders arşivi",
+  "baslik": "Ders defterim",
   "depo": "geylanikaragenc/ders-arsivi",
-  "dal": "main"
+  "dal": "main",
+  "universiteler": [
+    { "id": "iau", "kisa": "İAÜ", "ad": "İstanbul Aydın Üniversitesi", "bolum": "Siber Güvenlik", "kagit": "kareli" },
+    { "id": "iu", "kisa": "İÜ", "ad": "İstanbul Üniversitesi", "bolum": "Bilgisayar Programcılığı", "kagit": "cizgili" }
+  ]
 }

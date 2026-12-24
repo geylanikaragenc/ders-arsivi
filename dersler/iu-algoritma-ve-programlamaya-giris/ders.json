@@ -1,0 +1,28 @@
+{
+  "universite": "iu",
+  "ad": "Algoritma ve Programlamaya Giriş",
+  "kod": "",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders kitabı",
+      "url": "https://drive.google.com/file/d/1mk2hEC5rN6aCCCw1-IKrVQ7yjGbLM7gk/view",
+      "aciklama": "AUZEF ders kitabı, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Üniteler",
+      "url": "https://drive.google.com/drive/folders/13xS3JyFUm6UCFuw4xSm8voytnFMba3jD",
+      "aciklama": "Bütün ünite PDF’lerinin klasörü"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders sunumları",
+      "url": "https://drive.google.com/drive/folders/19XHmZg6SoOZStqLwcK_7s1Cf_odBwssQ",
+      "aciklama": "Sunumların klasörü"
+    }
+  ]
+}

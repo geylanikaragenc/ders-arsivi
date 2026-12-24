@@ -1,8 +1,10 @@
 (() => {
 'use strict';
-const A = window.ARSIV || { baslik: 'Ders arşivi', dersler: [] };
+const A = window.ARSIV || { baslik: 'Ders defterim', universiteler: [], dersler: [] };
 const TURLER = [['kaynaklar', 'Kaynaklar'], ['quiz', 'Quiz'], ['vize', 'Vize'], ['final', 'Final'], ['odev', 'Ödev']];
 const TUR_ADI = Object.fromEntries(TURLER);
+const UNILER = A.universiteler;
+const uniBul = id => UNILER.find(u => u.id === id);
 const $ = id => document.getElementById(id);
 
 function h(etiket, ozellik, ...cocuklar) {
@@ -25,13 +27,16 @@ const calisilan = new Set(oku('calisilan', []));
 // ---- Veri
 const dosyalar = [];
 for (const d of A.dersler) for (const [tur] of TURLER) for (const f of d.dosyalar[tur]) dosyalar.push(Object.assign(f, { ders: d, tur }));
-const yoldan = new Map(dosyalar.map(f => [f.yol, f]));
+const yoldan = new Map(dosyalar.filter(f => !f.url).map(f => [f.yol, f]));
 
 const sade = s => String(s).normalize('NFC').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
-for (const f of dosyalar) f.metin = sade([f.baslik, f.aciklama || '', f.yol.split('/').pop(), f.ders.ad, f.ders.kod, f.ders.hoca, f.ders.donem, TUR_ADI[f.tur]].join(' '));
+for (const f of dosyalar) f.metin = sade([f.baslik, f.aciklama || '', f.yol.split('/').pop(), f.ders.ad, f.ders.kod, f.ders.hoca, f.ders.donem, uniBul(f.ders.universite).kisa, TUR_ADI[f.tur]].join(' '));
 
 const adres = yol => yol.split('/').map(encodeURIComponent).join('/');
-const okuAdresi = f => '#oku/' + adres(f.yol);
+const okuAdresi = f => f.url || '#oku/' + adres(f.yol);
+const uniAdresi = u => '#uni/' + u.id;
+// Bağlantılar yeni sekmede, dosyalar okuyucuda açılır.
+const dosyaBagi = (f, ...ic) => h('a', { href: okuAdresi(f), target: f.url && '_blank', rel: f.url && 'noopener' }, ...ic);
 const dersAdresi = d => '#ders/' + encodeURIComponent(d.id);
 const boyut = b => b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toLocaleString('tr', { maximumFractionDigits: 1 }) + ' MB';
 const gunden = s => { const [y, a, g] = s.split('-').map(Number); return new Date(y, a - 1, g); };
@@ -55,7 +60,7 @@ function isaretle(yol, durum) {
 }
 function isaretDugmesi(f) {
   const b = h('button', { class: 'isaretle', type: 'button', 'aria-pressed': String(calisilan.has(f.yol)), 'aria-label': `${f.baslik}: çalıştım`, title: 'Çalıştım olarak işaretle' },
-    h('span', { class: 'balon', 'aria-hidden': 'true' }));
+    h('span', { class: 'tik', 'aria-hidden': 'true' }));
   b.onclick = () => {
     const yeni = !calisilan.has(f.yol);
     isaretle(f.yol, yeni);
@@ -66,86 +71,82 @@ function isaretDugmesi(f) {
 }
 
 // ---- Parçalar
-const balon = (f, i) => h('a', {
-  class: 'balon' + (calisilan.has(f.yol) ? ' dolu' : ''), href: okuAdresi(f), title: f.baslik,
-  'aria-label': f.baslik + (calisilan.has(f.yol) ? ' (çalışıldı)' : ''),
-}, String(i + 1));
+const dersDosyalari = d => TURLER.flatMap(([t]) => d.dosyalar[t]);
+const sinavYazisi = s => `${TUR_ADI[s.tur]} ${tarih(s.tarih)}, ${kalanYazi(kalan(s.tarih))}`;
 
-function sinavYazisi(d) {
-  const s = siradaki(d)[0];
-  return s && h('p', { class: 'sinav' }, `${TUR_ADI[s.tur]} ${tarih(s.tarih)}, ${kalanYazi(kalan(s.tarih))}`);
+// Defter kapağı: etiketinde dersin adı, kenarından çıkan ayraçlarda bölümlerin dosya sayısı.
+function kapak(d) {
+  const hepsi = dersDosyalari(d), biten = hepsi.filter(f => calisilan.has(f.yol)).length, sinav = siradaki(d)[0];
+  return h('a', { class: 'defter', href: dersAdresi(d) },
+    h('span', { class: 'kapak' },
+      h('span', { class: 'etiket' },
+        h('strong', {}, d.ad),
+        h('span', { class: 'kod' }, d.kod || uniBul(d.universite).kisa))),
+    h('span', { class: 'ayraclar' }, TURLER.filter(([t]) => d.dosyalar[t].length).map(([t, ad]) =>
+      h('span', { class: 'ayrac ' + t }, ad, h('b', {}, String(d.dosyalar[t].length))))),
+    h('span', { class: 'durum' + (sinav ? ' sinav' : '') }, sinav ? sinavYazisi(sinav) : !hepsi.length ? 'Henüz boş' : `${biten} / ${hepsi.length} çalışıldı`));
 }
 
-const dersSatiri = d => h('article', { class: 'ders' },
-  h('div', { class: 'kimlik' },
-    h('h3', {}, h('a', { href: dersAdresi(d) }, d.ad)),
-    (d.kod || d.hoca) && h('p', {}, [d.kod, d.hoca].filter(Boolean).join(', ')),
-    sinavYazisi(d)),
-  TURLER.map(([tur, ad]) => {
-    const l = d.dosyalar[tur];
-    return h('div', { class: 'hucre' + (l.length ? '' : ' yok') }, h('span', { class: 'etiket' }, ad), h('div', { class: 'grup' }, l.map(balon)));
-  }));
+// Eski dönemlerin defterleri rafta yatık durur, yalnız sırtları görünür.
+const sirt = d => h('li', {}, h('a', { href: dersAdresi(d) }, h('span', {}, d.kod), h('strong', {}, d.ad),
+  dersDosyalari(d).length ? h('i', {}, dersDosyalari(d).length + ' dosya') : null));
 
 const dosyaSatiri = (f, dersiyle) => h('li', { class: 'dosya' },
   isaretDugmesi(f),
-  h('div', {}, h('a', { href: okuAdresi(f) }, f.baslik),
-    dersiyle ? h('p', {}, `${f.ders.ad}, ${TUR_ADI[f.tur]}`) : f.aciklama && h('p', {}, f.aciklama)),
-  h('div', { class: 'bilgi' }, `${f.uzanti.toLocaleUpperCase('en')}, ${boyut(f.boyut)}`, h('br'), tarih(f.tarih)));
+  h('div', {}, h('div', { class: 'baslik' }, dosyaBagi(f, f.baslik)),
+    dersiyle ? h('p', {}, `${uniBul(f.ders.universite).kisa}, ${f.ders.ad}, ${TUR_ADI[f.tur]}`) : f.aciklama && h('p', {}, f.aciklama)),
+  h('div', { class: 'bilgi' }, f.uzanti === 'drive' ? 'Google Drive' : f.url ? 'Bağlantı' : `${f.uzanti.toLocaleUpperCase('en')}, ${tarih(f.tarih)}`));
 
-const geri = () => h('a', { class: 'geri', href: '#' }, 'Tüm dersler');
+const geri = u => h('a', { class: 'geri', href: u ? uniAdresi(u) : '#' }, u ? u.kisa + ' defterleri' : 'Tüm defterler');
+const sayfa = (u, kenar, ...ic) => h('div', { class: 'yaprakSar' }, h('div', { class: 'yaprak ' + (u ? u.kagit : 'cizgili') }, ...ic), kenar);
 
 // ---- Sayfalar
-function anaSayfa() {
-  if (!A.dersler.length) return [h('section', { class: 'bos' },
-    h('h1', {}, 'Arşive ilk dersini ekle'),
-    h('p', {}, 'Her dersin kaynakları, quiz, vize, final ve ödev dosyaları burada tek satırda toplanır. Bir ders eklediğinde klasörleri kendiliğinden açılır.'),
-    h('button', { class: 'dugme', type: 'button', onclick: dersFormuAc }, 'Ders ekle'),
-    h('div', { class: 'form', 'aria-hidden': 'true' },
-      h('div', { class: 'sutunlar' }, h('span', {}), TURLER.map(([, ad]) => h('span', {}, ad))),
-      [[3, 2, 2, 1, 1], [2, 1, 3, 2, 1], [3, 1, 1, 2, 2]].map(satir => h('div', { class: 'ders' },
-        h('div', { class: 'kimlik' }, h('i', { class: 'taslak' }), h('i', { class: 'taslak' })),
-        satir.map((n, i) => h('div', { class: 'hucre' }, h('span', { class: 'etiket' }, TURLER[i][1]),
-          h('div', { class: 'grup' }, Array.from({ length: n }, () => h('i', { class: 'balon' })))))))))];
-
-  const cikti = [];
-  const son = yoldan.get(oku('son', ''));
-  if (son) cikti.push(h('div', { class: 'devam' }, h('span', {}, 'Kaldığın yer: ', h('a', { href: okuAdresi(son) }, son.baslik), `, ${son.ders.ad}`)));
-
+function uniBolumu(u, tek) {
   const donemler = new Map();
-  for (const d of A.dersler) (donemler.get(d.donem) || donemler.set(d.donem, []).get(d.donem)).push(d);
-  [...donemler].sort((a, b) => donemPuani(b[0]) - donemPuani(a[0])).forEach(([donem, liste], i) => {
-    const ilkSinav = d => siradaki(d)[0]?.tarih || '9999';
-    liste.sort((a, b) => ilkSinav(a).localeCompare(ilkSinav(b)) || a.ad.localeCompare(b.ad, 'tr'));
-    cikti.push(h('section', { class: 'donem' },
-      h('div', { class: 'donemUst' },
-        h(i ? 'h2' : 'h1', {}, donem || 'Dönemi yazılmamış dersler'),
-        !i && h('div', { class: 'aciklik' },
-          h('span', {}, h('i', { class: 'balon' }), 'Bekliyor'), h('span', {}, h('i', { class: 'balon dolu' }), 'Çalışıldı'))),
-      h('div', { class: 'form' },
-        h('div', { class: 'sutunlar' }, h('span', {}, ''), TURLER.map(([t, ad]) => h('a', { href: '#tur/' + t }, ad))),
-        liste.map(dersSatiri))));
-  });
-  return cikti;
+  for (const d of A.dersler.filter(d => d.universite === u.id)) (donemler.get(d.donem) || donemler.set(d.donem, []).get(d.donem)).push(d);
+  const sirali = [...donemler].sort((a, b) => donemPuani(b[0]) - donemPuani(a[0]));
+  const ilkSinav = d => siradaki(d)[0]?.tarih || '9999';
+  const doluMu = d => dersDosyalari(d).length ? 0 : 1;
+  for (const [, l] of sirali) l.sort((a, b) => ilkSinav(a).localeCompare(ilkSinav(b)) || doluMu(a) - doluMu(b) || (a.kod || 'Z').localeCompare(b.kod || 'Z', 'tr') || a.ad.localeCompare(b.ad, 'tr'));
+  const [simdi, ...eski] = sirali;
+  return h('section', { class: 'uni ' + u.id, 'aria-labelledby': 'uni-' + u.id },
+    h('div', { class: 'uniUst' },
+      h(tek ? 'h1' : 'h2', { id: 'uni-' + u.id }, u.ad),
+      h('p', {}, [u.bolum, simdi && simdi[0]].filter(Boolean).join(', '))),
+    simdi ? h('div', { class: 'raf' }, simdi[1].map(kapak)) : h('p', {}, 'Bu üniversitede henüz ders yok. “Ders ekle” ile ilk defteri aç.'),
+    eski.length > 0 && h('div', { class: 'eskiler' }, eski.map(([donem, l]) => h('div', {}, h('h3', {}, donem || 'Dönemi yazılmamış'), h('ul', { class: 'yigin' }, l.map(sirt))))));
+}
+
+function anaSayfa() {
+  const son = yoldan.get(oku('son', ''));
+  return [
+    son && h('p', { class: 'devam' }, h('span', {}, 'Kaldığın yer'), h('a', { href: okuAdresi(son) }, son.baslik), h('small', {}, son.ders.ad)),
+    ...UNILER.map(u => uniBolumu(u))].filter(Boolean);
 }
 
 function dersSayfasi(d) {
-  const kodlar = [d.kod, d.donem, d.hoca].filter(Boolean).map(x => h('span', {}, x));
-  return [h('div', { class: 'sayfa' }, geri(), h('h1', {}, d.ad),
-    h('div', { class: 'kunye' }, kodlar,
-      siradaki(d).map(s => h('span', { class: 'sinav' }, `${TUR_ADI[s.tur]} ${tarih(s.tarih)}, ${kalanYazi(kalan(s.tarih))}`)),
-      A.depo && h('a', { href: github(`edit/${A.dal || 'main'}/dersler/${encodeURIComponent(d.id)}/ders.json`), target: '_blank', rel: 'noopener' }, 'Ders bilgilerini düzenle')),
-    TURLER.map(([tur, ad]) => {
-      const l = d.dosyalar[tur];
-      return h('section', { class: 'bolum' },
-        h('div', {}, h('h2', {}, ad), h('p', { class: 'say' }, l.length ? l.length + ' dosya' : 'Henüz dosya yok'),
-          A.depo && h('a', { href: yukleAdresi(d, tur), target: '_blank', rel: 'noopener', 'aria-label': `${ad} bölümüne dosya ekle` }, 'Dosya ekle')),
-        l.length ? h('ul', { class: 'dosyalar' }, l.map(f => dosyaSatiri(f))) : h('p', { class: 'bosluk' }, 'Eklediğin dosyalar burada görünür.'));
-    }))];
+  const u = uniBul(d.universite), git = t => () => document.getElementById('bolum-' + t).scrollIntoView({ block: 'start' });
+  const kenar = h('nav', { class: 'kenar', 'aria-label': 'Bölümler' }, TURLER.map(([t, ad]) =>
+    h('button', { class: 'ayrac ' + t, type: 'button', onclick: git(t) }, ad, h('b', {}, String(d.dosyalar[t].length)))));
+  return [h('div', { class: 'ac ' + u.id }, geri(u), sayfa(u, kenar,
+    h('header', {},
+      h('h1', {}, d.ad),
+      h('p', { class: 'kunye' }, [d.kod, u.ad, d.donem, d.hoca].filter(Boolean).join(', ')),
+      siradaki(d).map(s => h('p', { class: 'sinav' }, sinavYazisi(s))),
+      A.depo && h('p', {}, h('a', { class: 'kalem', href: github(`edit/${A.dal || 'main'}/dersler/${encodeURIComponent(d.id)}/ders.json`), target: '_blank', rel: 'noopener' }, siradaki(d).length ? 'Ders bilgilerini düzenle' : 'Sınav tarihi ekle'))),
+    TURLER.map(([t, ad]) => {
+      const l = d.dosyalar[t];
+      return h('section', { class: 'bolum ' + t, id: 'bolum-' + t },
+        h('div', { class: 'bolumUst' }, h('h2', {}, ad),
+          A.depo && h('a', { class: 'kalem', href: yukleAdresi(d, t), target: '_blank', rel: 'noopener', 'aria-label': `${ad} bölümüne dosya ekle` }, 'Dosya ekle')),
+        l.length ? h('ul', { class: 'dosyalar' }, l.map(f => dosyaSatiri(f))) : h('p', { class: 'bosluk' }, 'Bu sayfa boş.'));
+    })))];
 }
 
-function listeSayfasi(baslik, liste, bosYazi) {
-  return [h('div', { class: 'sayfa' }, geri(), h('h1', {}, baslik), h('div', { class: 'kunye' }, h('span', {}, liste.length + ' dosya')),
-    liste.length ? h('ul', { class: 'dosyalar' }, liste.map(f => dosyaSatiri(f, true))) : h('p', { class: 'bosluk' }, bosYazi))];
+function listeSayfasi(baslik, liste, bosYazi, ek) {
+  return [h('div', { class: 'ac' }, geri(), sayfa(null, null,
+    h('header', {}, h('h1', {}, baslik), h('p', { class: 'kunye' }, liste.length + ' dosya', ...(ek || []))),
+    liste.length ? h('ul', { class: 'dosyalar' }, liste.map(f => dosyaSatiri(f, true))) : h('p', { class: 'bosluk' }, bosYazi)))];
 }
 
 function aramaSayfasi(q) {
@@ -153,16 +154,15 @@ function aramaSayfasi(q) {
   const uyan = s => kelimeler.every(k => s.includes(k));
   const dersler = A.dersler.filter(d => uyan(sade([d.ad, d.kod, d.hoca].join(' '))));
   const liste = dosyalar.filter(f => uyan(f.metin));
-  const sayfa = listeSayfasi(`“${q}” için sonuçlar`, liste, dersler.length ? 'Bu derste henüz dosya yok.' : 'Eşleşen dosya yok. Daha kısa bir kelimeyle dene.');
-  if (dersler.length) sayfa[0].querySelector('.kunye').append(...dersler.map(d => h('a', { href: dersAdresi(d) }, d.ad + ' dersini aç')));
-  return sayfa;
+  return listeSayfasi(`“${q}” için sonuçlar`, liste, dersler.length ? 'Bu derste henüz dosya yok.' : 'Eşleşen dosya yok. Daha kısa bir kelimeyle dene.',
+    dersler.flatMap(d => [', ', h('a', { href: dersAdresi(d) }, `${d.ad} defterini aç`)]));
 }
 
 // ---- Okuyucu
 const okuyucu = $('okuyucu');
 const kucuk = matchMedia('(max-width:860px),(pointer:coarse)');
 let acik = null, geriAdres = '#';
-const komsu = n => { const l = acik.ders.dosyalar[acik.tur]; return l[l.indexOf(acik) + n]; };
+const komsu = n => { const l = acik.ders.dosyalar[acik.tur].filter(f => !f.url); return l[l.indexOf(acik) + n]; };
 
 function okuyucuAc(f) {
   acik = f;
@@ -202,15 +202,18 @@ $('okuIsaret').onclick = () => {
 // ---- Ders ekleme formu
 function dersFormuAc() {
   if (!$('fDonem').value) $('fDonem').value = [...A.dersler].sort((a, b) => donemPuani(b.donem) - donemPuani(a.donem))[0]?.donem || '';
+  const u = location.hash.match(/^#uni\/(.+)/)?.[1];
+  if (uniBul(u)) $('fUni').value = u;
   $('dersFormu').showModal();
 }
+$('fUni').append(...UNILER.map(u => h('option', { value: u.id }, u.ad)));
 $('dersEkle').onclick = dersFormuAc;
 $('fVazgec').onclick = () => $('dersFormu').close();
 $('dersFormu').querySelector('form').onsubmit = () => {
   const v = id => $(id).value.trim();
-  const klasor = sade([v('fKod'), v('fAd')].join(' ')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const klasor = sade([v('fKod') || uniBul(v('fUni')).kisa, v('fAd')].join(' ')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const sinavlar = [['vize', v('fVize')], ['final', v('fFinal')]].filter(s => s[1]).map(([tur, t]) => ({ tur, tarih: t }));
-  const icerik = JSON.stringify({ ad: v('fAd'), kod: v('fKod'), donem: v('fDonem'), hoca: v('fHoca'), sinavlar }, null, 2) + '\n';
+  const icerik = JSON.stringify({ universite: v('fUni'), ad: v('fAd'), kod: v('fKod'), donem: v('fDonem'), hoca: v('fHoca'), sinavlar }, null, 2) + '\n';
   const p = new URLSearchParams({ filename: `dersler/${klasor}/ders.json`, value: icerik });
   h('a', { href: github(`new/${A.dal || 'main'}?${String(p).replace(/\+/g, '%20')}`), target: '_blank', rel: 'noopener' }).click();
 };
@@ -231,11 +234,15 @@ function ciz() {
   let sayfa, baslik = A.baslik;
   const ders = adr.startsWith('ders/') && A.dersler.find(d => d.id === coz(adr.slice(5)));
   const tur = adr.startsWith('tur/') && TUR_ADI[adr.slice(4)] && adr.slice(4);
+  const uni = adr.startsWith('uni/') && uniBul(adr.slice(4));
   if (q) sayfa = aramaSayfasi(q);
   else if (ders) { sayfa = dersSayfasi(ders); baslik = `${ders.ad}, ${A.baslik}`; }
+  else if (uni) { sayfa = [uniBolumu(uni, true)]; baslik = `${uni.kisa}, ${A.baslik}`; }
   else if (tur) sayfa = listeSayfasi(TUR_ADI[tur], dosyalar.filter(f => f.tur === tur), 'Bu türde henüz dosya yok.');
   else sayfa = anaSayfa();
   document.title = baslik;
+  const secili = q || tur ? null : (ders ? ders.universite : uni ? uni.id : '');
+  $('uniler').replaceChildren(h('a', { href: '#', 'aria-current': secili === '' && 'page' }, 'Hepsi'), ...UNILER.map(u => h('a', { class: u.id, href: uniAdresi(u), 'aria-current': secili === u.id && 'page', title: u.ad }, u.kisa)));
   $('icerik').replaceChildren(...sayfa);
 }
 let oncekiGorunum = '';
@@ -245,7 +252,7 @@ addEventListener('hashchange', () => {
   const okuma = adr.startsWith('oku/');
   if (!okuma && adr !== oncekiGorunum) { $('ara').value = ''; }
   ciz();
-  if (!okuma) { if (adr !== oncekiGorunum) scrollTo(0, 0); oncekiGorunum = adr; }
+  if (!okuma) { if (adr !== oncekiGorunum) scrollTo({ top: 0, behavior: 'instant' }); oncekiGorunum = adr; }
 });
 $('ara').oninput = ciz;
 $('ad').onclick = () => { $('ara').value = ''; if (!location.hash) ciz(); };
@@ -255,7 +262,7 @@ addEventListener('keydown', e => {
 
 // ---- Tema
 const koyuMu = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark';
-const temaYaz = () => { $('tema').textContent = koyuMu() ? 'Açık' : 'Koyu'; $('tema').setAttribute('aria-label', koyuMu() ? 'Açık temaya geç' : 'Koyu temaya geç'); };
+const temaYaz = () => { $('tema').textContent = koyuMu() ? 'Beyaz kâğıt' : 'Kara tahta'; $('tema').setAttribute('aria-label', koyuMu() ? 'Açık temaya geç' : 'Koyu temaya geç'); };
 $('tema').onclick = () => {
   const t = koyuMu() ? 'light' : 'dark';
   document.documentElement.dataset.theme = t;

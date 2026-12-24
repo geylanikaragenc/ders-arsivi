@@ -1,0 +1,52 @@
+{
+  "universite": "iau",
+  "ad": "Güvenlik Politikaları ve Yasal Mevzuat",
+  "kod": "SYA207",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "kaynaklar",
+      "baslik": "Güvenlik politikası",
+      "url": "https://drive.google.com/file/d/1Kz6HaSdNIk-1i0KP2SkvJgV-PPyUKI_3/view",
+      "aciklama": "Ders sunumu, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Politika ve yönetim gözüyle ISO/IEC 27001",
+      "url": "https://drive.google.com/file/d/1LA3cnJFCfgYkLvnhpVMyX9Crh1JbuxhV/view",
+      "aciklama": "Ders sunumu, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "KVKK",
+      "url": "https://drive.google.com/file/d/11EidjEmUN0qgxPVNehLqR91Swqsn4kWw/view",
+      "aciklama": "Ders sunumu, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "KVKK Kurul kararları",
+      "url": "https://drive.google.com/file/d/101PZmf7Jn_tja6jmsk-Lo5HUIC9ohXXv/view",
+      "aciklama": "Ders sunumu, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "5651 sayılı Kanun",
+      "url": "https://drive.google.com/file/d/1DYOy9Vfp7oG8oDMUKCxfuaEWzzF9mOVe/view",
+      "aciklama": "Ders sunumu, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "TCK 243, 244 ve 245",
+      "url": "https://drive.google.com/file/d/1boQi5VqABzcOzm7nvax2UeiZJVplz-OD/view",
+      "aciklama": "Ders sunumu, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Adli bilişim usulü: CMK 134 ve delil zinciri",
+      "url": "https://drive.google.com/file/d/1arKOWy39VnZ4PI1XpoLnGqgSUAm7hBGU/view",
+      "aciklama": "Ders sunumu, PDF"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şifreci Dükkânı</title>
+<meta name="description" content="Sezar, Atbaş ve Vigenère ile not çözülen bulmaca oyunu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#0f4c5c,#0a2f39);--wall2:light-dark(#13606f,#0d3b47);--wood:light-dark(#8a5a3b,#5e3c27);--wood2:light-dark(#a8714c,#74492f);--bg:light-dark(#f4f1ea,#10181b);--card:light-dark(#ffffff,#18252a);--ink:light-dark(#152226,#eef4f4);--soft:light-dark(#5b6b70,#9fb1b5);--acc:#ff6b4a;--acc2:light-dark(#d8482a,#ff8a6e);--paper:#fffdf6;--ok:light-dark(#1f7a4d,#5ad39a);--line:light-dark(#dfe6e6,#2a3a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{line-height:1.05;margin:0}
+.top{background:var(--wall);color:#fff;border-bottom:10px solid var(--wood)}
+.top .in{max-width:1240px;margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+.top h1 span{color:var(--acc)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:8px 14px;font-weight:600}
+.chip b{color:#ffd9cf}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.scene{border-radius:20px;overflow:hidden;background:linear-gradient(var(--wall2) 0 62%,var(--wood) 62% 66%,var(--wood2) 66%);position:relative;min-height:340px;display:grid;grid-template-rows:auto 1fr}
+.shelf{display:flex;gap:10px;align-items:end;padding:16px 18px 0;min-height:70px;border-bottom:8px solid var(--wood);margin:0 14px}
+.shelf .it{width:34px;height:40px;border-radius:6px 6px 3px 3px;opacity:.95}
+.shelf .it.empty{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.25)}
+.shop{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:16px 18px 18px;align-items:end}
+@media(max-width:480px){.shop{grid-template-columns:100px minmax(0,1fr)}}
+.cust svg{width:100%;height:auto;display:block}
+.cust{transition:transform .5s}
+.cust.enter{animation:enter .6s ease-out}
+@keyframes enter{from{transform:translateX(-60px);opacity:0}}
+.bubble{background:var(--paper);color:#1d2b2f;border-radius:16px;padding:14px 16px;position:relative;align-self:start;margin-top:6px}
+.bubble::before{content:"";position:absolute;left:-10px;top:24px;border:10px solid transparent;border-right-color:var(--paper);border-left:0}
+.bubble h3{font-size:18px;margin-bottom:4px}
+.bubble p{margin:0}
+.note{grid-column:1/-1;background:var(--paper);color:#1d2b2f;border-radius:6px;padding:16px 18px;transform:rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.28);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(18px,2.6vw,24px);font-weight:600;letter-spacing:.06em;word-spacing:.2em;overflow-wrap:anywhere;position:relative}
+.note small{display:block;font-family:Rubik,sans-serif;font-weight:600;font-size:13px;letter-spacing:0;color:#6a5a4a;margin-bottom:6px}
+.note .pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;background:var(--acc)}
+.bench{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px;align-content:start}
+.bench h2{font-size:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.panel{display:grid;gap:10px}
+.panel[hidden]{display:none}
+.work{background:var(--bg);border-radius:12px;padding:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:18px;letter-spacing:.05em;overflow-wrap:anywhere;min-height:52px}
+.lbl{font-size:13px;font-weight:600;color:var(--soft)}
+.out{background:#fff4ef;color:#5b1a0c;border:2px solid var(--acc);border-radius:12px;padding:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:18px;letter-spacing:.05em;overflow-wrap:anywhere;min-height:52px}
+:root[data-theme=dark] .out{background:#2a1712;color:#ffd9cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .out{background:#2a1712;color:#ffd9cf}}
+.strip{display:grid;grid-template-columns:repeat(29,minmax(0,1fr));font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:center;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.strip span{padding:3px 0}
+.strip .a{background:var(--bg)}
+.strip .b{background:var(--card);color:var(--acc2);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
+input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;text-transform:uppercase}
+.rowb{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800;background:var(--acc);color:#fff}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.answer{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.msg{font-weight:600;min-height:1.5em}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--acc2)}
+.hintbox{background:var(--bg);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog i.done{background:var(--acc)}
+.prog i.now{background:var(--soft)}
+#end{grid-column:1/-1;text-align:center;background:var(--wall);color:#fff;border-radius:20px;padding:40px 16px}
+#end h2{font-size:clamp(30px,5vw,44px);color:#ffd9cf}
+#end p{max-width:56ch;margin:10px auto 18px}
+.guide{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.guide h2{font-size:26px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cards h3{font-size:18px;margin-bottom:4px;color:var(--acc2)}
+.cards p{margin:0;color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <h1>Şifreci <span>Dükkânı</span></h1>
+  <div class="stats">
+    <span class="chip">Müşteri <b id="lvl">1</b> / 8</span>
+    <span class="chip">Kasa <b id="coins">0</b> akçe</span>
+  </div>
+</div></div>
+
+<main id="game">
+  <section class="scene" aria-label="Dükkân">
+    <div class="shelf" id="shelf" aria-label="Raf"></div>
+    <div class="shop">
+      <div class="cust" id="cust"></div>
+      <div class="bubble"><h3 id="cname"></h3><p id="story"></p></div>
+      <div class="note"><span class="pin"></span><small>Şifreli not</small><span id="cipher"></span></div>
+    </div>
+  </section>
+
+  <section class="bench" aria-label="Çalışma tezgâhı">
+    <div class="prog" id="prog"></div>
+    <h2>Tezgâh</h2>
+    <div><div class="lbl">Çalışma metni</div><div class="work" id="work"></div></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="sezar" aria-selected="true">Sezar çarkı</button>
+      <button class="tab" role="tab" data-t="ayna" aria-selected="false">Ayna (Atbaş)</button>
+      <button class="tab" role="tab" data-t="ters" aria-selected="false">Ters çevir</button>
+      <button class="tab" role="tab" data-t="vig" aria-selected="false">Vigenère</button>
+    </div>
+    <div class="panel" data-p="sezar">
+      <label class="lbl" for="shift">Geri kaydır: <b id="shiftv">0</b> harf</label>
+      <input type="range" id="shift" min="0" max="28" value="0">
+      <div class="strip" id="strip" aria-hidden="true"></div>
+    </div>
+    <div class="panel" data-p="ayna" hidden><p class="lbl">A ile Z, B ile Y yer değiştirir. Alfabe ortadan katlanır.</p></div>
+    <div class="panel" data-p="ters" hidden><p class="lbl">Metni sondan başa okur.</p></div>
+    <div class="panel" data-p="vig" hidden>
+      <label class="lbl" for="key">Anahtar kelime</label>
+      <input type="text" id="key" maxlength="12" autocomplete="off" placeholder="ANAHTAR">
+    </div>
+    <div><div class="lbl">Sonuç</div><div class="out" id="out"></div></div>
+    <div class="rowb">
+      <button class="btn sec" id="take" type="button">Sonucu çalışma metnine al</button>
+      <button class="btn sec" id="reset" type="button">Notu baştan al</button>
+    </div>
+    <div class="answer">
+      <label class="lbl" for="ans">Çözdüğün mesaj</label>
+      <input type="text" id="ans" autocomplete="off" placeholder="Mesajı yaz">
+      <div class="rowb">
+        <button class="btn" id="check" type="button">Kilidi aç</button>
+        <button class="btn sec" id="hint" type="button">İpucu al (5 akçe)</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="hintbox" id="hintbox" hidden></div>
+    </div>
+  </section>
+</main>
+
+<section class="guide">
+  <h2>Tezgâhtaki aletler</h2>
+  <div class="cards">
+    <div><h3>Sezar çarkı</h3><p>Her harf alfabede aynı sayıda ileri kaydırılır. Çözmek için aynı sayıda geri kaydırırsın. 29 harfli Türk alfabesinde 28 farklı anahtar vardır.</p></div>
+    <div><h3>Ayna (Atbaş)</h3><p>Alfabe ortadan katlanır: ilk harf son harfle eşleşir. Aynı işlemi iki kez yapınca metin eski hâline döner.</p></div>
+    <div><h3>Ters çevirme</h3><p>Harfler değişmez, yalnız sırası tersine döner. Tek başına zayıftır ama başka yöntemlerle birlikte kullanılır.</p></div>
+    <div><h3>Vigenère</h3><p>Anahtar kelimenin her harfi farklı bir kaydırma verir. Anahtarı bilmeden çözmek Sezar'dan çok daha zordur.</p></div>
+  </div>
+</section>
+
+<script>
+{
+const AB = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+const N = AB.length;
+const up = s => s.toLocaleUpperCase('tr-TR');
+const idx = c => AB.indexOf(c);
+const caesar = (s, k) => [...up(s)].map(c => { const i = idx(c); return i < 0 ? c : AB[((i + k) % N + N) % N]; }).join('');
+const atbas = s => [...up(s)].map(c => { const i = idx(c); return i < 0 ? c : AB[N - 1 - i]; }).join('');
+const rev = s => [...s].reverse().join('');
+const vig = (s, key, dir) => {
+  const ks = [...up(key)].map(idx).filter(i => i >= 0);
+  if (!ks.length) return up(s);
+  let j = 0;
+  return [...up(s)].map(c => { const i = idx(c); if (i < 0) return c; const k = ks[j++ % ks.length]; return AB[((i + dir * k) % N + N) % N]; }).join('');
+};
+const norm = s => up(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+const levels = [
+  {who:'Fırıncı Hasan Usta', hat:'#ffffff', skin:'#e0a77a', plain:'ANAHTAR UN ÇUVALININ ALTINDA', enc: p => caesar(p, 3),
+   story:'Fırının anahtarını nereye sakladığımı nota yazmıştım ama oğlan şifrelemiş. Üç harf kaydırdım diyor.', hint:'Sezar çarkında 3 geri kaydır.'},
+  {who:'Nermin Abla', hat:'#ff6b4a', skin:'#f1c49c', plain:'BAHÇE KAPISININ ŞİFRESİ YEDİ', enc: p => rev(p),
+   story:'Torunum her şeyi tersten yazıyor. Bahçe kapısında kaldım, şu notu bir okusana.', hint:'Ters çevir aletini kullan.'},
+  {who:'Kuryeci Emre', hat:'#2b9eb3', skin:'#c98d63', plain:'PAKET KAPICIDA BIRAKILDI', enc: p => caesar(p, 5),
+   story:'Müşteri bana şifreli adres bırakmış. Beş kaydırma kullandığını söyledi, gerisini bilmiyorum.', hint:'Sezar çarkında 5 geri kaydır.'},
+  {who:'Saatçi Rıza Bey', hat:'#4a3b2a', skin:'#e8b48a', plain:'SANDIK ÇATI KATINDA', enc: p => atbas(p),
+   story:'Dedemden kalma bir not buldum. Harfler aynada bakılmış gibi duruyor, öyle anlattı rahmetli.', hint:'Ayna (Atbaş) aletini dene.'},
+  {who:'Öğrenci Zeynep', hat:'#9b5de5', skin:'#f3c9a1', plain:'GALATA KULESİNDE BULUŞALIM', enc: p => caesar(p, 11),
+   story:'Arkadaşım kaç harf kaydırdığını söylemedi. Yalnız ilk kelimenin bir İstanbul semti olduğunu biliyorum.', hint:'Çarkı yavaşça çevir, ilk kelime GALATA olunca dur. Kaydırma 11.'},
+  {who:'Vapurcu İsmail Kaptan', hat:'#1d3557', skin:'#d49a6a', plain:'SON SEFER SAAT ONDA KALKIYOR', enc: p => vig(p, 'SİMİT', 1),
+   story:'Kaptanlar arasında anahtar hep aynıdır: vapurda martıların peşinden koştuğu şey.', hint:'Vigenère anahtarı SİMİT.'},
+  {who:'Gizemli Komşu', hat:'#222222', skin:'#e2b08b', plain:'KAPININ ARKASINDA BİR HEDİYE VAR', enc: p => vig(p, 'KEDİ', 1),
+   story:'Anahtar dört harf. Bu sokakların asıl sahibi; dokuz canı var, kimseye minnet etmez.', hint:'Vigenère anahtarı KEDİ.'},
+  {who:'Dükkânın Eski Sahibi', hat:'#ff6b4a', skin:'#e7b99a', plain:'YENİ YILIN KUTLU OLSUN ŞİFRECİ', enc: p => caesar(rev(p), 2),
+   story:'Bu dükkânı sana ben devrettim. Son notum iki kat kilitli: önce iki kaydırdım, üstüne bir de tersine çevirdim.', hint:'Önce Sezar çarkında 2 geri kaydırıp sonucu çalışma metnine al, sonra ters çevir.'}
+];
+const colors = ['#ff6b4a','#2b9eb3','#ffd166','#9b5de5','#f15bb5','#00bbf9','#fee440','#ffffff'];
+
+const $ = id => document.getElementById(id);
+let st = {lvl:0, coins:0, solved:[], hinted:[]};
+let work = '', tool = 'sezar';
+
+function face(l){
+  return `<svg viewBox="0 0 150 190" aria-hidden="true">
+    <rect x="30" y="120" width="90" height="70" rx="30" fill="${l.hat}"/>
+    <rect x="62" y="100" width="26" height="26" fill="${l.skin}"/>
+    <circle cx="75" cy="72" r="40" fill="${l.skin}"/>
+    <path d="M33 62 Q75 10 117 62 Q117 44 75 32 Q33 44 33 62Z" fill="${l.hat}"/>
+    <circle cx="61" cy="74" r="4.5" fill="#1d2b2f"/><circle cx="89" cy="74" r="4.5" fill="#1d2b2f"/>
+    <path d="M62 92 Q75 102 88 92" stroke="#1d2b2f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="52" cy="86" r="6" fill="#ff6b4a" opacity=".25"/><circle cx="98" cy="86" r="6" fill="#ff6b4a" opacity=".25"/>
+  </svg>`;
+}
+function cipherOf(i){ return levels[i].enc(levels[i].plain); }
+
+function show(){
+  if (st.lvl >= levels.length) return finish();
+  const l = levels[st.lvl];
+  $('lvl').textContent = st.lvl + 1;
+  $('coins').textContent = st.coins;
+  $('cname').textContent = l.who;
+  $('story').textContent = l.story;
+  $('cipher').textContent = cipherOf(st.lvl);
+  const c = $('cust'); c.innerHTML = face(l); c.classList.remove('enter'); void c.offsetWidth; c.classList.add('enter');
+  $('prog').innerHTML = levels.map((_, i) => `<i class="${i < st.lvl ? 'done' : i === st.lvl ? 'now' : ''}"></i>`).join('');
+  $('shelf').innerHTML = levels.map((_, i) => i < st.lvl ? `<span class="it" style="background:${colors[i]}" title="Teşekkür hediyesi"></span>` : `<span class="it empty"></span>`).join('');
+  $('ans').value = ''; $('msg').textContent = ''; $('msg').className = 'msg';
+  const hb = $('hintbox'); hb.hidden = !st.hinted.includes(st.lvl); hb.textContent = l.hint;
+  work = cipherOf(st.lvl);
+  $('shift').value = 0; $('key').value = '';
+  refresh();
+}
+function apply(){
+  if (tool === 'sezar') return caesar(work, -(+$('shift').value));
+  if (tool === 'ayna') return atbas(work);
+  if (tool === 'ters') return rev(work);
+  if (tool === 'vig') return vig(work, $('key').value, -1);
+  return work;
+}
+function refresh(){
+  $('work').textContent = work;
+  $('out').textContent = apply();
+  const k = +$('shift').value;
+  $('shiftv').textContent = k;
+  $('strip').innerHTML = [...AB].map(c => `<span class="a">${c}</span>`).join('') + [...AB].map((c, i) => `<span class="b">${AB[(i - k + N) % N]}</span>`).join('');
+}
+function setTool(t){
+  tool = t;
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.p !== t);
+  refresh();
+}
+function check(){
+  const l = levels[st.lvl], m = $('msg');
+  if (norm($('ans').value) === norm(l.plain)){
+    const gain = 10 + st.lvl * 5;
+    st.coins += gain; st.solved.push(st.lvl);
+    m.className = 'msg ok'; m.textContent = `Kilit açıldı! ${l.who} teşekkür edip ${gain} akçe bıraktı.`;
+    st.lvl++; save();
+    $('coins').textContent = st.coins;
+    setTimeout(show, 1600);
+  } else {
+    m.className = 'msg no';
+    m.textContent = $('ans').value.trim() ? 'Kilit açılmadı. Harfleri bir daha kontrol et.' : 'Önce çözdüğün mesajı yaz.';
+  }
+}
+function hint(){
+  if (st.hinted.includes(st.lvl)) return;
+  st.hinted.push(st.lvl); st.coins = Math.max(0, st.coins - 5); save();
+  $('coins').textContent = st.coins;
+  $('hintbox').hidden = false;
+}
+function finish(){
+  $('game').innerHTML = `<section id="end"><h2>Dükkân kapandı, kasa dolu</h2>
+    <p>Sekiz müşterinin sekizinin de kilidini açtın. Kasada ${st.coins} akçe var${st.hinted.length ? `, ${st.hinted.length} ipucu kullandın` : ' ve hiç ipucu kullanmadın'}.</p>
+    <button class="btn" id="again" type="button">Dükkânı yeniden aç</button></section>`;
+  $('again').addEventListener('click', () => { st = {lvl:0, coins:0, solved:[], hinted:[]}; save(); location.reload(); });
+}
+function save(){ try { localStorage.setItem('sifreci-dukkani', JSON.stringify(st)); } catch(e){} }
+
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTool(b.dataset.t)));
+$('shift').addEventListener('input', refresh);
+$('key').addEventListener('input', refresh);
+$('take').addEventListener('click', () => { work = apply(); $('shift').value = 0; refresh(); });
+$('reset').addEventListener('click', () => { work = cipherOf(st.lvl); $('shift').value = 0; refresh(); });
+$('check').addEventListener('click', check);
+$('ans').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+$('hint').addEventListener('click', hint);
+
+function start(d){
+  let s = d && typeof d.lvl === 'number' ? d : null;
+  if (!s){ try { s = JSON.parse(localStorage.getItem('sifreci-dukkani') || 'null'); } catch(e){} }
+  if (s && typeof s.lvl === 'number') st = {lvl:s.lvl, coins:s.coins|0, solved:s.solved||[], hinted:s.hinted||[]};
+  show();
+}
+window.claude?.hot?.snapshot?.(() => st);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

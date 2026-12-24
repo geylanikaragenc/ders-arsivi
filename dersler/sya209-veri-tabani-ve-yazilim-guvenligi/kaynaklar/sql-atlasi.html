@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Atlası</title>
+<meta name="description" content="SQL sorgu kalıpları, metro haritası üzerinde denemeli">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--panel:light-dark(#f3f4f6,#181b21);--ink:light-dark(#111418,#eef0f3);--soft:light-dark(#5b6470,#9aa3ae);--line:light-dark(#dde1e6,#2b3038);--code:light-dark(#0f1720,#0b0d11);--kw:#ff7b72;--str:#a5d6ff;--num:#ffa657}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #0057b8;outline-offset:2px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+pre,.scroll{overflow-x:auto}
+header{max-width:1240px;margin:0 auto;padding:26px 16px 8px}
+header h1{font-size:clamp(36px,5.6vw,52px)}
+header p{margin:6px 0 0;color:var(--soft);max-width:66ch;font-size:17px}
+.map{max-width:1240px;margin:0 auto;padding:10px 16px 6px;display:grid;gap:6px}
+.line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:640px){.line{grid-template-columns:minmax(0,1fr)}}
+.lname{display:flex;align-items:center;gap:8px;font-weight:800}
+.lname b{display:grid;place-items:center;min-width:38px;height:30px;border-radius:8px;color:#fff;font-size:15px;padding:0 6px}
+.track{position:relative;display:flex;gap:0;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.st{position:relative;flex:1 0 116px;border:0;background:none;padding:0 6px 6px;display:grid;justify-items:center;gap:6px;text-align:center;min-height:64px}
+.st::before{content:"";position:absolute;top:12px;left:0;right:0;height:8px;background:var(--c)}
+.st:first-child::before{left:50%}.st:last-child::before{right:50%}
+.st i{position:relative;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c);z-index:1;transition:transform .15s}
+.st span{font-size:14px;font-weight:600;line-height:1.2;color:var(--ink)}
+.st:hover i{transform:scale(1.15)}
+.st[aria-current=true] i{background:var(--c);transform:scale(1.25);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--c)}
+.st[aria-current=true] span{font-weight:800}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{border-top:8px solid var(--c);background:var(--panel);border-radius:4px 4px 18px 18px;padding:18px;display:grid;gap:14px}
+.card h2{font-size:clamp(28px,4vw,40px)}
+.tag{font-weight:700;color:var(--soft);font-size:14px}
+.card p{margin:0;font-size:17px}
+.ctrls{display:grid;gap:10px}
+.ctrl{display:grid;gap:4px}
+.ctrl label,.ctrl .lb{font-size:14px;font-weight:700;color:var(--soft)}
+.ctrl .opts{display:flex;flex-wrap:wrap;gap:6px}
+.ctrl .opts label{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;color:var(--ink);font-weight:600;cursor:pointer}
+input[type=range]{width:100%;min-height:40px;accent-color:var(--c)}
+select,input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px}
+.codebox{position:relative}
+pre{margin:0;background:var(--code);color:#e6edf3;border-radius:14px;padding:16px;font:500 15px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre}
+pre .k{color:var(--kw);font-weight:700}pre .s{color:var(--str)}pre .n{color:var(--num)}
+.copy{position:absolute;top:10px;right:10px;border:1px solid #3a4250;background:#1c2430;color:#e6edf3;border-radius:8px;padding:6px 10px;font-size:14px;min-height:36px}
+.res h3{font-size:20px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res h3 small{font-weight:600;color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:800;background:var(--panel)}
+td.null{color:var(--soft);font-style:italic}
+td.num{text-align:end;font-variant-numeric:tabular-nums}
+.empty{padding:14px;background:var(--bg);border-radius:12px;color:var(--soft)}
+details{background:var(--panel);border-radius:14px;padding:12px 14px}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+details h3{font-size:17px;margin:12px 0 6px}
+.foot{max-width:1240px;margin:0 auto;padding:0 16px 30px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SQL Atlası</h1>
+  <p>Sorgu kalıpları bir metro haritasında. Her hat bir konu, her durak bir kalıp. Durağa in, değerleri değiştir, sorgunun ve sonucun birlikte değiştiğini gör.</p>
+</header>
+<nav class="map" id="map" aria-label="Kalıp haritası"></nav>
+<main>
+  <section class="card" id="card" aria-live="polite"></section>
+  <section style="display:grid;gap:16px">
+    <div class="res" id="res"></div>
+    <details id="src"><summary>Örnek tablolar: calisanlar ve departmanlar</summary><div id="srcIn"></div></details>
+  </section>
+</main>
+<p class="foot">Tablolardaki kişiler uydurmadır. Sorgular standart SQL ile yazıldı; ilk n satırı alma kalıbı Oracle 12c ve sonrasındaki FETCH FIRST söz dizimini kullanır.</p>
+
+<script>
+{
+const deps = [
+  {departman_id:10, departman_adi:'Yazılım', sehir:'İstanbul'},
+  {departman_id:20, departman_adi:'Güvenlik', sehir:'Ankara'},
+  {departman_id:30, departman_adi:'Pazarlama', sehir:'İzmir'},
+  {departman_id:40, departman_adi:'İnsan Kaynakları', sehir:'İstanbul'}
+];
+const emp = [
+  [1,'Elif','Kaya',10,42000,null,2019,'İstanbul'],
+  [2,'Mert','Demir',10,31000,1,2021,'İstanbul'],
+  [3,'Zeynep','Aydın',20,38000,null,2018,'Ankara'],
+  [4,'Can','Yıldız',20,27500,3,2022,'İstanbul'],
+  [5,'Ayşe','Çelik',30,29000,null,2020,'İzmir'],
+  [6,'Burak','Şahin',10,33500,1,2020,'Ankara'],
+  [7,'Deniz','Öztürk',20,30500,3,2023,'İzmir'],
+  [8,'Selin','Arslan',30,24000,5,2024,'İstanbul'],
+  [9,'Emre','Koç',null,26000,null,2024,'Bursa'],
+  [10,'Ece','Kurt',10,28000,2,2023,'İstanbul']
+].map(r => ({calisan_id:r[0], ad:r[1], soyad:r[2], departman_id:r[3], maas:r[4], yonetici_id:r[5], ise_giris:r[6], sehir:r[7]}));
+const ECOLS = ['calisan_id','ad','soyad','departman_id','maas','yonetici_id','ise_giris','sehir'];
+const depName = id => (deps.find(d => d.departman_id === id) || {}).departman_adi ?? null;
+const cmpTr = (a, b) => typeof a === 'number' && typeof b === 'number' ? a - b : String(a ?? '').localeCompare(String(b ?? ''), 'tr');
+const pick = (rows, cols) => ({cols, rows: rows.map(r => cols.map(c => r[c]))});
+const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+const cities = [...new Set(emp.map(e => e.sehir))];
+
+const lines = [
+  {id:'M1', name:'Seçme', color:'#e4002b', st:[
+    {id:'tum', name:'Tüm sütunlar', what:'Bir tablodaki her satırı ve her sütunu getirir. Tabloyu ilk kez tanırken kullanılır.',
+     p:[{k:'t', type:'select', label:'Tablo', opts:[['calisanlar','calisanlar'],['departmanlar','departmanlar']], v:'calisanlar'}],
+     sql:p => `SELECT *\nFROM ${p.t};`,
+     run:p => p.t === 'calisanlar' ? pick(emp, ECOLS) : pick(deps, ['departman_id','departman_adi','sehir'])},
+    {id:'sutun', name:'Sütun ve takma ad', what:'Yalnız gereken sütunları seçer, AS ile sonuca okunur bir başlık verir.',
+     p:[{k:'c', type:'multi', label:'Sütunlar', opts:[['ad','ad'],['soyad','soyad'],['maas','maas'],['sehir','sehir']], v:['ad','maas']}],
+     sql:p => `SELECT ${(p.c.length ? p.c : ['ad']).map(c => c === 'maas' ? 'maas AS aylik_maas' : c).join(', ')}\nFROM calisanlar;`,
+     run:p => { const c = p.c.length ? p.c : ['ad']; const r = pick(emp, c); r.cols = c.map(x => x === 'maas' ? 'aylik_maas' : x); return r; }},
+    {id:'distinct', name:'Tekrarsız değerler', what:'DISTINCT aynı değeri bir kez gösterir. Hangi şehirlerde çalışan olduğunu görmek için idealdir.',
+     p:[{k:'c', type:'select', label:'Sütun', opts:[['sehir','sehir'],['departman_id','departman_id'],['ise_giris','ise_giris']], v:'sehir'}],
+     sql:p => `SELECT DISTINCT ${p.c}\nFROM calisanlar\nORDER BY ${p.c};`,
+     run:p => ({cols:[p.c], rows:[...new Set(emp.map(e => e[p.c]))].sort((a, b) => a === null ? 1 : b === null ? -1 : cmpTr(a, b)).map(v => [v])})},
+    {id:'sirala', name:'Sıralama', what:'ORDER BY sonucu bir sütuna göre dizer. DESC büyükten küçüğe, ASC küçükten büyüğe sıralar.',
+     p:[{k:'c', type:'select', label:'Sütun', opts:[['maas','maas'],['ad','ad'],['ise_giris','ise_giris']], v:'maas'},{k:'d', type:'select', label:'Yön', opts:[['DESC','DESC: büyükten küçüğe'],['ASC','ASC: küçükten büyüğe']], v:'DESC'}],
+     sql:p => `SELECT ad, soyad, ${p.c === 'ad' ? 'maas' : p.c}\nFROM calisanlar\nORDER BY ${p.c} ${p.d};`,
+     run:p => { const r = [...emp].sort((a, b) => cmpTr(a[p.c], b[p.c]) * (p.d === 'DESC' ? -1 : 1)); return pick(r, ['ad','soyad', p.c === 'ad' ? 'maas' : p.c]); }},
+    {id:'ilkn', name:'İlk n satır', what:'En yüksek maaşlı n kişiyi bulmak gibi "ilk birkaç" sorularında sıralamadan sonra satır sayısını sınırlar.',
+     p:[{k:'n', type:'range', label:'Satır sayısı', min:1, max:10, step:1, v:3}],
+     sql:p => `SELECT ad, soyad, maas\nFROM calisanlar\nORDER BY maas DESC\nFETCH FIRST ${p.n} ROWS ONLY;`,
+     run:p => pick([...emp].sort((a, b) => b.maas - a.maas).slice(0, p.n), ['ad','soyad','maas'])}
+  ]},
+  {id:'M2', name:'Süzme', color:'#0057b8', st:[
+    {id:'kars', name:'Karşılaştırma', what:'WHERE yalnız koşulu sağlayan satırları bırakır. Burada maaşı belirli bir eşiğin üstünde olanlar kalıyor.',
+     p:[{k:'x', type:'range', label:'Maaş eşiği', min:22000, max:44000, step:500, v:30000}],
+     sql:p => `SELECT ad, soyad, maas\nFROM calisanlar\nWHERE maas > ${p.x};`,
+     run:p => pick(emp.filter(e => e.maas > p.x), ['ad','soyad','maas'])},
+    {id:'between', name:'Aralık', what:'BETWEEN iki uç dahil bir aralık seçer. İşe giriş yılı belli dönemde olanları bulur.',
+     p:[{k:'a', type:'range', label:'Başlangıç yılı', min:2018, max:2024, step:1, v:2020},{k:'b', type:'range', label:'Bitiş yılı', min:2018, max:2024, step:1, v:2022}],
+     sql:p => `SELECT ad, soyad, ise_giris\nFROM calisanlar\nWHERE ise_giris BETWEEN ${Math.min(p.a, p.b)} AND ${Math.max(p.a, p.b)};`,
+     run:p => { const lo = Math.min(p.a, p.b), hi = Math.max(p.a, p.b); return pick(emp.filter(e => e.ise_giris >= lo && e.ise_giris <= hi), ['ad','soyad','ise_giris']); }},
+    {id:'in', name:'Liste içinde', what:'IN bir değerin verilen listede olup olmadığına bakar. Birden çok OR yazmaktan kurtarır.',
+     p:[{k:'c', type:'multi', label:'Şehirler', opts:cities.map(c => [c, c]), v:['İzmir','Ankara']}],
+     sql:p => `SELECT ad, soyad, sehir\nFROM calisanlar\nWHERE sehir IN (${(p.c.length ? p.c : ['İstanbul']).map(c => `'${c}'`).join(', ')});`,
+     run:p => { const c = p.c.length ? p.c : ['İstanbul']; return pick(emp.filter(e => c.includes(e.sehir)), ['ad','soyad','sehir']); }},
+    {id:'like', name:'Desen arama', what:'LIKE metinde desen arar. % herhangi sayıda karakter, _ tek karakter yerine geçer.',
+     p:[{k:'q', type:'text', label:'Ad deseni', v:'E%'}],
+     sql:p => `SELECT ad, soyad\nFROM calisanlar\nWHERE ad LIKE '${p.q.replace(/'/g, "''")}';`,
+     run:p => { const re = new RegExp('^' + p.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$'); return pick(emp.filter(e => re.test(e.ad)), ['ad','soyad']); }},
+    {id:'bos', name:'Boş değerler', what:'NULL "bilinmiyor" demektir ve = ile karşılaştırılamaz. IS NULL ya da IS NOT NULL kullanılır.',
+     p:[{k:'c', type:'select', label:'Sütun', opts:[['yonetici_id','yonetici_id'],['departman_id','departman_id']], v:'yonetici_id'},{k:'n', type:'select', label:'Koşul', opts:[['IS NULL','IS NULL'],['IS NOT NULL','IS NOT NULL']], v:'IS NULL'}],
+     sql:p => `SELECT ad, soyad, ${p.c}\nFROM calisanlar\nWHERE ${p.c} ${p.n};`,
+     run:p => pick(emp.filter(e => (e[p.c] === null) === (p.n === 'IS NULL')), ['ad','soyad', p.c])}
+  ]},
+  {id:'M3', name:'Birleştirme', color:'#ff8200', st:[
+    {id:'inner', name:'İç birleştirme', what:'INNER JOIN iki tabloda eşleşen satırları yan yana koyar. Departmanı olmayan çalışan sonuca girmez.',
+     p:[], sql:() => `SELECT c.ad, c.soyad, d.departman_adi\nFROM calisanlar c\nJOIN departmanlar d\n  ON c.departman_id = d.departman_id;`,
+     run:() => ({cols:['ad','soyad','departman_adi'], rows: emp.filter(e => depName(e.departman_id)).map(e => [e.ad, e.soyad, depName(e.departman_id)])})},
+    {id:'left', name:'Sol birleştirme', what:'LEFT JOIN soldaki tablonun her satırını tutar; eşleşme yoksa sağ taraf NULL gelir. Çalışanı olmayan departmanları bulmak için kullanılır.',
+     p:[{k:'s', type:'select', label:'Sol tablo', opts:[['departmanlar','departmanlar'],['calisanlar','calisanlar']], v:'departmanlar'}],
+     sql:p => p.s === 'departmanlar' ? `SELECT d.departman_adi, c.ad\nFROM departmanlar d\nLEFT JOIN calisanlar c\n  ON c.departman_id = d.departman_id\nORDER BY d.departman_adi;` : `SELECT c.ad, d.departman_adi\nFROM calisanlar c\nLEFT JOIN departmanlar d\n  ON c.departman_id = d.departman_id;`,
+     run:p => {
+       if (p.s === 'departmanlar'){ const rows = []; [...deps].sort((a, b) => cmpTr(a.departman_adi, b.departman_adi)).forEach(d => { const m = emp.filter(e => e.departman_id === d.departman_id); if (m.length) m.forEach(e => rows.push([d.departman_adi, e.ad])); else rows.push([d.departman_adi, null]); }); return {cols:['departman_adi','ad'], rows}; }
+       return {cols:['ad','departman_adi'], rows: emp.map(e => [e.ad, depName(e.departman_id)])};
+     }},
+    {id:'self', name:'Kendine birleştirme', what:'Tablo kendisiyle birleşir. Her çalışanın yöneticisinin adını aynı tablodan bulmak klasik örnektir.',
+     p:[], sql:() => `SELECT c.ad AS calisan, y.ad AS yonetici\nFROM calisanlar c\nLEFT JOIN calisanlar y\n  ON c.yonetici_id = y.calisan_id;`,
+     run:() => ({cols:['calisan','yonetici'], rows: emp.map(e => [e.ad, (emp.find(y => y.calisan_id === e.yonetici_id) || {}).ad ?? null])})}
+  ]},
+  {id:'M4', name:'Gruplama', color:'#8e44ad', st:[
+    {id:'group', name:'Toplama fonksiyonları', what:'GROUP BY satırları gruplar; COUNT, AVG, SUM, MAX her grup için tek bir değer üretir.',
+     p:[{k:'f', type:'select', label:'Fonksiyon', opts:[['COUNT','COUNT: kişi sayısı'],['AVG','AVG: ortalama maaş'],['SUM','SUM: toplam maaş'],['MAX','MAX: en yüksek maaş']], v:'COUNT'}],
+     sql:p => `SELECT d.departman_adi,\n       ${p.f === 'COUNT' ? 'COUNT(*)' : p.f === 'AVG' ? 'ROUND(AVG(c.maas))' : p.f + '(c.maas)'} AS deger\nFROM calisanlar c\nJOIN departmanlar d\n  ON c.departman_id = d.departman_id\nGROUP BY d.departman_adi\nORDER BY deger DESC;`,
+     run:p => { const rows = deps.map(d => { const m = emp.filter(e => e.departman_id === d.departman_id).map(e => e.maas); if (!m.length) return null; const v = p.f === 'COUNT' ? m.length : p.f === 'AVG' ? avg(m) : p.f === 'SUM' ? m.reduce((a, b) => a + b, 0) : Math.max(...m); return [d.departman_adi, v]; }).filter(Boolean).sort((a, b) => b[1] - a[1]); return {cols:['departman_adi','deger'], rows}; }},
+    {id:'having', name:'Grup süzme', what:'HAVING gruplamadan sonra süzer. WHERE tek tek satırlara, HAVING gruplara uygulanır.',
+     p:[{k:'n', type:'range', label:'En az kişi sayısı', min:1, max:5, step:1, v:3}],
+     sql:p => `SELECT departman_id, COUNT(*) AS kisi\nFROM calisanlar\nWHERE departman_id IS NOT NULL\nGROUP BY departman_id\nHAVING COUNT(*) >= ${p.n};`,
+     run:p => ({cols:['departman_id','kisi'], rows: deps.map(d => [d.departman_id, emp.filter(e => e.departman_id === d.departman_id).length]).filter(r => r[1] >= p.n && r[1] > 0)})}
+  ]},
+  {id:'M5', name:'Alt sorgu', color:'#00a3ad', st:[
+    {id:'skaler', name:'Ortalamanın üstü', what:'Parantez içindeki sorgu önce çalışır ve tek bir değer döner. Dış sorgu bu değerle karşılaştırır.',
+     p:[], sql:() => `SELECT ad, soyad, maas\nFROM calisanlar\nWHERE maas > (SELECT AVG(maas)\n              FROM calisanlar);`,
+     run:() => { const a = avg(emp.map(e => e.maas)); const r = pick(emp.filter(e => e.maas > a), ['ad','soyad','maas']); r.note = `Alt sorgunun sonucu: ortalama maaş ${a.toLocaleString('tr-TR')}`; return r; }},
+    {id:'altin', name:'Listeyle alt sorgu', what:'Alt sorgu birden çok değer döndürünce IN ile kullanılır. Burada yüksek maaşlı birinin çalıştığı departmanlar bulunuyor.',
+     p:[{k:'x', type:'range', label:'Maaş eşiği', min:22000, max:44000, step:500, v:32000}],
+     sql:p => `SELECT departman_adi\nFROM departmanlar\nWHERE departman_id IN (\n  SELECT departman_id\n  FROM calisanlar\n  WHERE maas > ${p.x}\n);`,
+     run:p => { const ids = new Set(emp.filter(e => e.maas > p.x).map(e => e.departman_id)); return pick(deps.filter(d => ids.has(d.departman_id)), ['departman_adi']); }}
+  ]},
+  {id:'M6', name:'Pencere', color:'#d6338a', st:[
+    {id:'rank', name:'Sıra numarası', what:'RANK() satırları gruplamadan sıralar. PARTITION BY eklenince sıralama her departmanda baştan başlar.',
+     p:[{k:'p', type:'select', label:'Bölümleme', opts:[['yok','Tüm şirket'],['dep','PARTITION BY departman_id']], v:'yok'}],
+     sql:p => `SELECT ad, departman_id, maas,\n       RANK() OVER (${p.p === 'dep' ? 'PARTITION BY departman_id\n                    ' : ''}ORDER BY maas DESC) AS sira\nFROM calisanlar${p.p === 'dep' ? '\nORDER BY departman_id, sira' : '\nORDER BY sira'};`,
+     run:p => {
+       const groups = p.p === 'dep' ? [...new Set(emp.map(e => e.departman_id))].sort((a, b) => a === null ? 1 : b === null ? -1 : a - b) : ['*'];
+       const rows = [];
+       groups.forEach(gk => { const m = emp.filter(e => gk === '*' || e.departman_id === gk).sort((a, b) => b.maas - a.maas); m.forEach(e => rows.push([e.ad, e.departman_id, e.maas, 1 + m.filter(x => x.maas > e.maas).length])); });
+       return {cols:['ad','departman_id','maas','sira'], rows};
+     }},
+    {id:'avgover', name:'Grup ortalamasıyla kıyas', what:'AVG() OVER her satırın yanına kendi grubunun ortalamasını yazar. Satırlar kaybolmadan kıyas yapılır.',
+     p:[], sql:() => `SELECT ad, departman_id, maas,\n       ROUND(AVG(maas) OVER (PARTITION BY departman_id)) AS dep_ort,\n       maas - ROUND(AVG(maas) OVER (PARTITION BY departman_id)) AS fark\nFROM calisanlar\nORDER BY departman_id, maas DESC;`,
+     run:() => { const rows = [...emp].sort((a, b) => (a.departman_id ?? 99) - (b.departman_id ?? 99) || b.maas - a.maas).map(e => { const a = avg(emp.filter(x => x.departman_id === e.departman_id).map(x => x.maas)); return [e.ad, e.departman_id, e.maas, a, e.maas - a]; }); return {cols:['ad','departman_id','maas','dep_ort','fark'], rows}; }}
+  ]}
+];
+const all = []; lines.forEach(l => l.st.forEach(s => { s.line = l; all.push(s); }));
+const byId = Object.fromEntries(all.map(s => [s.id, s]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KW = /^(SELECT|DISTINCT|FROM|WHERE|AND|OR|IN|BETWEEN|LIKE|IS|NOT|NULL|ORDER|BY|ASC|DESC|FETCH|FIRST|ROWS|ONLY|AS|JOIN|LEFT|ON|GROUP|HAVING|COUNT|AVG|SUM|MAX|ROUND|RANK|OVER|PARTITION)$/;
+const hl = s => s.split(/('[^']*'|\b\d+\b|\b[A-Z]{2,}\b)/).map(x => x.startsWith("'") ? `<span class="s">${esc(x)}</span>` : /^\d+$/.test(x) ? `<span class="n">${x}</span>` : KW.test(x) ? `<span class="k">${x}</span>` : esc(x)).join('');
+let cur = 'tum', vals = {};
+
+function drawMap(){
+  $('map').innerHTML = lines.map(l => `<div class="line"><div class="lname"><b style="background:${l.color}">${l.id}</b>${esc(l.name)}</div>
+    <div class="track">${l.st.map(s => `<button class="st" type="button" style="--c:${l.color}" data-s="${s.id}" ${s.id === cur ? 'aria-current="true"' : ''}><i></i><span>${esc(s.name)}</span></button>`).join('')}</div></div>`).join('');
+}
+function params(s){ if (!vals[s.id]){ vals[s.id] = {}; s.p.forEach(p => vals[s.id][p.k] = Array.isArray(p.v) ? [...p.v] : p.v); } return vals[s.id]; }
+function ctrl(s, p, v){
+  const id = `p-${s.id}-${p.k}`;
+  if (p.type === 'select') return `<div class="ctrl"><label for="${id}">${esc(p.label)}</label><select id="${id}" data-k="${p.k}">${p.opts.map(([o, t]) => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
+  if (p.type === 'range') return `<div class="ctrl"><label for="${id}">${esc(p.label)}: <b data-show="${p.k}">${Number(v).toLocaleString('tr-TR')}</b></label><input type="range" id="${id}" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${v}"></div>`;
+  if (p.type === 'text') return `<div class="ctrl"><label for="${id}">${esc(p.label)}</label><input type="text" id="${id}" data-k="${p.k}" value="${esc(v)}" maxlength="20" autocomplete="off"></div>`;
+  if (p.type === 'multi') return `<div class="ctrl"><span class="lb">${esc(p.label)}</span><div class="opts">${p.opts.map(([o, t], i) => `<label><input type="checkbox" id="${id}-${i}" data-k="${p.k}" value="${esc(o)}" ${v.includes(o) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div></div>`;
+  return '';
+}
+function showCard(){
+  const s = byId[cur], v = params(s), c = $('card');
+  c.style.setProperty('--c', s.line.color);
+  c.innerHTML = `<div class="tag">${s.line.id} ${esc(s.line.name)} hattı</div><h2>${esc(s.name)}</h2><p>${esc(s.what)}</p>
+    ${s.p.length ? `<div class="ctrls">${s.p.map(p => ctrl(s, p, v[p.k])).join('')}</div>` : ''}
+    <div class="codebox"><pre id="sql"></pre><button class="copy" id="copy" type="button">Kopyala</button></div>`;
+  update();
+}
+function fmt(v, col){
+  if (v === null || v === undefined) return '<td class="null">NULL</td>';
+  if (typeof v === 'number') return `<td class="num">${/(_id|ise_giris|sira|kisi)$/.test(col) ? v : v.toLocaleString('tr-TR')}</td>`;
+  return `<td>${esc(v)}</td>`;
+}
+function update(){
+  const s = byId[cur], v = params(s);
+  $('sql').innerHTML = hl(s.sql(v));
+  const r = s.run(v);
+  $('res').innerHTML = `<h3>Sonuç <small>${r.rows.length} satır</small></h3>${r.note ? `<p class="tag" style="margin:0 0 8px">${esc(r.note)}</p>` : ''}
+    ${r.rows.length ? `<div class="scroll"><table><thead><tr>${r.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row => `<tr>${row.map((x, i) => fmt(x, r.cols[i])).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="empty">Bu koşulu sağlayan satır yok.</div>'}`;
+  save();
+}
+function srcTables(){
+  const t = (cols, rows) => `<div class="scroll"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => fmt(r[c], c)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('srcIn').innerHTML = `<h3>calisanlar</h3>${t(ECOLS, emp)}<h3>departmanlar</h3>${t(['departman_id','departman_adi','sehir'], deps)}`;
+}
+function go(id, push = true){
+  if (!byId[id]) id = 'tum';
+  cur = id; drawMap(); showCard();
+  if (push && location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+}
+function save(){ try { localStorage.setItem('sql-atlasi', JSON.stringify({cur, vals})); } catch(e){} }
+
+$('map').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) go(b.dataset.s); });
+$('card').addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k; if (!k) return;
+  const s = byId[cur], v = params(s), p = s.p.find(x => x.k === k);
+  if (p.type === 'multi') v[k] = [...$('card').querySelectorAll(`input[data-k="${k}"]:checked`)].map(x => x.value);
+  else if (p.type === 'range'){ v[k] = +t.value; const sh = $('card').querySelector(`[data-show="${k}"]`); if (sh) sh.textContent = (+t.value).toLocaleString('tr-TR'); }
+  else v[k] = t.value;
+  update();
+});
+$('card').addEventListener('click', async e => {
+  if (e.target.id !== 'copy') return;
+  try { await navigator.clipboard.writeText(byId[cur].sql(params(byId[cur]))); e.target.textContent = 'Kopyalandı'; }
+  catch(x){ e.target.textContent = 'Kopyalanamadı'; }
+  setTimeout(() => { if (e.target.isConnected) e.target.textContent = 'Kopyala'; }, 1600);
+});
+addEventListener('hashchange', () => go(location.hash.slice(1), false));
+addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const i = all.findIndex(s => s.id === cur);
+  if (e.key === 'ArrowRight' && i < all.length - 1) go(all[i + 1].id);
+  if (e.key === 'ArrowLeft' && i > 0) go(all[i - 1].id);
+});
+function start(d){
+  let s = d && d.cur ? d : null;
+  if (!s){ try { s = JSON.parse(localStorage.getItem('sql-atlasi') || 'null'); } catch(e){} }
+  if (s && s.vals) vals = s.vals;
+  srcTables();
+  const h = location.hash.slice(1);
+  go(byId[h] ? h : (s && byId[s.cur] ? s.cur : 'tum'), false);
+}
+window.claude?.hot?.snapshot?.(() => ({cur, vals}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

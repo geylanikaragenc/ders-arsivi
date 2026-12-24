@@ -1,0 +1,28 @@
+{
+  "universite": "iu",
+  "ad": "Programcılar İçin Matematik",
+  "kod": "",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders kitabı",
+      "url": "https://drive.google.com/file/d/1cg13A6tyubjrXd8q0ACbu45Pgq_YB-vQ/view",
+      "aciklama": "AUZEF ders kitabı, PDF"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Üniteler",
+      "url": "https://drive.google.com/drive/folders/1cSSy_x86uOUSXkyqtgOr03S4_tv5H1YN",
+      "aciklama": "Bütün ünite PDF’lerinin klasörü"
+    },
+    {
+      "tur": "kaynaklar",
+      "baslik": "Ders sunumları",
+      "url": "https://drive.google.com/drive/folders/1fOM2-d3L6go7ULbpKrYMM_0Ym8E3jrVl",
+      "aciklama": "Sunumların klasörü"
+    }
+  ]
+}

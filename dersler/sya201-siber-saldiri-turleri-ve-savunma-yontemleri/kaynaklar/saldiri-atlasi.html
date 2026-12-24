@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saldırı Atlası</title>
+<meta name="description" content="20 saldırı: nasıl işler, hangi izi bırakır, nasıl savunulur">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--panel:light-dark(#f4f5f7,#161a22);--ink:light-dark(#101418,#eef1f5);--soft:light-dark(#5a6470,#9aa5b1);--line:light-dark(#d9dde3,#2a303b);--acc:#e63946;--net:#1d6fd8;--web:#e63946;--soc:#f08c00;--mal:#7048e8;--kim:#0b8a8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+header{max-width:1240px;margin:0 auto;padding:26px 16px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5.4vw,52px)}
+header p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.find{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.find input{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:15em}
+.btn{border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#results{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+#results:empty{display:none}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px;font-weight:600}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+main{max-width:1240px;margin:0 auto;padding:12px 16px 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--panel);border-radius:20px;padding:10px}
+#svg{display:block;width:100%;height:460px}
+#svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+#svg .lnk{fill:none;stroke:var(--line);stroke-width:2.5}
+#svg .lnk.on{stroke-width:3.5}
+#svg .node{cursor:pointer}
+#svg .node:focus{outline:none}
+#svg .node:focus-visible circle{stroke:var(--acc);stroke-width:4}
+#svg .dim{opacity:.45}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--soft);padding:6px 8px 2px}
+.crumb button{border:0;background:none;padding:4px 2px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.detail{display:grid;gap:16px}
+.detail .head{border-left:8px solid var(--c);padding:2px 0 2px 14px}
+.detail h2{font-size:clamp(30px,4.4vw,44px)}
+.detail .en{color:var(--soft);font-weight:600;margin-top:6px}
+.meter{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--soft)}
+.meter i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.meter i.f{background:var(--c)}
+.sum{font-size:17px;margin:0}
+.sec h3{font-size:20px;margin-bottom:8px}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-family:"Space Grotesk",sans-serif}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.list li{background:var(--panel);border-radius:10px;padding:8px 12px}
+.list.sig li{border-left:4px solid var(--c)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.intro h2{font-size:30px;margin-bottom:8px}
+.cats{display:grid;gap:8px}
+.cats button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:44px}
+.cats i{width:14px;height:14px;border-radius:50%}
+.cats small{color:var(--soft)}
+.note{color:var(--soft);font-size:14px;max-width:1240px;margin:0 auto;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Saldırı Atlası</h1>
+    <p>Yirmi yaygın siber saldırı, beş dalda. Bir dala dokun, saldırıyı seç: nasıl işlediğini, kayıtlarda bıraktığı izi ve nasıl savunulduğunu gör.</p>
+  </div>
+  <div class="find">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Saldırı ara</label>
+    <input id="q" type="search" placeholder="Saldırı ara: oltalama, XSS…" autocomplete="off">
+    <button class="btn main" id="rand" type="button">Rastgele saldırı</button>
+  </div>
+</header>
+<div id="results"></div>
+<main>
+  <section class="map" aria-label="Saldırı haritası">
+    <div class="crumb" id="crumb"></div>
+    <svg id="svg" role="group" aria-label="Dallanan saldırı haritası"></svg>
+  </section>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+<p class="note">Bu atlas savunma ve öğrenme amaçlıdır. Saldırıların işleyişi kavramsal olarak anlatılır; adımlar bir sistemi korurken neye bakacağını göstermek içindir.</p>
+
+<script>
+{
+const cats = [
+  {id:'ag', name:'Ağ saldırıları', color:'var(--net)', hex:'#1d6fd8', about:'Verinin yolculuk ettiği hatları ve cihazları hedef alır.'},
+  {id:'web', name:'Web saldırıları', color:'var(--web)', hex:'#e63946', about:'Web uygulamalarının kullanıcı girdisini işleme biçimindeki açıkları kullanır.'},
+  {id:'sos', name:'Sosyal mühendislik', color:'var(--soc)', hex:'#f08c00', about:'Teknolojiyi değil insanı kandırır; en zayıf halka çoğu zaman güvendir.'},
+  {id:'zar', name:'Kötü amaçlı yazılım', color:'var(--mal)', hex:'#7048e8', about:'Cihaza yerleşip veri çalan, kilitleyen ya da yayılan programlar.'},
+  {id:'kim', name:'Kimlik ve parola', color:'var(--kim)', hex:'#0b8a8a', about:'Hesaplara meşru kullanıcı gibi girmeye çalışır.'}
+];
+const A = [
+  {id:'ddos', cat:'ag', name:'DDoS', en:'Distributed Denial of Service', lvl:2, sum:'Binlerce cihazdan aynı anda gelen trafikle bir hizmeti erişilemez hâle getirir.',
+   how:['Saldırgan ele geçirilmiş cihazlardan bir bot ağı kurar.','Bot ağı hedef sunucuya aynı anda yoğun istek gönderir.','Sunucunun bant genişliği ya da işlem gücü tükenir, gerçek kullanıcılar bağlanamaz.'],
+   sig:['Kısa sürede çok sayıda farklı IP adresinden gelen bağlantı patlaması','Aynı adrese tekrarlanan, içeriği benzer istekler','Yanıt sürelerinde ani artış ve zaman aşımı hataları'],
+   def:['Trafik temizleme ve içerik dağıtım ağı (CDN) kullanmak','Hız sınırlama ve bağlantı başına kota koymak','Olağan trafik düzenini izleyip sapmada alarm kurmak'], rel:['tarama','solucan']},
+  {id:'mitm', cat:'ag', name:'Ortadaki adam', en:'Man-in-the-Middle', lvl:2, sum:'İki taraf arasındaki iletişime gizlice girip veriyi okur ya da değiştirir.',
+   how:['Saldırgan kurbanla aynı ağa, örneğin açık bir kafe Wi-Fi\'sine bağlanır.','Trafiği kendi cihazı üzerinden geçecek şekilde yönlendirir.','Şifrelenmemiş verileri okur, isterse değiştirip iletir.'],
+   sig:['Sertifika uyarıları ve beklenmeyen sertifika değişimleri','Aynı ağda iki cihazın aynı ağ geçidi gibi davranması','HTTPS yerine HTTP\'ye düşürülen bağlantılar'],
+   def:['Her yerde HTTPS ve HSTS kullanmak','Açık ağlarda VPN ile bağlanmak','Sertifika uyarılarını asla geçmemek'], rel:['arp','oturum']},
+  {id:'arp', cat:'ag', name:'ARP zehirleme', en:'ARP Spoofing', lvl:3, sum:'Yerel ağda sahte adres eşleştirmeleriyle trafiği saldırganın cihazına çeker.',
+   how:['Saldırgan ağa sahte ARP yanıtları yayar.','Diğer cihazlar ağ geçidinin MAC adresini saldırganınki sanar.','Trafik saldırgan üzerinden akar ve ortadaki adam saldırısının zemini hazırlanır.'],
+   sig:['Aynı IP adresi için değişen MAC adresleri','Ağda olağandışı sayıda istenmemiş ARP yanıtı','Ağ geçidine giden trafikte gecikme'],
+   def:['Anahtarlarda dinamik ARP denetimini açmak','Kritik cihazlar için sabit ARP kayıtları kullanmak','Ağı bölümlere ayırmak'], rel:['mitm']},
+  {id:'tarama', cat:'ag', name:'Port tarama', en:'Port Scanning', lvl:1, sum:'Bir sistemde hangi kapıların açık olduğunu öğrenmek için yapılan keşif.',
+   how:['Saldırgan hedef adresteki portlara sırayla bağlantı denemesi yapar.','Yanıtlara bakarak hangi hizmetlerin çalıştığını çıkarır.','Açık ve güncel olmayan hizmetleri asıl saldırı için not eder.'],
+   sig:['Tek kaynaktan çok sayıda farklı porta kısa sürede bağlantı','Yarım kalmış bağlantı denemeleri','Kullanılmayan portlara gelen istekler'],
+   def:['Gereksiz hizmetleri kapatmak','Güvenlik duvarıyla yalnız gerekli portları açmak','Saldırı tespit sistemiyle tarama davranışını işaretlemek'], rel:['ddos','solucan']},
+
+  {id:'sqli', cat:'web', name:'SQL enjeksiyonu', en:'SQL Injection', lvl:2, sum:'Form alanına yazılan metnin veritabanı sorgusunun parçası olarak çalıştırılmasıdır.',
+   how:['Uygulama kullanıcı girdisini doğrudan SQL sorgusuna ekler.','Saldırgan girdiye sorgunun anlamını değiştiren ifadeler yazar.','Veritabanı izin verilmeyen kayıtları döndürür ya da değiştirir.'],
+   sig:['Girdi alanlarında tırnak işareti ve SQL anahtar kelimeleri','Veritabanı hata mesajlarında ani artış','Tek istekte olağandışı büyüklükte sonuç'],
+   def:['Parametreli sorgu (hazır ifade) kullanmak','Veritabanı kullanıcısına en az yetkiyi vermek','Hata ayrıntılarını kullanıcıya göstermemek'], rel:['xss','dizin']},
+  {id:'xss', cat:'web', name:'Siteler arası betik', en:'Cross-Site Scripting (XSS)', lvl:2, sum:'Sayfaya gömülen kötü niyetli betik, siteyi ziyaret eden başkasının tarayıcısında çalışır.',
+   how:['Uygulama kullanıcıdan aldığı metni temizlemeden sayfada gösterir.','Saldırgan yorum ya da profil alanına betik koyar.','Sayfayı açan herkesin tarayıcısı betiği çalıştırır; oturum bilgisi sızabilir.'],
+   sig:['Kayıtlı içerikte HTML etiketleri ve betik ifadeleri','İçerik güvenlik politikası ihlal raporları','Kullanıcı oturumlarında açıklanamayan etkinlik'],
+   def:['Çıktıyı bağlama göre kaçışlamak (escape)','İçerik Güvenlik Politikası (CSP) uygulamak','Çerezleri HttpOnly olarak işaretlemek'], rel:['csrf','oturum']},
+  {id:'csrf', cat:'web', name:'Siteler arası istek sahteciliği', en:'Cross-Site Request Forgery', lvl:2, sum:'Oturumu açık kullanıcının tarayıcısına, haberi olmadan istek yaptırır.',
+   how:['Kullanıcı bir sitede oturum açıkken başka bir sayfayı ziyaret eder.','O sayfa arka planda ilk siteye bir istek gönderir.','Tarayıcı çerezleri otomatik eklediği için istek kullanıcıdan gelmiş gibi işlenir.'],
+   sig:['Beklenmeyen kaynaktan (Referer/Origin) gelen durum değiştiren istekler','Kullanıcının hatırlamadığı ayar değişiklikleri'],
+   def:['Her formda tahmin edilemez CSRF belirteci kullanmak','Çerezlerde SameSite özniteliği','Kritik işlemlerde yeniden doğrulama istemek'], rel:['xss','oturum']},
+  {id:'dizin', cat:'web', name:'Dizin gezinme', en:'Path Traversal', lvl:1, sum:'Dosya yolu parametresiyle uygulamanın erişmemesi gereken dosyalara ulaşmaya çalışır.',
+   how:['Uygulama dosya adını kullanıcıdan alır.','Saldırgan yola üst dizine çıkan ifadeler ekler.','Sunucu yapılandırma ya da sistem dosyalarını döndürür.'],
+   sig:['İsteklerde art arda gelen ../ dizileri','Sistem dosya adlarını içeren istekler','Beklenmeyen 403 ve 404 artışları'],
+   def:['Dosya adlarını izin listesiyle sınırlamak','Yolu normalleştirip kök dizin dışını reddetmek','Uygulamayı kısıtlı yetkilerle çalıştırmak'], rel:['sqli']},
+
+  {id:'olta', cat:'sos', name:'Oltalama', en:'Phishing', lvl:1, sum:'Güvenilir bir kurum gibi görünen mesajla kişiyi bilgi vermeye ya da bağlantıya tıklamaya yönlendirir.',
+   how:['Saldırgan banka ya da kargo şirketi gibi görünen toplu e-posta gönderir.','Mesaj aciliyet yaratır: hesabınız kapanacak, paketiniz bekliyor.','Bağlantı sahte bir giriş sayfasına götürür ve girilen bilgiler toplanır.'],
+   sig:['Gönderen adresinde küçük yazım farkları','Aciliyet ve tehdit dili','Bağlantının görünen adresle gerçek adresinin farklı olması'],
+   def:['Çok adımlı doğrulama (MFA) kullanmak','E-posta için SPF, DKIM ve DMARC ayarlamak','Çalışanlara düzenli farkındalık eğitimi'], rel:['hedefli','dolgu']},
+  {id:'hedefli', cat:'sos', name:'Hedefli oltalama', en:'Spear Phishing', lvl:2, sum:'Belirli bir kişiye, onun hakkında toplanan bilgilerle hazırlanmış inandırıcı mesaj.',
+   how:['Saldırgan hedefin sosyal medyasından ve şirket sitesinden bilgi toplar.','Tanıdık bir isim ya da gerçek bir projeden söz eden mesaj yazar.','Hedef ek dosyayı açar ya da bilgileri paylaşır.'],
+   sig:['Dış adresten gelen ama şirket içi dil kullanan mesaj','Alışılmadık saatte ödeme ya da dosya isteği','Yöneticiden geliyormuş gibi görünen acil talep'],
+   def:['Ödeme ve şifre taleplerini ikinci bir kanaldan doğrulamak','Dış e-postalara uyarı etiketi eklemek','Paylaşılan kişisel bilgiyi azaltmak'], rel:['olta','bahane']},
+  {id:'bahane', cat:'sos', name:'Ön bahane', en:'Pretexting', lvl:2, sum:'Uydurulmuş bir hikâye ve rol ile güven kazanıp bilgi almak.',
+   how:['Saldırgan kendine bir rol seçer: teknik destek, denetçi, yeni çalışan.','Telefonla ya da yüz yüze, rolüne uygun bir hikâye anlatır.','Yardım etmek isteyen kişi şifre ya da kapı kartı gibi bilgileri verir.'],
+   sig:['Doğrulanamayan kimlikle gelen bilgi talebi','Prosedürü atlatmak için baskı','Normalde bu bilgiyi istemeyecek birinden gelen istek'],
+   def:['Kimlik doğrulama prosedürünü herkes için zorunlu tutmak','Destek ekibinin asla şifre istemeyeceğini duyurmak','Şüpheli talepleri bildirme kanalı açmak'], rel:['hedefli','usb']},
+  {id:'usb', cat:'sos', name:'USB yemleme', en:'USB Baiting', lvl:1, sum:'Merak uyandırıcı biçimde bırakılan bir USB bellek, takıldığı bilgisayara zararlı yazılım bulaştırır.',
+   how:['Saldırgan üzerinde ilgi çekici etiket olan USB bellekleri otoparka ya da lobiye bırakır.','Biri belleği bulup merakla bilgisayarına takar.','Bellekteki zararlı yazılım çalışır ve sisteme sızar.'],
+   sig:['Tanınmayan USB aygıt takılma kayıtları','Takılmanın hemen ardından başlayan yeni işlemler'],
+   def:['Bilinmeyen USB aygıtlarını ilkeyle engellemek','Otomatik çalıştırmayı kapatmak','Bulunan belleklerin BT ekibine teslim edilmesi'], rel:['truva','solucan']},
+
+  {id:'fidye', cat:'zar', name:'Fidye yazılımı', en:'Ransomware', lvl:3, sum:'Dosyaları şifreleyip açmak için fidye isteyen zararlı yazılım.',
+   how:['Yazılım genellikle oltalama e-postası ya da açık bir sunucu yoluyla girer.','Ağda yayılıp olabildiğince çok dosyayı şifreler.','Ekranda fidye notu çıkar ve ödeme istenir.'],
+   sig:['Kısa sürede çok sayıda dosyanın yeniden adlandırılması','Yedekleme ve gölge kopyaların silinmesi','Diskte olağandışı yazma etkinliği'],
+   def:['Ağdan ayrı, düzenli ve denenmiş yedekler','Sistemleri güncel tutmak','Uç nokta tespit ve müdahale (EDR) yazılımı'], rel:['olta','solucan']},
+  {id:'truva', cat:'zar', name:'Truva atı', en:'Trojan Horse', lvl:1, sum:'Yararlı bir program gibi görünüp arka planda zararlı işler yapan yazılım.',
+   how:['Kullanıcı ücretsiz ya da kırık bir program indirir.','Program görünürde çalışırken gizli bir bileşen de kurar.','Gizli bileşen saldırgana uzaktan erişim verir.'],
+   sig:['Bilinmeyen dış adreslere düzenli bağlantılar','Başlangıçta çalışan yeni ve tanınmayan programlar'],
+   def:['Yazılımı yalnız resmî kaynaklardan indirmek','Uygulama izin listesi','Güncel antivirüs ve EDR'], rel:['usb','tus']},
+  {id:'solucan', cat:'zar', name:'Solucan', en:'Worm', lvl:2, sum:'Kullanıcı müdahalesi olmadan ağdaki başka cihazlara kendini kopyalayan zararlı.',
+   how:['Solucan bir cihazdaki güvenlik açığını kullanarak girer.','Ağdaki diğer cihazları tarayıp aynı açığı arar.','Bulduğu her cihaza kopyalanır ve yayılmayı sürdürür.'],
+   sig:['Ağ içinde aynı porta yoğun tarama','Birçok cihazda aynı anda ortaya çıkan aynı dosya'],
+   def:['Yamaları hızla uygulamak','Ağı bölümlere ayırmak','Gereksiz hizmetleri kapatmak'], rel:['tarama','fidye']},
+  {id:'tus', cat:'zar', name:'Tuş kaydedici', en:'Keylogger', lvl:1, sum:'Klavyede basılan her tuşu kaydedip saldırgana gönderen yazılım.',
+   how:['Truva atı ya da fiziksel erişimle cihaza kurulur.','Arka planda tüm tuş vuruşlarını kaydeder.','Kayıtları, içindeki şifrelerle birlikte dışarı gönderir.'],
+   sig:['Klavye girişine kanca takan bilinmeyen işlemler','Küçük ama düzenli dış veri gönderimleri'],
+   def:['Çok adımlı doğrulama, çalınan şifreyi tek başına işe yaramaz kılar','Parola yöneticisiyle otomatik doldurma','EDR ile şüpheli kancaları izlemek'], rel:['truva','oturum']},
+
+  {id:'kaba', cat:'kim', name:'Kaba kuvvet', en:'Brute Force', lvl:1, sum:'Doğrusu bulunana kadar olası tüm şifreleri denemek.',
+   how:['Saldırgan bir kullanıcı adı seçer.','Otomatik araçla binlerce şifre dener.','Kısa ve basit bir şifre ise sonunda tutturur.'],
+   sig:['Tek hesapta art arda başarısız giriş','Aynı kaynaktan çok hızlı giriş denemeleri'],
+   def:['Başarısız denemelerden sonra geçici kilit ya da gecikme','Uzun parolalar ve parola yöneticisi','Çok adımlı doğrulama'], rel:['puskurtme','dolgu']},
+  {id:'dolgu', cat:'kim', name:'Kimlik bilgisi doldurma', en:'Credential Stuffing', lvl:2, sum:'Başka bir siteden sızan kullanıcı adı ve şifre çiftlerini toplu hâlde denemek.',
+   how:['Saldırgan bir veri sızıntısından e-posta ve şifre listesi edinir.','Aynı çiftleri başka sitelerde otomatik olarak dener.','Şifresini birden çok yerde kullanan kişilerin hesapları açılır.'],
+   sig:['Birçok farklı hesapta düşük başarılı giriş denemesi','Bilinen bot ağlarından gelen trafik','Yeni cihaz ve konumdan başarılı girişler'],
+   def:['Her site için farklı şifre','Sızmış şifreleri girişte kontrol etmek','Çok adımlı doğrulama ve bot tespiti'], rel:['kaba','olta']},
+  {id:'puskurtme', cat:'kim', name:'Parola püskürtme', en:'Password Spraying', lvl:2, sum:'Birkaç yaygın şifreyi çok sayıda hesapta denemek; kilitlenmeye yakalanmamak için yavaş ilerler.',
+   how:['Saldırgan kurumdaki çok sayıda kullanıcı adını toplar.','"Sirket2026!" gibi birkaç yaygın şifreyi seçer.','Her hesapta yalnız bir iki deneme yapar, kilit eşiğinin altında kalır.'],
+   sig:['Aynı şifreyle birçok hesapta başarısız giriş','Aynı kaynaktan yayılmış, düşük hızlı denemeler'],
+   def:['Yaygın ve tahmin edilebilir şifreleri yasaklamak','Hesap bazlı değil kaynak bazlı izleme','Çok adımlı doğrulama'], rel:['kaba','dolgu']},
+  {id:'oturum', cat:'kim', name:'Oturum çalma', en:'Session Hijacking', lvl:3, sum:'Giriş yapmış kullanıcının oturum belirtecini ele geçirip onun yerine geçmek.',
+   how:['Kullanıcı giriş yapınca tarayıcıya bir oturum çerezi verilir.','Saldırgan bu çerezi XSS, ortadaki adam ya da zararlı yazılımla ele geçirir.','Çerezi kendi tarayıcısına koyup şifre bilmeden hesaba girer.'],
+   sig:['Aynı oturumun kısa sürede farklı IP ya da cihazdan kullanılması','Oturum süresince değişen tarayıcı bilgisi'],
+   def:['Çerezleri Secure, HttpOnly ve SameSite yapmak','Oturumları kısa tutup girişte yenilemek','Kritik işlemlerde yeniden doğrulama'], rel:['xss','mitm']}
+];
+const byId = Object.fromEntries(A.map(a => [a.id, a]));
+const catOf = Object.fromEntries(cats.map(c => [c.id, c]));
+const lvlName = ['', 'Başlangıç', 'Orta', 'İleri'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selCat = null, selA = null;
+
+function wrap(t, max){
+  if (t.length <= max) return [t];
+  const w = t.split(' '); let a = '', b = '';
+  for (const x of w){ if ((a + ' ' + x).trim().length <= max && !b) a = (a + ' ' + x).trim(); else b = (b + ' ' + x).trim(); }
+  return b ? [a, b] : [a];
+}
+function draw(){
+  const svg = $('svg'), W = svg.clientWidth || 600, H = 460, narrow = W < 520;
+  const rx = 26, cx = W * (narrow ? .27 : .30), lx = W * (narrow ? .55 : .60);
+  const rootY = H / 2;
+  const cy = i => 50 + i * ((H - 100) / (cats.length - 1));
+  let out = '';
+  cats.forEach((c, i) => {
+    const on = selCat === c.id;
+    out += `<path class="lnk${on ? ' on' : ''}" d="M${rx} ${rootY} C${(rx + cx) / 2} ${rootY} ${(rx + cx) / 2} ${cy(i)} ${cx} ${cy(i)}" ${on ? `style="stroke:${c.hex}"` : ''}/>`;
+  });
+  let leaves = [];
+  if (selCat){
+    const ci = cats.findIndex(c => c.id === selCat), c = cats[ci];
+    leaves = A.filter(a => a.cat === selCat);
+    const ly = j => 60 + j * ((H - 120) / (leaves.length - 1));
+    leaves.forEach((a, j) => {
+      out += `<path class="lnk on" style="stroke:${c.hex};opacity:${selA && selA !== a.id ? .35 : 1}" d="M${cx} ${cy(ci)} C${(cx + lx) / 2} ${cy(ci)} ${(cx + lx) / 2} ${ly(j)} ${lx} ${ly(j)}"/>`;
+    });
+    leaves.forEach((a, j) => {
+      const on = selA === a.id, lines = wrap(a.name, narrow ? 14 : 30), y = ly(j);
+      out += `<g class="node${selA && !on ? ' dim' : ''}" tabindex="0" role="button" aria-label="${esc(a.name)}" data-a="${a.id}">
+        <circle cx="${lx}" cy="${y}" r="${on ? 12 : 9}" fill="${on ? c.hex : 'var(--bg)'}" stroke="${c.hex}" stroke-width="3"/>
+        <text x="${lx + 18}" y="${y + (lines.length > 1 ? -3 : 5)}" font-size="${narrow ? 13 : 15}" font-weight="${on ? 700 : 600}">${lines.map((l, k) => `<tspan x="${lx + 18}" dy="${k ? 16 : 0}">${esc(l)}</tspan>`).join('')}</text></g>`;
+    });
+  }
+  cats.forEach((c, i) => {
+    const on = selCat === c.id;
+    out += `<g class="node${selCat && !on ? ' dim' : ''}" tabindex="0" role="button" aria-label="${esc(c.name)}" data-c="${c.id}">
+      <circle cx="${cx}" cy="${cy(i)}" r="${on ? 14 : 11}" fill="${c.hex}"/>
+      <text x="${cx}" y="${cy(i) - 20}" text-anchor="middle" font-size="${narrow ? 13 : 15}" font-weight="700">${esc(c.name)}</text></g>`;
+  });
+  out += `<g class="node" tabindex="0" role="button" aria-label="Başa dön" data-root="1"><circle cx="${rx}" cy="${rootY}" r="16" fill="var(--ink)"/>
+    <text x="${rx}" y="${rootY + 5}" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--bg)">S</text></g>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+}
+function crumb(){
+  let h = `<button type="button" data-go="">Saldırılar</button>`;
+  if (selCat) h += ` › <button type="button" data-go="${selCat}">${esc(catOf[selCat].name)}</button>`;
+  if (selA) h += ` › <span>${esc(byId[selA].name)}</span>`;
+  $('crumb').innerHTML = h;
+}
+function detail(){
+  const d = $('detail');
+  if (!selA){
+    const c = selCat ? catOf[selCat] : null;
+    d.style.removeProperty('--c');
+    d.innerHTML = `<div class="intro"><h2>${c ? esc(c.name) : 'Bir daldan başla'}</h2><p class="sum">${c ? esc(c.about) : 'Her dal bir saldırı ailesi. Hangisini merak ediyorsan oradan aç.'}</p></div>
+      <div class="cats">${(c ? A.filter(a => a.cat === c.id).map(a => `<button type="button" data-a="${a.id}"><i style="background:${c.hex}"></i><span>${esc(a.name)}</span><small>${lvlName[a.lvl]}</small></button>`)
+        : cats.map(k => `<button type="button" data-go="${k.id}"><i style="background:${k.hex}"></i><span>${esc(k.name)}</span><small>${A.filter(a => a.cat === k.id).length} saldırı</small></button>`)).join('')}</div>`;
+    return;
+  }
+  const a = byId[selA], c = catOf[a.cat];
+  d.style.setProperty('--c', c.hex);
+  d.innerHTML = `<div class="head"><h2>${esc(a.name)}</h2><div class="en">${esc(a.en)}</div></div>
+    <div class="meter">Zorluk ${[1,2,3].map(i => `<i class="${i <= a.lvl ? 'f' : ''}"></i>`).join('')} ${lvlName[a.lvl]}</div>
+    <p class="sum">${esc(a.sum)}</p>
+    <div class="sec"><h3>Nasıl işler</h3><ol class="steps">${a.how.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol></div>
+    <div class="sec"><h3>Kayıtlarda bıraktığı iz</h3><ul class="list sig">${a.sig.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="sec"><h3>Nasıl savunulur</h3><ul class="list">${a.def.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="sec"><h3>Bağlantılı saldırılar</h3><div class="rel">${a.rel.map(r => `<button class="chip" type="button" data-a="${r}"><i style="background:${catOf[byId[r].cat].hex}"></i>${esc(byId[r].name)}</button>`).join('')}</div></div>`;
+}
+function set(cat, a, push = true){
+  selCat = cat || null; selA = a || null;
+  if (selA) selCat = byId[selA].cat;
+  draw(); crumb(); detail();
+  if (push){ const h = selA || selCat || ''; if (('#' + h) !== location.hash) history.replaceState(null, '', h ? '#' + h : location.pathname); }
+}
+function fromHash(){
+  const h = location.hash.slice(1);
+  if (byId[h]) set(null, h, false); else if (catOf[h]) set(h, null, false); else set(null, null, false);
+}
+function onPick(e){
+  const t = e.target.closest('[data-a],[data-c],[data-go],[data-root]');
+  if (!t) return;
+  if (t.dataset.root) return set(null, null);
+  if (t.dataset.a) return set(null, t.dataset.a);
+  if (t.dataset.c) return set(t.dataset.c === selCat && !selA ? null : t.dataset.c, null);
+  if ('go' in t.dataset) return set(t.dataset.go || null, null);
+}
+function search(){
+  const q = $('q').value.trim().toLocaleLowerCase('tr-TR');
+  const r = $('results');
+  if (!q){ r.innerHTML = ''; return; }
+  const hits = A.filter(a => (a.name + ' ' + a.en + ' ' + a.sum).toLocaleLowerCase('tr-TR').includes(q));
+  r.innerHTML = hits.length ? hits.map(a => `<button class="chip" type="button" data-a="${a.id}"><i style="background:${catOf[a.cat].hex}"></i>${esc(a.name)}</button>`).join('') : `<span class="chip">Sonuç yok</span>`;
+}
+
+document.addEventListener('click', onPick);
+$('svg').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); onPick(e); } });
+$('q').addEventListener('input', search);
+$('rand').addEventListener('click', () => { let r; do { r = A[Math.floor(Math.random() * A.length)].id; } while (r === selA); set(null, r); });
+addEventListener('hashchange', fromHash);
+const ro = new ResizeObserver(draw); ro.observe($('svg'));
+fromHash();
+}
+</script>
+</body>
+</html>

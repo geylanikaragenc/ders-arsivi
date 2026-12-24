@@ -81,6 +81,15 @@ function topla(tamYol, goreli) {
   return liste;
 }
 
+const ayar = JSON.parse(readFileSync(join(kok, 'ayar.json'), 'utf8'));
+const universiteler = (ayar.universiteler || []).map(u => u.id);
+
+// ders.json içindeki bağlantılar: https adresi veya depodaki bir dosya (dersler/...)
+function baglantiKaydi(b) {
+  const drive = /^https:\/\/(drive|docs)\.google\.com\//.test(b.url);
+  return { yol: b.url, url: b.url, baslik: b.baslik, ...(b.aciklama && { aciklama: b.aciklama }), uzanti: drive ? 'drive' : 'link' };
+}
+
 const dersler = [];
 mkdirSync(dersKlasoru, { recursive: true });
 for (const e of siraliAdlar(dersKlasoru)) {
@@ -106,6 +115,12 @@ for (const e of siraliAdlar(dersKlasoru)) {
     if (d.isDirectory()) dosyalar.kaynaklar.push(...topla(join(yol, d.name), `${goreli}/${d.name}`));
     else dosyalar.kaynaklar.push(kayit(join(yol, d.name), `${goreli}/${d.name}`, basename(d.name, extname(d.name)), statSync(join(yol, d.name)).size));
   }
+  for (const b of Array.isArray(bilgi.baglantilar) ? bilgi.baglantilar : []) {
+    const gecerli = b && TURLER.includes(b.tur) && b.baslik && /^(https:\/\/|dersler\/)/.test(b.url);
+    if (gecerli) dosyalar[b.tur].push(baglantiKaydi(b));
+    else uyarilar.push(`${goreli}/ders.json içinde geçersiz bağlantı: ${JSON.stringify(b)}`);
+  }
+  if (!universiteler.includes(bilgi.universite)) uyarilar.push(`${goreli}/ders.json içinde üniversite yok, ${universiteler[0]} altında gösteriliyor`);
   const sinavlar = (Array.isArray(bilgi.sinavlar) ? bilgi.sinavlar : [])
     .filter(s => {
       const gecerli = s && TURLER.includes(s.tur) && /^\d{4}-\d{2}-\d{2}$/.test(s.tarih);
@@ -114,6 +129,7 @@ for (const e of siraliAdlar(dersKlasoru)) {
     });
   dersler.push({
     id: e.name,
+    universite: universiteler.includes(bilgi.universite) ? bilgi.universite : universiteler[0],
     ad: bilgi.ad || addanBaslik(e.name),
     kod: bilgi.kod || '',
     donem: bilgi.donem || '',
@@ -122,7 +138,6 @@ for (const e of siraliAdlar(dersKlasoru)) {
   });
 }
 
-const ayar = JSON.parse(readFileSync(join(kok, 'ayar.json'), 'utf8'));
 writeFileSync(join(kok, 'arsiv.js'),
   `// Otomatik üretilir, elle değiştirme. Kaynak: araclar/arsivle.mjs\nwindow.ARSIV = ${JSON.stringify({ ...ayar, dersler }, null, 1)};\n`);
 

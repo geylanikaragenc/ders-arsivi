@@ -1,0 +1,22 @@
+{
+  "universite": "iau",
+  "ad": "Siber Saldırı Türleri ve Savunma Yöntemleri",
+  "kod": "SYA201",
+  "donem": "2026-2027 Güz",
+  "hoca": "",
+  "sinavlar": [],
+  "baglantilar": [
+    {
+      "tur": "vize",
+      "baslik": "Saldırı Türleri vize notu",
+      "url": "https://drive.google.com/file/d/1iYxqAOWl6x8RsOCIVP3gVYMK2K2N_O6j/view",
+      "aciklama": "17 konuluk ders çalışma kitabı, PDF"
+    },
+    {
+      "tur": "odev",
+      "baslik": "Log analizi ile saldırı tespiti",
+      "url": "https://drive.google.com/file/d/1kcXPEmD462AvkH2JRsLwJjR9IVwlFIjx/view",
+      "aciklama": "Araştırma ödevi, son sürüm"
+    }
+  ]
+}
