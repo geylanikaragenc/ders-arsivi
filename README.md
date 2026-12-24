@@ -2,7 +2,7 @@
 
 Üniversite derslerinin kaynak dosyalarını ve sınav hazırlık sayfalarını bir arada tutan site.
 
-**Site:** https://geylanikaragenc.github.io/ders-arsivi/
+**Site:** https://geylanikaragenc.com/ders-arsivi/
 
 ## Ders eklemek
 
