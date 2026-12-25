@@ -197,7 +197,15 @@ window.ARSIV = {
    "hoca": "",
    "sinavlar": [],
    "dosyalar": {
-    "kaynaklar": [],
+    "kaynaklar": [
+     {
+      "yol": "dersler/mesleki-ingilizce-i/kaynaklar/sorular-ve-cevaplar.pdf",
+      "baslik": "Sorular ve cevaplar",
+      "uzanti": "pdf",
+      "boyut": 70047,
+      "tarih": "2026-12-25"
+     }
+    ],
     "quiz": [
      {
       "yol": "dersler/mesleki-ingilizce-i/quiz/ag-guvenligi-quiz.html",
@@ -224,7 +232,16 @@ window.ARSIV = {
      }
     ],
     "vize": [],
-    "final": [],
+    "final": [
+     {
+      "yol": "dersler/mesleki-ingilizce-i/final/final-hazirligi.html",
+      "baslik": "Mesleki İngilizce I final hazırlığı",
+      "aciklama": "Konu özetleri, 113 kelimelik İngilizce-Türkçe defter, Türkçe çevirili ve açıklamalı 88 soru, puanlı deneme sınavı.",
+      "uzanti": "html",
+      "boyut": 364229,
+      "tarih": "2026-12-25"
+     }
+    ],
     "odev": []
    }
   },
